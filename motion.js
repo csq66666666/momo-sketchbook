@@ -27,14 +27,102 @@ all('h1:not(.particle-title),h2,nav a').forEach(title=>{
   })
  })
 })
-const observer=new IntersectionObserver(entries=>{
- for(const item of entries)if(item.isIntersecting){
-  item.target.classList.add('seen')
-  observer.unobserve(item.target)
+// Rearm only after a piece has cleared the viewport. A generous margin
+// prevents a small reversal or the entrance bounce from replaying it.
+function watchSketchbook(){
+ all('.repo-grid em,.list em').forEach(number=>{
+  number.insertAdjacentHTML('beforeend',`<svg class="ink-circle" viewBox="0 0 64 52" aria-hidden="true">
+   <path pathLength="1" d="M50 7C28 -2 0 13 4 33S54 54 60 24C64 4 34 2 17 13"/>
+  </svg>`)
+ })
+ const groups={
+  heading:'main h2,main h1:not(.particle-title)',
+  card:'.repo-grid>a,.tool-grid>a,.gallery>a,.list>a,.print',
+  picture:'.portfolio img,.compare',
+  copy:'.portfolio a>div,#about p,.detail p,.method',
+  accent:'.palette,.edition,.shelf,.detail>.btn,.open-source>.more,#about .actions',
+  intro:'.intro .hello,.particle-title,.intro p,.intro .actions,.hero .art'
  }
-})
-all('main section[id]').forEach(section=>observer.observe(section))
-all('.gallery,.list').forEach(group=>[...group.children].forEach((el,i)=>el.style.setProperty('--i',i)))
+ const pieces=[]
+ for(const [type,selector] of Object.entries(groups)){
+  all(selector).forEach(el=>{
+   el.dataset.paper=type
+   pieces.push(el)
+  })
+ }
+ all('.repo-grid,.tool-grid,.gallery,.list,.portfolio,.palette').forEach(group=>{
+  Array.from(group.children).forEach((el,i)=>{
+   el.style.setProperty('--lean',i%2?'1':'-1')
+   el.style.setProperty('--order',i)
+  })
+ })
+ const pending=new Map()
+ let scheduled=0
+ function refresh(initial=false){
+  scheduled=0
+  if(reduced.matches)return
+  const height=innerHeight
+  const incoming=[],outgoing=[]
+  // Read layout together. Never base direction on the final position of a jump.
+  for(const el of pieces){
+   const rect=el.getBoundingClientRect()
+   if(el.matches(':focus-within'))continue
+   if(rect.bottom < -80 || rect.top > height+80){
+    const side=rect.bottom<0?'above':'below'
+    if(pending.get(el)!==side)outgoing.push({el,side})
+   }else if(rect.bottom>0 && rect.top<height){
+    if(pending.has(el)||(initial&&el.dataset.paper!=='intro')){
+     incoming.push({el,rect,side:pending.get(el)||'below'})
+    }
+   }else if(initial){
+    outgoing.push({el,side:rect.bottom<=0?'above':'below'})
+   }
+  }
+  for(const {el,side} of outgoing){
+   pending.set(el,side)
+   el.removeAttribute('data-enter')
+   el.classList.add('paper-wait')
+  }
+  incoming.sort((a,b)=>{
+   const order=a.rect.top-b.rect.top||a.rect.left-b.rect.left
+   return a.side==='above'&&b.side==='above'?-order:order
+  })
+  incoming.forEach(({el,side},i)=>{
+   pending.delete(el)
+   el.classList.remove('paper-wait')
+   el.style.setProperty('--pause',Math.min(i,3)*60+'ms')
+   el.dataset.enter=side
+  })
+ }
+ function requestRefresh(){
+  if(!scheduled&&!reduced.matches)scheduled=requestAnimationFrame(()=>refresh())
+ }
+ function reset(){
+  cancelAnimationFrame(scheduled)
+  scheduled=0
+  pending.clear()
+  for(const el of pieces){
+   el.removeAttribute('data-enter')
+   el.classList.remove('paper-wait')
+  }
+  refresh(true)
+ }
+ addEventListener('scroll',requestRefresh,{passive:true})
+ addEventListener('resize',requestRefresh)
+ addEventListener('load',requestRefresh)
+ if('ResizeObserver' in window)new ResizeObserver(requestRefresh).observe($('main'))
+ document.addEventListener('focusin',e=>{
+  const el=e.target.closest('[data-paper]')
+  if(!el)return
+  pending.delete(el)
+  el.classList.remove('paper-wait')
+  el.removeAttribute('data-enter')
+ })
+ reduced.addEventListener('change',reset)
+ window.addEventListener('pageshow',e=>{if(e.persisted)reset()})
+ reset()
+}
+watchSketchbook()
 
 // The drawing uses the same coordinate system as the original 1536 × 1024 sheet.
 const art=$('.art')

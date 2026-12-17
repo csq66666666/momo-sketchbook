@@ -45,19 +45,12 @@
 @keyframes shade{from{background:transparent}}
 @media(prefers-reduced-motion:no-preference){
  .hello{animation:sketch .56s var(--ease) both}
- h1 .glyph,.seen h2 .glyph{animation:stamp .48s var(--ease) calc(var(--i)*55ms + .12s) backwards}
- h1 path{stroke-dasharray:1;animation:draw .55s ease-out .64s backwards}
- .intro p,.actions,.art{animation:rise .55s var(--ease) .47s backwards}
- .actions{animation-delay:.61s}
+ .intro p,.intro .actions,.art{animation:rise .55s var(--ease) .47s backwards}
+ .intro .actions{animation-delay:.61s}
  .art{animation-delay:.16s}
  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
  .mist{animation:mist 3s infinite ease-in-out}
  .glint{transform-box:fill-box;transform-origin:center;animation:glint 3s infinite}
- .seen em{animation:sketch .6s .25s both}
- .seen h2 svg{transition:rotate .65s var(--spring)}
- .seen h2:hover svg{rotate:120deg}
- .seen .gallery a,.seen .list a,.seen>p{animation:rise .56s var(--ease) calc(.1s + var(--i,0)*95ms) backwards}
- .seen:before{animation:sketch .8s var(--ease)}
  .gallery a img{transition:transform .42s var(--ease),box-shadow .3s;will-change:transform}
  .gallery a:hover img{box-shadow:4px 6px var(--black)}
  .btn svg,.list span,.close{transition:transform .38s var(--spring)}
@@ -76,3 +69,81 @@
 
 }
 @media(prefers-reduced-motion:reduce){.details,#plane{display:none}*::before,*::after{transition:none!important}}
+
+/* Scroll choreography. Use individual transform properties so existing
+   pointer tilt, angled prints and link hover transforms remain independent. */
+.repo-grid em,.list em{position:relative;align-self:flex-start}
+.ink-circle{position:absolute;pointer-events:none;left:50%;top:50%;translate:-50% -50%;width:1.74em;stroke-width:2.3;stroke:var(--orange);opacity:.78}
+@keyframes lay-paper{
+ 0%{opacity:0;translate:0 calc(var(--dir)*48px);rotate:calc(var(--dir)*var(--lean,-1)*5deg);scale:.91}
+ 55%{opacity:1}
+ 72%{translate:0 calc(var(--dir)*-5px);rotate:calc(var(--dir)*var(--lean,-1)*-.75deg);scale:1.012}
+ 100%{translate:0 0;rotate:0deg;scale:1}
+}
+@keyframes ink-copy{
+ 0%{opacity:.12;translate:0 calc(var(--dir)*20px);clip-path:inset(var(--from))}
+ 60%{opacity:1}
+ 100%{translate:0 0;clip-path:inset(-6px)}
+}
+@keyframes letterpress{
+ 0%{opacity:0;translate:0 calc(var(--dir)*.64em);rotate:calc(var(--dir)*-14deg);scale:.7}
+ 65%{opacity:1;translate:0 calc(var(--dir)*-.1em);rotate:3deg;scale:1.05}
+ 100%{translate:0 0;rotate:0deg;scale:1}
+}
+@keyframes brush-in{
+ 0%{clip-path:polygon(-5% -5%,0 -5%,-12% 10%,0 30%,-7% 44%,0 65%,-10% 79%,-6% 106%,-5% 106%);scale:.97}
+ 100%{clip-path:polygon(-5% -5%,115% -5%,106% 10%,114% 30%,106% 44%,116% 65%,105% 79%,110% 106%,-5% 106%);scale:1}
+}
+@keyframes stick-tape{
+ 0%{opacity:0;scale:0 1.5;translate:0 -12px}
+ 100%{opacity:1;scale:1;translate:0 0}
+}
+@keyframes ink-pop{
+ 0%{opacity:0;scale:1.9;rotate:-16deg}
+ 65%{opacity:1;scale:.88;rotate:5deg}
+ 100%{scale:1;rotate:0deg}
+}
+@keyframes sketch-lines{
+ 0%{opacity:0;scale:.25;translate:0 10px}
+ 35%{opacity:1}
+ 100%{opacity:0;scale:1.16;translate:0 -5px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .paper-wait:not(:focus-within){opacity:0;transition:none}
+ [data-enter]{--dir:1;--from:0 0 100% 0;--anchor:bottom}
+ [data-enter="above"]{--dir:-1;--from:100% 0 0 0;--anchor:top}
+ [data-paper="heading"][data-enter] .glyph{
+  position:relative;
+  animation:letterpress .45s var(--ease) calc(var(--pause) + var(--i)*48ms) backwards
+ }
+ [data-paper="heading"][data-enter] em{animation:sketch .54s var(--ease) calc(var(--pause) + .16s) backwards}
+ [data-paper="heading"][data-enter] svg{animation:ink-pop .5s var(--ease) var(--pause) backwards;transition:rotate .65s var(--spring)}
+ [data-paper="heading"]:hover svg{rotate:120deg}
+ [data-paper="heading"][data-enter] .glyph:last-of-type:after{
+  content:"";position:absolute;right:-.34em;top:-.2em;width:.56em;height:.55em;pointer-events:none;
+  background:var(--orange);clip-path:polygon(2% 57%,18% 0,31% 6%,12% 59%,55% 12%,66% 22%,25% 69%,95% 44%,100% 59%,24% 83%,10% 73%);
+  animation:sketch-lines .62s calc(var(--pause) + .26s) both
+ }
+ [data-paper="card"][data-enter]{
+  transform-origin:50% var(--anchor);
+  animation:lay-paper .64s cubic-bezier(.22,.72,.28,1) var(--pause) backwards
+ }
+ [data-paper="card"][data-enter] em{animation:ink-pop .42s var(--ease) calc(var(--pause) + .22s) backwards}
+ [data-paper="card"][data-enter] .ink-circle path{stroke-dasharray:1;animation:draw .43s var(--ease) calc(var(--pause) + .38s) backwards}
+ [data-paper="card"][data-enter] :is(h3,small,p,figcaption),[data-paper="copy"][data-enter],
+ [data-paper="accent"][data-enter],.hero [data-paper="intro"][data-enter]:not(.particle-title){
+  animation:ink-copy .5s var(--ease) var(--pause) backwards
+ }
+ [data-paper="card"][data-enter] :is(h3,small,p,figcaption){animation-delay:calc(var(--pause) + .05s)}
+ [data-paper="card"][data-enter] small{animation-delay:calc(var(--pause) + .1s)}
+ [data-paper="card"][data-enter] p{animation-delay:calc(var(--pause) + .14s)}
+ .notes .list a[data-enter]:after,.print[data-enter]:after{
+  transform-origin:left;animation:stick-tape .32s var(--ease) calc(var(--pause) + .31s) backwards
+ }
+ [data-paper="picture"][data-enter],.gallery a[data-enter] img{
+  animation:brush-in .68s var(--ease) var(--pause) backwards
+ }
+ [data-paper="picture"][data-enter="above"],.gallery a[data-enter="above"] img{animation-name:ink-copy}
+ .palette[data-enter] i{animation:ink-pop .4s var(--ease) calc(var(--pause) + var(--order)*65ms) backwards}
+ .particle-title[data-enter]{animation:letterpress .54s var(--ease) var(--pause) backwards}
+}

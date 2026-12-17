@@ -28,10 +28,6 @@ main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 .detail h1{font:bold clamp(28px,4vw,50px)/1.45 "Microsoft YaHei",sans-serif;white-space:normal;margin:34px 0 15px}
 .detail img{border-radius:15px;width:100%;margin:32px auto}
 .detail p{white-space:pre-line;margin:32px 0 50px;line-height:2.2}
-@media(prefers-reduced-motion:no-preference){
- .portfolio a,#about>div:first-child,.detail p,.detail img{animation:rise .6s var(--ease) backwards}
- .portfolio a:nth-child(2){animation-delay:.15s}
-}
 @media(max-width:950px){header{gap:14px}}
 @media(max-width:760px){
  header{padding-top:0;gap:0 12px}
