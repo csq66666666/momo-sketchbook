@@ -56,6 +56,21 @@ art.insertAdjacentHTML('beforeend',`<svg class="details" viewBox="0 0 1536 1024"
  <g transform="translate(334 310) scale(1.5)"><use class="glint" style="animation-delay:-1.4s" href="#star"/></g></g>
  </svg><button id="plane" aria-label="放飞纸飞机"></button>`)
 const gaze=$('#gaze')
+art.insertAdjacentHTML('beforeend','<button id="cup" aria-label="点一下咖啡杯"><span aria-hidden="true">♡</span></button>')
+$('#cup').onclick=()=>{
+ const steam=$('#cup span')
+ if(reduced.matches){
+  steam.style.opacity='1'
+  setTimeout(()=>steam.style.opacity='',1000)
+  return
+ }
+ steam.getAnimations().forEach(animation=>animation.cancel())
+ steam.animate([
+  {opacity:0,transform:'translateY(0) scale(.45)'},
+  {opacity:1,transform:'translate(7px,-30px) rotate(12deg)',offset:.35},
+  {opacity:0,transform:'translate(-8px,-82px) rotate(-12deg) scale(1.25)'}
+ ],{duration:1550,easing:'ease-out'})
+}
 let frame=0
 window.addEventListener('pointermove',e=>{
  if(reduced.matches||dialog.open||e.pointerType!=='mouse')return
@@ -103,7 +118,7 @@ $('#cat').addEventListener('click',()=>{
 })
 $('#plane').onclick=()=>{
  if(reduced.matches||$('.flight'))return
- const from=$('#plane').getBoundingClientRect(),to=($('.hello')||$('#about h2')).getBoundingClientRect()
+ const from=$('#plane').getBoundingClientRect(),to=$('.hello').getBoundingClientRect()
  $('#plane').classList.add('flying')
  const x=from.left+from.width/2,y=from.top+from.height/2
  const tx=to.right+20,ty=to.top+14

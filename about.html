@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="认识 CSQ666，来自重庆邮电大学的控制工程硕士，关注机器人运动控制、嵌入式开发和生成式图像。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
 <title>关于我 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,15 +23,20 @@
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
 <button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
-<main class="about"><section id="about"><div><h2>关于我<em>About me</em></h2>
-<p>我是 CSQ666。我的工作台上总有三样东西，一本速写簿、一杯凉掉的咖啡，还有一只占了半张桌子的猫。<br>平时画插画、做品牌设计，偶尔装订一些小册子。如果你也有想画成故事的日常，欢迎写信给我。</p>
-<button class="btn primary contact">给我写信 <svg viewBox="0 0 24 24"><use href="#mail"/></svg></button></div><div class="art"><img src="hero.png" alt="穿橙色卫衣的 CSQ666 正在画画，身旁一只小猫睡在书上"><button id="cat" aria-label="摸摸小猫"><span aria-live="polite"></span></button></div>
-</section></main>
+<main class="about"><section id="about"><div>
+<h1 class="chapter">关于我<em>About me</em></h1>
+<p>我是陈世权，网上用 CSQ666。重庆邮电大学控制工程硕士，在重庆做机器人相关的学习和实践。</p>
+<p>我喜欢把一个动作拆开来看。比如，机械臂怎么从桌面上方绕过去？不倒翁摔倒后，两个舵机要怎么配合才能让它重新站起来？我把这些问题写进代码，也把跑通的步骤整理成教程。</p>
+<p>离开仿真窗口，我也会打开 ComfyUI，试试同一束光能把画面变成什么样。</p>
+<div class="actions"><button class="btn primary contact">给我写信 <svg viewBox="0 0 24 24"><use href="#mail"/></svg></button><a class="more" href="https://github.com/csq66666666" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</div><figure class="print"><a href="auroral.png" target="_blank" rel="noopener"><img src="auroral.png" alt="夕阳下的海边，短发人物的发梢染着淡紫色的光" width="1248" height="1664"></a><figcaption>光影练习 · 海边 <span>↗</span></figcaption></figure>
+</section>
+<section class="tools"><h2>我的工具箱</h2><div class="tool-grid"><a href="https://github.com/csq66666666/ros2-moveit2-arm-control-tutorial">运动规划 ↗<small>ROS 2 / MoveIt 2 / C++</small></a><a href="https://github.com/csq66666666/RL-STACFORCE">仿真与训练 ↗<small>Python / MuJoCo</small></a><a href="https://github.com/csq66666666/vscode-stm32">嵌入式开发 ↗<small>STM32 / CMake / OpenOCD</small></a><a href="https://github.com/csq66666666/comfyui-krea2-workflows">图像创作 ↗<small>ComfyUI / Krea 2</small></a></div></section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>
 <script src="app.js"></script>
 <script src="motion.js"></script>
-<script src="idle.js"></script>
+
 <script src="cord.js"></script>
 </body></html>

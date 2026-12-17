@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="猫每天都在窗边坐一会儿，耳朵随着外面的声音转。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
 <title>小猫电台 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,7 +23,9 @@
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
 <button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
-<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>小猫电台</h1><small>角色插画</small><img src="radio.svg" alt="小猫电台"><p>猫每天都在窗边坐一会儿，耳朵随着外面的声音转。要是它有自己的电台，第一期大概会播楼下的麻雀。</p><a class="btn" href="coffee.html">下一件作品 →</a></section></main>
+<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>小猫电台</h1><small>角色插画</small><div class="edition">线稿<i></i>拖动对比<i></i>上色</div>
+<div class="compare"><img src="radio.svg" alt="小猫电台"><img class="outline" src="radio-line.svg" alt=""><b></b><input type="range" min="0" max="100" value="38" aria-label="线稿显示比例"></div>
+<div class="palette">画面配色 <i style="background:#f8b8a8" title="#f8b8a8"></i><i style="background:#fffae9" title="#fffae9"></i><i style="background:#222" title="#222"></i><i style="background:#ff6128" title="#ff6128"></i></div><p>猫每天都在窗边坐一会儿，耳朵随着外面的声音转。要是它有自己的电台，第一期大概会播楼下的麻雀。</p><div class="method"><strong>把声音画出来</strong>闭着眼睛的猫没有复杂的表情。耳机压低一点，两边各放一颗音符，猫就像在跟着节拍轻轻点头。</div><a class="btn" href="coffee.html">下一件作品 →</a></section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>

@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="浏览 CSQ666 的 ROS 2 机械臂、强化学习、STM32 与 ComfyUI 开源项目，以及可对比线稿与配色的插画。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
 <title>作品 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,7 +23,10 @@
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
 <button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
-<main class="works"><section id="works"><h2><svg viewBox="0 0 40 40"><path d="M19 2l2 36M4 13l32 15M5 31L34 9M8 7l24 26"/></svg>作品<em>Selected Works</em></h2><div class="portfolio"><a href="hills.html"><img src="hills.svg" alt=""><div><em>01</em><h3>去山里吹风</h3><small>旅行海报</small><p>山路拐了三个弯，太阳才从山背后冒出来。</p><strong>查看作品 ↗</strong></div></a><a href="radio.html"><img src="radio.svg" alt=""><div><em>02</em><h3>小猫电台</h3><small>角色插画</small><p>猫每天都在窗边坐一会儿，耳朵随着外面的声音转。</p><strong>查看作品 ↗</strong></div></a><a href="coffee.html"><img src="coffee.svg" alt=""><div><em>03</em><h3>慢半拍咖啡</h3><small>品牌插画</small><p>给一间想象中的街角咖啡店画的招牌。</p><strong>查看作品 ↗</strong></div></a></div></section></main>
+<main class="works"><section id="works"><h1 class="chapter"><svg viewBox="0 0 40 40"><path d="M19 2l2 36M4 13l32 15M5 31L34 9M8 7l24 26"/></svg>作品<em>Selected Works</em></h1><div class="shelf"><a href="#repos">开源项目</a><a href="#artwork">插画作品</a></div><div class="repo-grid" id="repos"><a href="https://github.com/csq66666666/ros2-moveit2-arm-control-tutorial" target="_blank" rel="noopener noreferrer"><em>01</em><div><h3>六轴机械臂仿真 ↗</h3><small>ROS 2 · MoveIt 2</small><p>从关节建模到夹爪开合，跟着教程在 RViz 里规划和执行运动。使用 FakeSystem 验证控制流程，尚未接入真实机械臂。</p></div></a>
+<a href="https://github.com/csq66666666/RL-STACFORCE" target="_blank" rel="noopener noreferrer"><em>02</em><div><h3>让不倒翁自己站起来 ↗</h3><small>MuJoCo · ESP32-S3</small><p>怎样让倒下的小机器人自己站起来？这个项目把本地策略训练、仿真验证和向开发板部署的过程串在一起。</p></div></a>
+<a href="https://github.com/csq66666666/comfyui-krea2-workflows" target="_blank" rel="noopener noreferrer"><em>03</em><div><h3>光影实验室 ↗</h3><small>ComfyUI · Krea 2</small><p>我把人像光影、杂志封面和胶片质感的提示词整理成工作流笔记，也记录了 LoRA 权重和显存设置。</p></div></a>
+<a href="https://github.com/csq66666666/vscode-stm32" target="_blank" rel="noopener noreferrer"><em>04</em><div><h3>搭建 STM32 工作台 ↗</h3><small>VS Code · CMake</small><p>在 Windows 上用 VS Code 写嵌入式程序，从生成工程、编译固件到断点调试，逐步搭好工具链。</p></div></a></div></section><section id="artwork"><h2>插画作品</h2><div class="portfolio"><a href="hills.html"><img src="hills.svg" alt=""><div><em>01</em><h3>去山里吹风</h3><small>旅行海报</small><p>山路拐了三个弯，太阳才从山背后冒出来。</p><strong>查看作品 ↗</strong></div></a><a href="radio.html"><img src="radio.svg" alt=""><div><em>02</em><h3>小猫电台</h3><small>角色插画</small><p>猫每天都在窗边坐一会儿，耳朵随着外面的声音转。</p><strong>查看作品 ↗</strong></div></a><a href="coffee.html"><img src="coffee.svg" alt=""><div><em>03</em><h3>慢半拍咖啡</h3><small>品牌插画</small><p>给一间想象中的街角咖啡店画的招牌。</p><strong>查看作品 ↗</strong></div></a></div></section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>

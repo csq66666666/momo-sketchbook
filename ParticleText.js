@@ -1,5 +1,5 @@
 // React Bits ParticleText, adapted for this static page from the supplied component.
-;(() => {
+function startParticleTitle() {
 const INHERIT = /^(currentcolor|inherit)$/i;
 const TONES = 12;
 const FADES = 8;
@@ -733,4 +733,9 @@ schemeQuery?.addEventListener?.('change', wake);
 sampleText();
 
 
-})();
+}
+if (document.body.classList.contains('opening')) {
+  window.addEventListener('coverready', startParticleTitle, {once:true});
+} else {
+  startParticleTitle();
+}

@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="山路拐了三个弯，太阳才从山背后冒出来。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
 <title>去山里吹风 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,8 +23,10 @@
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
 <button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
-<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>去山里吹风</h1><small>旅行海报</small><img src="hills.svg" alt="去山里吹风"><p>山路拐了三个弯，太阳才从山背后冒出来。
-我把那天的路线画成一条弯弯曲曲的白线，留给眼睛慢慢走。</p><a class="btn" href="radio.html">下一件作品 →</a></section></main>
+<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>去山里吹风</h1><small>旅行海报</small><div class="edition">线稿<i></i>拖动对比<i></i>上色</div>
+<div class="compare"><img src="hills.svg" alt="去山里吹风"><img class="outline" src="hills-line.svg" alt=""><b></b><input type="range" min="0" max="100" value="38" aria-label="线稿显示比例"></div>
+<div class="palette">画面配色 <i style="background:#bed9e4" title="#bed9e4"></i><i style="background:#ff652d" title="#ff652d"></i><i style="background:#396855" title="#396855"></i><i style="background:#a6be69" title="#a6be69"></i></div><p>山路拐了三个弯，太阳才从山背后冒出来。
+我把那天的路线画成一条弯弯曲曲的白线，留给眼睛慢慢走。</p><div class="method"><strong>山脊与留白</strong>山峰的折线把视线引向远处，近处的小路则画成柔软的弧线。铺上绿色后，两条线之间的距离就显出来了。</div><a class="btn" href="radio.html">下一件作品 →</a></section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>

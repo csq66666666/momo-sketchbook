@@ -2,10 +2,13 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="给一间想象中的街角咖啡店画的招牌。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
 <title>慢半拍咖啡 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -20,7 +23,9 @@
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
 <button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
-<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>慢半拍咖啡</h1><small>品牌插画</small><img src="coffee.svg" alt="慢半拍咖啡"><p>给一间想象中的街角咖啡店画的招牌。杯子长了脚，正慢悠悠地走去上班。</p><a class="btn" href="hills.html">下一件作品 →</a></section></main>
+<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>慢半拍咖啡</h1><small>品牌插画</small><div class="edition">线稿<i></i>拖动对比<i></i>上色</div>
+<div class="compare"><img src="coffee.svg" alt="慢半拍咖啡"><img class="outline" src="coffee-line.svg" alt=""><b></b><input type="range" min="0" max="100" value="38" aria-label="线稿显示比例"></div>
+<div class="palette">画面配色 <i style="background:#f8d67c" title="#f8d67c"></i><i style="background:#fffaec" title="#fffaec"></i><i style="background:#322622" title="#322622"></i><i style="background:#ff6329" title="#ff6329"></i></div><p>给一间想象中的街角咖啡店画的招牌。杯子长了脚，正慢悠悠地走去上班。</p><div class="method"><strong>让杯子迈开腿</strong>杯口和杯底都保留圆弧，鞋尖却朝向两个方向。脚边几笔短线，让这只圆滚滚的杯子也有了赶路的劲头。</div><a class="btn" href="hills.html">下一件作品 →</a></section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>

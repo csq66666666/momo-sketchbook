@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><defs><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs><rect width="400" height="280" fill="#fffcf3"/><g filter="url(#rough)" fill="none" stroke="#211f1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="275" cy="87" r="50" fill="#fffcf3" stroke="#211f1a"/>
+<path d="M39 69q15-16 28 2q9-19 29-12M124 36q10-8 20 3q8-12 20-7"/>
+<path fill="#fffcf3" d="M-5 204L86 98L114 124L187 49L286 169L338 114L410 178V290H-5Z"/>
+<path fill="#fffcf3" d="M-8 212L86 98L71 134L91 126L98 148L116 121L187 49L164 108L182 98L195 118L210 98L286 169Q355 130 410 137V288H-8Z"/>
+<path fill="#fffcf3" d="M-4 152Q100 145 202 202Q327 150 410 172V290H-4Z"/>
+<path fill="#fffcf3" d="M205 201Q100 224 212 232Q276 245 115 286H238Q348 234 223 224Q146 220 205 201Z"/>
+<path d="M40 233l-4-9m12 7 5-11m275 21-3-10m12 8 7-9"/></g></svg>

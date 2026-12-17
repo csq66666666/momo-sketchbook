@@ -40,8 +40,22 @@ window.addEventListener('pointermove',e=>{
  root.classList.add('tracking')
  cursor.style.left=e.clientX+'px'
  cursor.style.top=e.clientY+'px'
- cursor.classList.toggle('hover',!!e.target.closest('button,a'))
+ const control=e.target.closest('button,a,input')
+ cursor.classList.toggle('hover',!!control)
+ const hint=control?.matches('#theme')?'下拉':control?.matches('.compare input')?'拖动':
+  control?.matches('.portfolio a,.gallery a,.print a')?'查看':control?.matches('#cat')?'摸摸':null
+ if(hint)cursor.dataset.hint=hint
+ else delete cursor.dataset.hint
 })
 root.onpointerleave=window.onblur=()=>root.classList.remove('tracking')
 window.onpointerdown=()=>cursor.classList.add('down')
 window.onpointerup=()=>cursor.classList.remove('down')
+document.querySelectorAll('.compare input').forEach(input=>{
+ const update=()=>{
+  input.parentElement.style.setProperty('--split',input.value+'%')
+  input.setAttribute('aria-valuetext','线稿 '+input.value+'%')
+ }
+ input.addEventListener('input',update)
+ window.addEventListener('pageshow',update)
+ update()
+})
