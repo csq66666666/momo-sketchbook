@@ -55,5 +55,5 @@
  window.addEventListener('pagehide',finish)
  let seen=false
  try{ seen=sessionStorage.getItem(sessionKey)==='1' }catch{}
- if(!seen&&!location.hash)openCover()
+ if(!seen&&!location.hash&&!document.body.classList.contains('turn-in'))openCover()
 })()

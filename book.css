@@ -1,4 +1,43 @@
 /* Cover and page turn */
+.paper-turn{position:fixed;inset:0;overflow:hidden;z-index:95;--sheet:#fff9ea;--line:#ad977041;--side:1;--ink:#302519;--punch:#b49b7b;--edge:#ff743b}
+.night .paper-turn{--sheet:#2a2829;--line:#dbbb8430;--ink:#fff5df;--punch:#100f10;--edge:#ff915c}
+.paper-turn.reverse{--side:-1}
+.paper-turn.reveal{pointer-events:none}
+.turn-sheet{position:absolute;inset:-14vh -6vw;display:grid;place-items:center;background:radial-gradient(ellipse at center,transparent 58%,#9a582220),repeating-linear-gradient(0deg,transparent 0 35px,var(--line) 35px 36px),var(--sheet);box-shadow:0 0 32px #2c170d44;will-change:transform}
+.turn-sheet:before,.turn-sheet:after{content:"";position:absolute;inset:0 auto 0 0;width:clamp(26px,8vw,140px);background:linear-gradient(90deg,var(--edge) 0 8%,#4a290e4a 9%,#ad8c532e 25%,#fff5cf55 45%,transparent);border-left:2px solid var(--ink)}
+.turn-sheet:after{left:auto;right:0;transform:scaleX(-1)}
+.binding{position:absolute;top:0;bottom:0;left:calc(6vw + clamp(18px,3vw,48px));width:clamp(24px,4vw,64px);border-right:2px solid #f56b4b77;background:radial-gradient(circle at 9px 50%,var(--punch) 5px,#8974565e 6px,transparent 7px) 0 center/100% 44px}
+.reverse .binding{left:auto;right:calc(6vw + clamp(18px,3vw,48px));transform:scaleX(-1)}
+.turn-stamp{color:var(--ink);transform:rotate(-6deg);text-align:center;position:relative}
+.turn-title{display:flex;align-items:center;gap:.2em;font:clamp(44px,7vw,94px)/1.15 ink,sans-serif}
+.turn-title img{width:.86em;height:.86em}
+.turn-number{font:30px pen,cursive;display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
+.turn-number i{width:42px;border-top:2px solid currentColor;transform:rotate(-4deg)}
+.turn-stamp svg{position:absolute;top:100%;left:0;display:block;width:100%;height:auto;stroke:var(--orange);stroke-width:5}
+.turn-stamp path{stroke-dasharray:1}
+.cover-page .turn-sheet{animation:paperIn .39s cubic-bezier(.56,.06,.14,1) both}
+.cover-page .turn-title img{animation:stampRoll .39s var(--ease) both}
+.cover-page .turn-stamp path{animation:draw .23s .16s both}
+.reveal .turn-sheet{animation:paperOut .43s .06s cubic-bezier(.7,.02,.26,1) both}
+.reveal .turn-title img{animation:stampExit .42s ease-in both}
+.cover-page:not(.reverse) .turn-sheet:before,.cover-page.reverse .turn-sheet:after{animation:curlDown .39s ease-out both}
+.reveal:not(.reverse) .turn-sheet:after,.reveal.reverse .turn-sheet:before{animation:curlDown .43s .06s ease-in reverse both}
+@keyframes curlDown{from{width:21vw}to{width:5vw}}
+.turn-in main{transform-origin:center top;animation:openLeaf .44s .12s var(--ease) backwards}
+@keyframes paperIn{
+ from{transform:translateX(calc(115% * var(--side))) skewX(calc(-8deg * var(--side)))}
+ 70%{transform:translateX(calc(6% * var(--side))) skewX(calc(-4deg * var(--side)))}
+ to{transform:none}
+}
+@keyframes paperOut{
+ from{transform:none}
+ 35%{transform:translateX(calc(-9% * var(--side))) skewX(calc(4deg * var(--side)))}
+ to{transform:translateX(calc(-115% * var(--side))) skewX(calc(9deg * var(--side)))}
+}
+@keyframes stampRoll{from{rotate:calc(155deg * var(--side));scale:.55}}
+@keyframes stampExit{to{rotate:calc(-125deg * var(--side))}}
+@keyframes openLeaf{from{opacity:.38;transform:perspective(1300px) rotateX(-5deg) translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.paper-turn{display:none}.turn-in main{animation:none}}
 #cover{margin:0;padding:0;border:0;border-radius:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(#92877330 .8px,transparent 1px);background-size:22px 22px;color:var(--black);animation:none}
 #cover[open]{display:grid;place-items:center}
 #cover::backdrop{background:transparent}
@@ -24,7 +63,7 @@
 @keyframes turn{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 100%)}}
 @keyframes page{from{opacity:.15;transform:perspective(1500px) rotateY(-14deg);clip-path:polygon(0 0,15% 0,0 100%,0 100%)}to{opacity:1;transform:perspective(1500px) rotateY(0);clip-path:polygon(0 0,120% 0,110% 120%,0 120%)}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.opening) main:not(.index){transform-origin:left center;animation:page .46s var(--ease)}
+ body:not(.opening):not(.turn-in) main:not(.index){transform-origin:left center;animation:page .46s var(--ease)}
  .opening main *{animation-play-state:paused!important}
 }
 @media(prefers-reduced-motion:reduce){#replay{display:none}}
