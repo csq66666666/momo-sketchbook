@@ -55,3 +55,4 @@ assets/auroral/26.webp
 assets/projects/arm.png
 assets/projects/balance.svg
 assets/projects/stm.jpg
+assets/notes/ai-titanium-20261217.webp

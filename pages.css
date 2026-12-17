@@ -9,7 +9,7 @@ header a,header button{transition-property:transform,background-color,color,box-
 #theme canvas{position:absolute;width:192px;height:220px;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
 #theme:focus-visible{outline:2px dashed var(--orange);border-radius:20px}
 main:not(.index){min-height:calc(100svh - 180px);padding:65px 0 90px}
-main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
+main:not(.index) h2:not(.prose h2){font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 #about{display:flex;align-items:center;gap:6%}
 #about>div{flex:1}
 .portfolio{display:grid;gap:65px}
@@ -81,6 +81,6 @@ main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 .contents summary{font-weight:bold}
 .contents ol{padding-left:1.5em;margin:12px 0 0;line-height:2}
 .contents li::marker,.contents a:hover{color:var(--orange)}
-.prose h2{scroll-margin-top:24px}
+.prose h2{display:block;scroll-margin-top:24px}
 .reading-progress{position:fixed;inset:0 0 auto 0;height:4px;background:var(--orange);transform-origin:left center;z-index:80;pointer-events:none;border-radius:0 8px 8px 0}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
