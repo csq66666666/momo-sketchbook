@@ -511,7 +511,7 @@ const sampleText = async () => {
   if (!offCtx) return;
 
   const content = String(s.text || ' ');
-  const maxTextWidth = nextWidth * 0.92;
+  const maxTextWidth = nextWidth * 0.89;
   offCtx.font = font;
   let metrics = offCtx.measureText(content);
   const measuredWidth = Math.max(1, metrics.width);
@@ -547,15 +547,20 @@ const sampleText = async () => {
   // Scale spacing, dot diameter and idle motion together for dense Chinese characters.
   dotScale = clamp(resolvedSize / 92, .54, 1);
   const sampleStep = s.density * dotScale;
+  // Rotate particle targets, keeping the canvas and pointer in screen axes.
+  const angle = parseFloat(getComputedStyle(container).getPropertyValue('--tilt')) * Math.PI / 180;
+  const cos = Math.cos(angle), sin = Math.sin(angle);
 
   for (let y = 0; y < offscreen.height; y += sampleStep) {
     for (let x = 0; x < offscreen.width; x += sampleStep) {
       const alpha = imageData.data[(Math.floor(y) * offscreen.width + Math.floor(x)) * 4 + 3];
       if (alpha > 40) {
+        const dy = y - offscreen.height / 2;
+        const dx = x - offscreen.width / 2 - dy * (x >= nameStart ? .19 : .08);
         targets.push({
           name: x >= nameStart,
-          x: nextWidth / 2 - offscreen.width / 2 + x,
-          y: nextHeight / 2 - offscreen.height / 2 + y,
+          x: nextWidth / 2 + dx*cos - dy*sin,
+          y: nextHeight / 2 + dx*sin + dy*cos,
           alpha: alpha / 255
         });
       }

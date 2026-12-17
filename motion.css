@@ -4,7 +4,15 @@
 @font-face{font-family:particle-ink;src:url(title.ttf);font-weight:800}
 .hero .particle-title{position:relative;font-family:particle-ink,Arial,sans-serif;font-weight:800;font-size:min(4.65vw,65px);line-height:1.55}
 @media(max-width:760px){.hero .particle-title{font-size:min(10.5vw,55px)}}
-.particle-title button{display:block;width:100%;line-height:inherit;transition:none}
+.particle-title{--tilt:-5deg}
+.particle-title button{position:relative;display:block;width:100%;line-height:inherit;transition:none;transform:rotate(var(--tilt))}
+.particle-title button span{display:inline-block;transform:skewX(-11deg)}
+.particle-title button:after{content:"";position:absolute;left:47%;top:81%;width:51%;height:.21em;background:var(--orange);clip-path:polygon(0 68%,12% 40%,44% 14%,77% 4%,98% 18%,100% 33%,65% 29%,38% 50%,77% 45%,82% 60%,14% 96%,10% 83%,36% 57%,2% 90%)}
+@media(prefers-reduced-motion:no-preference){
+ .particle-title button:after{visibility:hidden}
+ .particle-title.ready button:after{visibility:visible;animation:ink-sign .46s 1.32s var(--ease) backwards;transform-origin:left}
+ @keyframes ink-sign{from{scale:0 1}}
+}
 .particle-title canvas{position:absolute;width:110%;height:360px;left:-5%;top:50%;transform:translateY(-50%);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  .particle-title.ready button,.particle-title.ready span{color:transparent}

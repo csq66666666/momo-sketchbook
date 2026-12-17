@@ -32,6 +32,15 @@
 @media(max-height:400px){.cover-center img{width:40px;height:40px}.cover-center strong{font-size:36px;margin-bottom:24px}}
 
 /* Inner pages */
+.index .hero{padding-bottom:clamp(96px,10.6vw,154px);position:relative}
+.index .hero:after{content:"";position:absolute;inset:auto 0 0;aspect-ratio:1200/128;background:url(river.svg) center bottom/contain no-repeat;opacity:.54;pointer-events:none}
+.night .hero:after{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;opacity:.6}
+.index .open-source:before{display:none}
+.index .open-source{padding-top:36px}
+@media(max-width:760px){
+ .index .hero{padding-bottom:clamp(68px,14vw,105px)}
+ .index .hero:after{height:clamp(50px,12vw,92px);aspect-ratio:auto;background-size:auto 100%;background-position:62% bottom}
+}
 .art>img,.print img{height:auto}
 #cup{position:absolute;inset:69% 70% 17% 20%}
 #cup span{position:absolute;bottom:88%;left:15%;font:bold 34px sans-serif;color:#ff6027;opacity:0;pointer-events:none}

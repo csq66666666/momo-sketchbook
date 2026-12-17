@@ -8,40 +8,43 @@ ctx.scale(3,3)
 ctx.lineCap='round'
 let z=0,drag=null,raf=0,last=0
 
-// Project a ball with a fixed light source and a brass ferrule.
+// A scalloped enamel shade and a small glass bulb share the cord's pivot.
 function handle(dark){
- const c=ctx
- c.shadowColor=dark?'#ffb24788':'#4b1e0e66'
- c.shadowBlur=dark?38:14
- c.shadowOffsetY=dark?0:10
- const shade=c.createRadialGradient(-5,-6,1,-2,-3,19)
- const colors=dark?['#fff9cf','#ffd075','#ff8a29','#a44513']:['#ffbd75','#ff772e','#ed4914','#912a11']
- colors.forEach((v,i)=>shade.addColorStop([0,.42,.76,1][i],v))
- c.fillStyle=shade
- c.beginPath();c.arc(0,0,15.5,0,Math.PI*2);c.fill()
- c.shadowColor='transparent'
- c.strokeStyle='#452011';c.lineWidth=1.25;c.stroke()
- const brass=c.createLinearGradient(-6,0,6,0)
- ;['#55331e','#ffd481','#bc7933','#744323'].forEach((color,i)=>brass.addColorStop(i/3,color))
- c.fillStyle=brass
- c.beginPath();c.roundRect(-5.5,-21,11,7,2);c.fill();c.stroke()
- c.fillRect(-6,-17,12,2)
- c.strokeStyle='#fff9df';c.fillStyle='#fff9df';c.lineWidth=1.65
- c.rotate(z*.018)
- if(dark){
-  c.beginPath();c.arc(0,0,8,-1.4,1.5,true);c.bezierCurveTo(10,8,10,0,10,0);c.bezierCurveTo(2,6,-4,-3,1.4,-8);c.fill()
- }else{
-  c.beginPath();c.arc(0,0,4,0,2*Math.PI);c.stroke()
-  for(let i=0;i<8;i++){
-   c.rotate(Math.PI/4);c.beginPath();c.moveTo(7,0);c.lineTo(9.5,0);c.stroke()
-  }
+ const c=ctx, ink='#241d19'
+ c.rotate(z*.012)
+ c.lineJoin='round'
+ function paint(d,fill,stroke=ink,w=2){
+  const p=new Path2D(d)
+  if(fill){c.fillStyle=fill;c.fill(p)}
+  if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}
  }
- c.fillStyle='#ffffff75';c.beginPath();c.ellipse(-8,-8,3,1.3,-.75,0,Math.PI*2);c.fill()
+ if(dark){
+  const halo=c.createRadialGradient(0,8,4,0,8,44)
+  halo.addColorStop(0,'#ffdf85ad')
+  halo.addColorStop(.5,'#ffaa3438')
+  halo.addColorStop(1,'#ffb53100')
+  c.fillStyle=halo
+  c.fillRect(-46,-38,92,92)
+ }
+ paint('M-6 -11L-5 -19Q0 -22 5 -19L6 -11Z','#534339')
+ paint('M-3 -17L2 -17',null,'#ffe5ba',1.6)
+ const glass=dark?'#fff4a8':'#fff9e7'
+ paint('M-11 0C-16 24 15 24 11 0Z',glass)
+ paint('M-5 6l0 1.5M5 6v1.5M-2 10q2.5 2.5 5 -.5',null,ink,1.6)
+ const shade=c.createLinearGradient(-21,-8,19,1)
+ shade.addColorStop(0,'#ffab55')
+ shade.addColorStop(.55,'#ff6826')
+ shade.addColorStop(1,'#ed4915')
+ paint('M-20 1Q-14 -5 -11 -12Q-9 -15 0 -15Q10 -15 12 -11Q14 -6 20 0C23 6 12 7 10 3Q5 8 0 3Q-5 8 -10 3C-14 7 -23 5 -20 1Z',shade)
+ paint('M-11 -3L-7 -10M-5 -11l1 0',null,'#fff0c8',2.1)
+ if(dark||drag||theme.matches(':hover')){
+  paint('M-17 11l-4 4M17 11l4 4M0 21v4',null,dark?'#ffdd81':'#ff6528',2.2)
+ }
 }
 // Flexible cord with a weighted tip. Each segment limits extension but can fold
 // freely when the ball is lifted. Coordinates are relative to the top eyelet.
 const count=9
-const lengthAtRest=72
+const lengthAtRest=65
 const nodes=Array.from({length:count+1},(_,i)=>({
  x:0,y:lengthAtRest*i/count,px:0,py:lengthAtRest*i/count,
  inverseMass:i===0?0:i===count ? .045 : 1
@@ -60,7 +63,7 @@ function draw(){
   path.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2)
  }
  path.lineTo(ball.x,ball.y)
- for(const [width,color,dashes] of [[5.5,'#382619',[]],[3.8,'#ce9d61',[]],[2.6,'#fff0c9',[1.2,3.2]]]){
+ for(const [width,color,dashes] of [[4.2,'#382619',[]],[2.2,'#b07648',[]],[1.6,'#fff0c9',[1.2,3.2]]]){
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashes)
   ctx.stroke(path)
  }
