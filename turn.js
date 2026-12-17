@@ -3,6 +3,7 @@
  const pages=['index.html','works.html','notes.html','media.html','about.html']
  const key='csq.book.arrival'
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const single=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')
  const preview=window!==top && window.name==='sketchbook-preview'
  if(preview){
   document.documentElement.style.overflow='hidden'
@@ -50,6 +51,8 @@
   const spread=document.createElement('div')
   book=spread
   spread.className='book-stage'+(backwards?' previous':'')
+  const mobile=single.matches
+  spread.classList.toggle('single',mobile)
   spread.inert=true
   spread.setAttribute('aria-hidden','true')
   spread.innerHTML=`<div class="book-under"></div>
@@ -68,7 +71,7 @@
    timeout=setTimeout(reset,4000)
    location.assign(dest.href)
   }
-  timeout=setTimeout(go,1100)
+  timeout=setTimeout(go,mobile?650:1100)
   function painted(e){
    if(e.data!=='sketchbook-painted'||!pending.delete(e.source)||pending.size)return
    window.removeEventListener('message',painted)
@@ -84,7 +87,7 @@
   addEventListener('message',painted)
   spread.cleanup=()=>removeEventListener('message',painted)
   document.body.append(spread)
-  for(const face of spread.querySelectorAll('.book-under,.book-back')){
+  for(const face of spread.querySelectorAll(mobile?'.book-under':'.book-under,.book-back')){
    const frame=document.createElement('iframe')
    frame.name='sketchbook-preview'
    frame.tabIndex=-1
@@ -94,6 +97,38 @@
   }
  }
 
+ // Ignore OS edge gestures, controls, vertical scroll, pinch zoom and the viewer.
+ const chapter=pages.indexOf(location.pathname.split('/').pop()||pages[0])
+ let touch
+ document.addEventListener('touchstart',e=>{
+  touch=null
+  if(!single.matches||chapter<0||book||e.touches.length!==1||
+     document.querySelector('dialog[open]')||window.visualViewport?.scale>1||
+     e.target.closest('button:not(.photo),header a,input,textarea,select,video,dialog,pre,.compare,[contenteditable]'))return
+  const {clientX:x,clientY:y}=e.touches[0]
+  if(x>28&&x<innerWidth-28)touch={x,y,time:e.timeStamp}
+ },{passive:true})
+ document.addEventListener('touchmove',e=>{
+  if(!touch)return
+  const point=e.touches[0]
+  const dx=Math.abs(point.clientX-touch.x),dy=Math.abs(point.clientY-touch.y)
+  if(e.touches.length!==1||(dy>10&&dy>dx))touch=null
+ },{passive:true})
+ document.addEventListener('touchcancel',()=>{touch=null})
+ document.addEventListener('touchend',e=>{
+  const start=touch
+  touch=null
+  if(!start||book||e.touches.length||e.timeStamp-start.time>750||!getSelection()?.isCollapsed)return
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
+  if(Math.abs(dx)<Math.max(66,innerWidth*.19,Math.abs(dy)*2))return
+  const next=pages[chapter+(dx<0?1:-1)]
+  if(!next)return
+  if(e.cancelable)e.preventDefault()
+  const dest=new URL(next,location.href)
+  if(reduce.matches)location.assign(dest.href)
+  else openBook(dest,dx>0)
+ },{passive:false})
+
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduce.matches)return
   const link=e.target.closest('a[href]')
@@ -101,10 +136,9 @@
   const dest=new URL(link.href)
   const index=pages.indexOf(dest.pathname.split('/').pop())
   if(index<0||dest.hash||dest.pathname===location.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
-  const current=pages.indexOf(location.pathname.split('/').pop()||pages[0])
-  const chapter=current<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):current
+  const current=chapter<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):chapter
   e.preventDefault()
   reset()
-  openBook(dest,index<chapter)
+  openBook(dest,index<current)
  })
 })()

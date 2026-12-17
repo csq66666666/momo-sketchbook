@@ -12,7 +12,21 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>document.body.append(cursor)
 const email='csq666@muse.ai'
 document.querySelectorAll('.contact').forEach(b=>b.onclick=()=>{
- show('给 CSQ666 写信',email,'<a class="btn primary" href="mailto:'+email+'">打开邮件应用 ↗</a>')
+ show('给 CSQ666 写信',email,'<div class="mail-actions"><a class="btn primary" href="mailto:'+email+'">打开邮件应用 ↗</a><button class="copy-email" aria-live="polite">复制邮箱</button></div>')
+ const copy=dialog.querySelector('.copy-email')
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(email)
+   copy.textContent='已复制 ✓'
+  }catch{
+   const range=document.createRange()
+   range.selectNodeContents(dialog.querySelector('article p'))
+   const selection=getSelection()
+   selection.removeAllRanges()
+   selection.addRange(range)
+   copy.textContent='已选中，请手动复制'
+  }
+ }
 })
 const theme=$('#theme')
 function syncTheme(){

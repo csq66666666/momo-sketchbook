@@ -33,7 +33,23 @@
  $('.prev').onclick=()=>display(index-1)
  $('.next').onclick=()=>display(index+1)
  $('.dismiss').onclick=()=>viewer.close()
- viewer.onclose=()=>document.body.append(cursor)
+ let shot=location.hash.match(/^#shot-(\d+)$/)
+ if(shot&&!document.body.classList.contains('book-preview')){
+  const card=photos.find(el=>el.querySelector('img').dataset.full==='assets/auroral/'+shot[1]+'.webp')
+  if(card){
+   card.focus({preventScroll:true})
+   card.click()
+  }
+ }
+ viewer.onclose=()=>{
+  document.body.append(cursor)
+  if(shot){
+   shot=null
+   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+   photos[index].focus({preventScroll:true})
+   photos[index].scrollIntoView({block:'center',behavior:'instant'})
+  }
+ }
  viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
  viewer.onkeydown=e=>{
   if(e.key==='ArrowLeft')display(index-1)

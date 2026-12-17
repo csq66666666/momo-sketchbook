@@ -15,7 +15,6 @@ hills-line.svg
 hills.html
 hills.svg
 idle.js
-index.html
 latin.ttf
 media.css
 media.html

@@ -24,7 +24,7 @@
   const begin=performance.now()
   let completed=0
   const assets=[
-   ...Array.from(document.images,image=>image.decode()),
+   ...Array.from(document.querySelectorAll('img:not([loading=lazy])'),image=>image.decode()),
    ...['700 35px signature','700 40px pen','800 64px particle-ink','40px ink'].map(font=>document.fonts.load(font))
   ]
   function update(value){

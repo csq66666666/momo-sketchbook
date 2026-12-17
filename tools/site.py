@@ -129,6 +129,17 @@ def render():
     pages["notes.html"] = page("随笔", "CSQ666 的日常随笔与创作记录。",
         '<section id="notes"><h1 class="chapter">随笔<em>Notes</em></h1>'
         '<div class="list">' + "\n".join(cards) + "</div></section>")
+    # Only the delimited list on the hand-authored homepage is generated.
+    home = read("index.html")
+    start, end = "<!-- latest:start -->", "<!-- latest:end -->"
+    if home.count(start) != 1 or home.count(end) != 1 or home.index(start) >= home.index(end):
+        raise ValueError("Check latest markers in index.html")
+    latest = []
+    for i, (day, slug, title, summary, _) in enumerate(posts[:3], 1):
+        stamp = f'<time datetime="{day}">{day:%m.%d}</time>' if day != date.min else ""
+        latest.append(f'<a href="{slug}.html"><em>{i:02}</em><div>{title}<small>{summary}</small></div>{stamp}<span>↗</span></a>')
+    feed = "\n".join(latest) or "<p>下一篇正在写。</p>"
+    pages["index.html"] = home.split(start)[0] + start + "\n" + feed + "\n" + end + home.split(end)[1]
     return pages
 
 
@@ -177,7 +188,7 @@ def main():
     changes = []
     for name, content in pages.items():
         path = ROOT / name
-        if path.exists() and MARK not in read(path):
+        if name != "index.html" and path.exists() and MARK not in read(path):
             raise ValueError(f"Refusing to overwrite manual page {name}")
         if not path.exists() or read(path) != content:
             changes.append(name)
@@ -193,7 +204,7 @@ def main():
             for name in files:
                 archive.write(ROOT / name, name)
         print("dist/site.zip")
-    print(f"{action} OK: {len(pages)-1} posts, {len(files)} public files")
+    print(f"{action} OK: {len(pages)-2} posts, {len(files)} public files")
 
 
 if __name__ == "__main__":
