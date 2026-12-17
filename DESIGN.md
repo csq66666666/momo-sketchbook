@@ -1,0 +1,33 @@
+# 手绘界面维护笔记
+
+| 文件 | 内容 |
+| --- | --- |
+| index.html、about.html | 首页、个人介绍 |
+| works.html、hills.html、radio.html、coffee.html | 作品目录和三件作品 |
+| notes.html、note-1.html 至 note-3.html | 随笔目录和正文 |
+| media.html、media.css、media.js | 影像页的全部、图片和视频筛选，以及图片放大、键盘和触屏切换 |
+| sketchbook.mp4 | 由首页插画动画导出的 10 秒无声短片，1200 × 800，24 帧/秒 |
+| style.css、pages.css、motion.css | 全站样式、内页布局、动画 |
+| app.js、motion.js、cord.js | 联系弹窗和主题状态、插画互动、拉绳开关 |
+| ParticleText.js | 由提供的 React Bits ParticleText 源码适配的原生 Canvas 首页粒子标题，参数在 settings 中 |
+| idle.js | 首页和关于页的人物呼吸、前臂与画笔联动、小猫互动、纸飞机浮动与盆栽摇曳 |
+| github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
+| hero.png、auroral.png | 首页手绘插画与关于页的海边配图 |
+| opening.js、book.css、flower.svg、river.svg | 首次开场、进度显示、小花图标、内页转场、山城线稿及手账样式 |
+| turn.js | 根据首页、作品、随笔、影像和关于我的顺序切换翻页方向。跨页用 sessionStorage 传递目标页，禁用存储或启用减少动态效果时保留原生跳转 |
+| hills.svg、radio.svg、coffee.svg | 插画成稿。对应的 -line.svg 是由成稿提取的线条版 |
+
+## 自定义
+
+- 个人介绍、开源项目与工具箱依据 GitHub 主页和仓库说明手动整理，未自动同步。插画和随笔仍是示例。全站联系邮箱由 `app.js` 中的 `email` 常量统一设置。
+- 首页开场按图片、字体就绪数量显示进度。同一会话自动播放一次，可用 Esc 跳过、页脚重播。启用系统减少动态效果后跳过开场。插画对比条支持拖动和键盘方向键。
+- `motion.js` 中的 `watchSketchbook` 按元素离开的方向重播滚动入场效果，卡片、编号圈线、插画和文字的动画在 `motion.css` 中。新增内容时沿用相应的卡片或正文样式即可。
+- 随笔页共用 templates/notes.html，其余页面分别维护页头和导航。新增插画作品时，复制对应详情页，更新标题、正文、目录链接和下一篇链接。首页精选作品单独维护。
+- 插画眼睛、纸飞机和小猫的交互位置与原图对应。更换主图后检查 `motion.js`、`motion.css` 和 `style.css` 中的坐标。
+- `idle.js` 使用 1536 × 1024 原图坐标定义各部位的轮廓和转轴。更换插画时请重新标定这些区域，或移除首页和关于页对该脚本的引用。系统开启“减少动态效果”时显示静态原图。
+- `strokes` 的每行依次是秒数、笔尖横坐标、纵坐标和抬笔高度。`sleep()` 控制猫的呼吸和耳朵，`pet()` 响应鼠标或触摸。插画离开视口后会暂停绘制。
+- 本地字体为 Caveat 和 ZCOOL KuaiLe 子集。新增文字缺字时会使用系统字体。字体许可见 caveat-license.txt 和 zcoolkuaile-license.txt。
+- 修改首页标题时，请同步编辑 `index.html` 中 `.particle-title button` 的文字和无障碍标签。按钮末尾的 `span` 包裹橙色名字。点击或按 Enter 可触发散开。系统开启“减少动态效果”时显示静态标题。
+- `ParticleText.js` 中的 `density` 是采样间距，数值越小粒子越密。字形按 `letters` 中的比例逐字放大，倾角由 `motion.css` 中的 `--tilt` 控制。`cord.js` 用九段绳索模拟日月小猫挂件。横向拖动或上提可以摆弄绳子，下拉松开或轻点会让小猫翻面、切换昼夜。
+
+提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。

@@ -1,39 +1,87 @@
 # CSQ666 · 个人速写簿
 
-手绘风个人网站，使用原生 HTML、CSS 和 JavaScript。插画、字体和脚本均保存在仓库内，无需安装依赖或构建。
+[公开仓库](https://github.com/csq66666666/momo-sketchbook) · 分支 `main` · [给 Muse 的交接任务](MUSE.md) · [手绘界面维护笔记](DESIGN.md)
 
-## 继续编辑
+这是一个静态多页网站。克隆后双击 `index.html` 就能浏览。**上线只发布 `dist/site.zip` 解压后的内容。** 生成和检查使用 Python 3.11+ 标准库，可以在本地完成。服务器只需提供静态文件服务。
 
-在编辑器中克隆本仓库，打开项目根目录。双击 `index.html` 即可浏览。也可以在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 预览。
+## 初次部署
 
-| 文件 | 内容 |
+```sh
+git clone --branch main https://github.com/csq66666666/momo-sketchbook.git
+cd momo-sketchbook
+git rev-parse HEAD
+python3 tools/site.py check
+python3 tools/site.py pack
+```
+
+Windows 可将 `python3` 换成 `python`。已有工作目录先查看 `git status -sb`，工作区干净且在 main 时运行 `git pull --ff-only origin main`。有本地修改或分叉时保留现场，先核对差异。GitHub 下载的源码 ZIP 需进入含 README 的目录再运行 Python 命令。
+
+1. 记录提交号。`check` 核对生成页与源稿是否一致，校验公开文件清单、HTML 的本地 href、src、poster 以及 CSS 的本地 url。脚本动态加载的资源、外链、页内锚点和视觉效果仍需实测。`pack` 重新检查并生成发布包。命令失败就停下排查，旧包可能仍在。
+2. 在空目录解压预览。以下命令以首次预览为例，后续换一个新目录，避免残留旧文件。
+
+```sh
+python3 -m zipfile -e dist/site.zip dist/preview-1
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/preview-1
+```
+
+3. 打开 http://127.0.0.1:8000/ 。生产部署前确认目标域名、根路径或子路径、现有 Web 服务、发布权限和旧版本位置。通过已授权的连接操作。不要上传整个仓库、源码 ZIP、草稿或密钥。
+4. 将发布包解压到服务器**新的版本目录**，确保该目录直接包含 `index.html`。沿用现有静态站点配置，把目标站点或指定子路径指向这个目录。默认文档为 `index.html`，子路径入口以 `/` 结尾，例如 `/blog/`。保留文件大小写和相对路径，特别是 `ParticleText.js`。允许直接访问每个 HTML，缺失路径返回 404。无需 Node 服务、数据库或单页应用兜底路由。
+5. 保留旧版本与原站点配置。先预览再切换，复查实际 HTTPS 地址、证书、缓存和下方验收项。若失败，将站点指向上个版本并重新验证。首次上线没有旧版本时恢复原配置。记录新旧提交号、发布位置和回退步骤，服务器私有信息只在私下交接。
+
+## 让 Muse 写随笔
+
+一篇稿件对应一个 Markdown 文件。源稿放在 `content/notes/`，页面外壳在 `templates/notes.html`。目录 `notes.html` 和各篇 `note-*.html` 均由工具生成。直接修改生成页会被下次构建覆盖。
+
+**只写草稿**时复制 [模板](templates/note.md) 到本地 `drafts/`，或在私有工作区撰写。`drafts/` 已忽略，私有配图也留在这里。公开仓库的提交历史可见，切勿提交未公开资料。`content/notes/` 里的所有 .md 都会公开，日期只用于显示和排序，不会定时发布。
+
+**确认发布**后将定稿保存为 `content/notes/note-first-sketch.md`，文件名只使用小写英文字母、数字和单连字符，统一以 `note-` 开头。文件名决定永久地址 `note-first-sketch.html`，后续改标题保留文件名。
+
+```md
++++
+title = "一张速写的下午"
+summary = "铅笔落到纸上的时候，我先画了窗边的光。"
+date = 2026-12-17
++++
+
+这里写正文，段落之间留一个空行。
+
+## 小标题
+
+![桌边的猫](hero.png)
+
+相关内容见[作品页](works.html)。
+```
+
+- 保存为 UTF-8。头部使用 TOML，日期换成实际发布日期，格式为不带引号的 YYYY-MM-DD。按日期从新到旧排列，同日按文件名升序。三篇旧示例保留原链接和无日期状态。末篇链接回首篇。
+- 支持段落、二三级标题、`- ` 无序列表、双星号加粗、行内代码、三反引号代码块、链接和单独一行的本地图片。使用简单语法，避免嵌套、表格和原始 HTML。链接支持 HTTP、HTTPS、mailto 和站内 HTML 文件。
+- 路径从网站根目录写起，省略开头的斜杠。新图可放 `assets/first-sketch.webp`，同一路径逐行登记到 `tools/public.txt`。只列出可公开的静态文件，勿列生成页。图片写有意义的替代文字。
+
+```sh
+python3 tools/site.py build
+python3 tools/site.py check
+python3 tools/site.py pack
+git status --short
+git diff --check
+```
+
+`build` 会更新目录、正文、摘要、日期和下一篇。检查变更后将源稿、公开配图、清单和所有变动的生成页一并提交。确认有发布授权后推送，核对远端提交，再从该提交打包部署。**推送 GitHub 和服务器上线是两个独立步骤**，仓库没有配置自动部署。
+
+撤稿时核对旧链接，移除对应 Markdown 和带生成标记的同名 HTML，再重新构建。工具发现遗留生成页会报错，不会自动删除。公开过的旧内容仍可能存在于 Git 历史中。
+
+## 更新其他内容
+
+| 任务 | 编辑入口 |
 | --- | --- |
-| index.html、about.html | 首页、个人介绍 |
-| works.html、hills.html、radio.html、coffee.html | 作品目录和三件作品 |
-| notes.html、note-1.html 至 note-3.html | 随笔目录和正文 |
-| media.html、media.css、media.js | 影像页的全部、图片和视频筛选，以及图片放大、键盘和触屏切换 |
-| sketchbook.mp4 | 由首页插画动画导出的 10 秒无声短片，1200 × 800，24 帧/秒 |
-| style.css、pages.css、motion.css | 全站样式、内页布局、动画 |
-| app.js、motion.js、cord.js | 联系弹窗和主题状态、插画互动、拉绳开关 |
-| ParticleText.js | 由提供的 React Bits ParticleText 源码适配的原生 Canvas 首页粒子标题，参数在 settings 中 |
-| idle.js | 首页和关于页的人物呼吸、前臂与画笔联动、小猫互动、纸飞机浮动与盆栽摇曳 |
-| github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
-| hero.png、auroral.png | 首页手绘插画与关于页的海边配图 |
-| opening.js、book.css、flower.svg、river.svg | 首次开场、进度显示、小花图标、内页转场、山城线稿及手账样式 |
-| turn.js | 根据首页、作品、随笔、影像和关于我的顺序切换翻页方向。跨页用 sessionStorage 传递目标页，禁用存储或启用减少动态效果时保留原生跳转 |
-| hills.svg、radio.svg、coffee.svg | 插画成稿。对应的 -line.svg 是由成稿提取的线条版 |
+| 作品和开源项目 | 在 `works.html` 复制同类卡片，首页精选在 `index.html` 单独维护。新插画页可复制 `coffee.html`，同步调整标题、摘要、插图和上一层目录、下一件链接。 |
+| 图片与短片 | 在 `media.html` 的 `.album` 内复制 `button.photo` 或 `figure.film`，更新 src、alt、说明、视频封面与时长。检查图片和视频筛选。 |
+| 个人介绍和联系方式 | `about.html` 维护介绍，`app.js` 内 email 当前为 `csq666@muse.ai`。GitHub 主页为 https://github.com/csq66666666 。 |
+| 导航和动画 | 随笔共用 `templates/notes.html`，其余页独立维护导航。改顺序时同步 `turn.js`。动画、字体、插画坐标和许可证见 [DESIGN.md](DESIGN.md)。 |
 
-## 自定义
+新建手写 HTML、脚本、样式、图片或视频都要加入 `tools/public.txt`。资源文件名建议使用小写英文、数字和连字符。更新后同样执行 build、check、pack。
 
-- 个人介绍、开源项目与工具箱依据 GitHub 主页和仓库说明手动整理，未自动同步。插画和随笔仍是示例。全站联系邮箱由 `app.js` 中的 `email` 常量统一设置。
-- 首页开场按图片、字体就绪数量显示进度。同一会话自动播放一次，可用 Esc 跳过、页脚重播。启用系统减少动态效果后跳过开场。插画对比条支持拖动和键盘方向键。
-- `motion.js` 中的 `watchSketchbook` 按元素离开的方向重播滚动入场效果，卡片、编号圈线、插画和文字的动画在 `motion.css` 中。新增内容时沿用相应的卡片或正文样式即可。
-- 每页有独立的页头和导航。新增作品或随笔时，复制对应详情页，更新标题、正文、目录链接和下一篇链接。首页精选作品单独维护。
-- 插画眼睛、纸飞机和小猫的交互位置与原图对应。更换主图后检查 `motion.js`、`motion.css` 和 `style.css` 中的坐标。
-- `idle.js` 使用 1536 × 1024 原图坐标定义各部位的轮廓和转轴。更换插画时请重新标定这些区域，或移除首页和关于页对该脚本的引用。系统开启“减少动态效果”时显示静态原图。
-- `strokes` 的每行依次是秒数、笔尖横坐标、纵坐标和抬笔高度。`sleep()` 控制猫的呼吸和耳朵，`pet()` 响应鼠标或触摸。插画离开视口后会暂停绘制。
-- 本地字体为 Caveat 和 ZCOOL KuaiLe 子集。新增文字缺字时会使用系统字体。字体许可见 caveat-license.txt 和 zcoolkuaile-license.txt。
-- 修改首页标题时，请同步编辑 `index.html` 中 `.particle-title button` 的文字和无障碍标签。按钮末尾的 `span` 包裹橙色名字。点击或按 Enter 可触发散开。系统开启“减少动态效果”时显示静态标题。
-- `ParticleText.js` 中的 `density` 是采样间距，数值越小粒子越密。字形按 `letters` 中的比例逐字放大，倾角由 `motion.css` 中的 `--tilt` 控制。`cord.js` 用九段绳索模拟日月小猫挂件。横向拖动或上提可以摆弄绳子，下拉松开或轻点会让小猫翻面、切换昼夜。
+## 上线验收
 
-提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。
+- 手机和桌面分别查看首页、作品、随笔、影像、关于我。直接打开详情页并刷新，测试下一篇与返回目录。
+- 测试开场跳过、粒子标题、拉绳昼夜切换、滚动入场、猫咪互动、GitHub 链接和联系弹窗。检查减少动态效果下的可读性。
+- 检查图片放大、筛选、视频播放和拖动进度。查看浏览器控制台和网络面板，确认字体、图片、脚本、样式及视频正常加载。
+- 检查发布目录只含本次清单和生成页，未包含 `.git`、`content/`、`drafts/`、`tools/` 或源码文档。

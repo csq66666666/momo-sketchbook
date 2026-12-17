@@ -1,12 +1,13 @@
 ;(() => {
- const gallery=$('.album'),movie=$('.film video'),viewer=$('#viewer')
+ const gallery=$('.album'),viewer=$('#viewer')
+ const pauseFilms=()=>all('.film video').forEach(video=>video.pause())
  const photos=[...all('.photo')]
  let index=0,startX=null
  for(const filter of all('.filters button')){
   filter.onclick=()=>{
    const kind=filter.dataset.kind
    if(gallery.dataset.filter===kind)return
-   if(kind==='photo')movie.pause()
+   if(kind==='photo')pauseFilms()
    gallery.dataset.filter=kind
    for(const b of all('.filters button'))b.setAttribute('aria-pressed',String(b===filter))
    for(const item of gallery.children){
@@ -24,7 +25,7 @@
   if(!reduced.matches)picture.animate([{opacity:.45,scale:.97},{opacity:1,scale:1}],220)
  }
  photos.forEach((card,i)=>card.onclick=()=>{
-  movie.pause()
+  pauseFilms()
   display(i)
   viewer.append(cursor)
   viewer.showModal()

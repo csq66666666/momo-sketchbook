@@ -1,0 +1,5 @@
+/dist/
+/drafts/
+__pycache__/
+.env
+.env.*
