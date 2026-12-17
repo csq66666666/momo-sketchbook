@@ -1,5 +1,6 @@
 // Articulated cutouts in hero.png coordinates. Keep the face and desk pinned.
 ;(() => {
+ if(document.body.classList.contains('book-preview'))return
  const portrait = document.querySelector('.art')
  const source = portrait.querySelector('img')
  const layer = document.createElement('canvas')

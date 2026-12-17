@@ -583,7 +583,7 @@ const sampleText = async () => {
   const maxParticles = 9000;
   const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
   const selected = targets.filter((_, index) => index % stride === 0);
-  const intro = introPending && !reducedMotion;
+  const intro = introPending && !reducedMotion && !document.body.classList.contains('turn-in');
   introPending = false;
 
   width = nextWidth;

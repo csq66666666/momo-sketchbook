@@ -14,7 +14,7 @@
 | github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
 | hero.png、auroral.png | 首页手绘插画与关于页的海边配图 |
 | opening.js、book.css、flower.svg、river.svg | 首次开场、进度显示、小花图标、内页转场、山城线稿及手账样式 |
-| turn.js | 根据首页、作品、随笔、影像和关于我的顺序切换翻页方向。跨页用 sessionStorage 传递目标页，禁用存储或启用减少动态效果时保留原生跳转 |
+| turn.js | 以屏幕中线为书脊，按导航顺序正翻或反翻。翻页时临时加载两个同站 iframe，分别显示目标页底面和纸背。book.css 的 .book-stage 控制透视、速度和投影。预览超时、禁用存储或开启减少动态效果时使用普通跳转。 |
 | hills.svg、radio.svg、coffee.svg | 插画成稿。对应的 -line.svg 是由成稿提取的线条版 |
 
 ## 自定义
@@ -31,3 +31,5 @@
 - `ParticleText.js` 中的 `density` 是采样间距，数值越小粒子越密。字形按 `letters` 中的比例逐字放大，倾角由 `motion.css` 中的 `--tilt` 控制。`cord.js` 用九段绳索模拟日月小猫挂件。横向拖动或上提可以摆弄绳子，下拉松开或轻点会让小猫翻面、切换昼夜。
 
 提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。
+
+部署时若现有站点禁止同源页面嵌入，翻页会超时并自动使用普通跳转。预览由 turn.js 标记为 book-preview，避免在预览内再次开场或启动人物动画。以后加访问统计时应排除这类预览。

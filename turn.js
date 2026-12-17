@@ -1,80 +1,110 @@
-// Two halves of a paper turn meet on the same frame across HTML documents.
+// The two faces share a hinge. Each preview is clipped to its half of the spread.
 ;(() => {
- const pages = ['index.html','works.html','notes.html','media.html','about.html']
- const key = 'csq.paper-turn'
- const reduce = matchMedia('(prefers-reduced-motion: reduce)')
- const here = location.pathname.split('/').pop() || pages[0]
- let sheet, timer, leaving = false
- function clearSheet(){
-  clearTimeout(timer)
-  sheet?.remove()
-  leaving = false
-  document.body.classList.remove('turn-out')
+ const pages=['index.html','works.html','notes.html','media.html','about.html']
+ const key='csq.book.arrival'
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const preview=window!==top && window.name==='sketchbook-preview'
+ if(preview){
+  document.documentElement.style.overflow='hidden'
+  document.body.classList.add('turn-in','book-preview')
+  addEventListener('load',async()=>{
+   await document.fonts.ready
+   requestAnimationFrame(()=>parent.postMessage('sketchbook-painted','*'))
+  })
+  return
  }
- function show(direction, entering){
-  clearSheet()
-  const panel = document.createElement('div')
-  panel.className = 'paper-turn '+(entering?'reveal':'cover-page')+(direction<0?' reverse':'')
-  panel.setAttribute('aria-hidden','true')
-  panel.innerHTML = `<div class="turn-sheet">
-    <svg viewBox="0 0 380 145">
-     <path stroke-dasharray="6 9" d="M364 119C290 138 226 72 264 51C300 34 300 108 235 108Q171 110 135 73"/>
-     <g stroke-width="3.6" stroke-linejoin="round">
-      <path fill="var(--leaf)" d="M145 22L25 42L119 112Z"/>
-      <path fill="var(--edge)" d="M25 42L145 22L95 67Z"/>
-      <path fill="var(--edge)" d="M25 42L95 67L111 92L118 73Z"/>
-      <path d="M18 23l-8 -9m23 4L31 5m-7 63L9 74"/>
-     </g>
-     <path fill="var(--edge)" d="M183 21q1 14 14 15q-13 2-14 16q-2-14-14-16q12-1 14-15Z"/>
-    </svg>
-   </div>`
-  document.body.style.setProperty('--reading',direction<0?'-1':'1')
-  sheet = panel
-  document.body.classList.add(entering?'turn-in':'turn-out')
-  document.body.append(panel)
-  return panel
- }
- // Consume a one-use handoff before the first paint, including on file://.
  try{
-  const data = JSON.parse(sessionStorage.getItem(key))
+  const data=JSON.parse(sessionStorage.getItem(key))
   sessionStorage.removeItem(key)
-  const index = pages.indexOf(here)
-  if(data && data.url === location.href && index>=0 && Date.now()-data.time<6000 && !reduce.matches){
-   const panel = show(data.direction,true)
-   panel.firstElementChild.addEventListener('animationend',e=>{
-    if(e.target===panel.firstElementChild && sheet===panel)clearSheet()
-   })
-   timer = setTimeout(clearSheet,600)
-  }
- }catch{}
+  if(data?.url===location.href && Date.now()-data.time<8000)
+   document.body.classList.add('turn-in')
+ }catch{return}
 
- document.addEventListener('click',e=>{
-  if(e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || reduce.matches)return
-  const link=e.target.closest('a[href]')
-  if(!link || !(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute('download'))return
-  const dest = new URL(link.href)
-  const index = pages.indexOf(dest.pathname.split('/').pop())
-  if(index<0 || dest.hash || dest.pathname===location.pathname || dest.protocol!==location.protocol || new URL('.',dest).href!==new URL('.',location.href).href)return
-  const current = [...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current'))
-  const direction=index>current?1:-1
-  try{
-   sessionStorage.setItem(key,JSON.stringify({url:dest.href,direction,time:Date.now()}))
-  }catch{return}
-  e.preventDefault()
-  const panel=show(direction,false)
-  leaving=true
+ let book,timeout
+ function reset(){
+  clearTimeout(timeout)
+  book?.cleanup()
+  book?.remove()
+  book=null
+ }
+ addEventListener('pagehide',reset)
+ addEventListener('pageshow',e=>{if(e.persisted)reset()})
+
+ function snapshot(){
+  const copy=document.createElement('div')
+  copy.className='print-copy'
+  copy.style.width=document.documentElement.clientWidth+'px'
+  copy.style.top=-scrollY+'px'
+  for(const node of document.querySelectorAll('body > header,body > main,body > footer')){
+   const clone=node.cloneNode(true)
+   const originals=node.querySelectorAll('canvas')
+   clone.querySelectorAll('canvas').forEach((canvas,i)=>{
+    if(canvas.width && canvas.height)canvas.getContext('2d').drawImage(originals[i],0,0)
+   })
+   copy.append(clone)
+  }
+  return copy
+ }
+
+ function openBook(dest,backwards){
+  const spread=document.createElement('div')
+  book=spread
+  spread.className='book-stage'+(backwards?' previous':'')
+  spread.inert=true
+  spread.setAttribute('aria-hidden','true')
+  spread.innerHTML=`<div class="book-under"></div>
+    <div class="book-cast"></div><div class="book-spine"></div>
+    <div class="book-leaf"><div class="book-front"></div><div class="book-back"></div></div>`
+  const leaf=spread.querySelector('.book-leaf')
+  const pending=new Set()
+  let navigating=false
   function go(){
-   if(sheet!==panel || !leaving)return
-   leaving=false
-   clearTimeout(timer)
-   timer=setTimeout(clearSheet,3800)
+   if(book!==spread || navigating)return
+   navigating=true
+   clearTimeout(timeout)
+   if(spread.classList.contains('flipping')){
+    try{sessionStorage.setItem(key,JSON.stringify({url:dest.href,time:Date.now()}))}catch{}
+   }
+   timeout=setTimeout(reset,4000)
    location.assign(dest.href)
   }
-  panel.firstElementChild.addEventListener('animationend',e=>{
-   if(e.target===panel.firstElementChild)go()
-  })
-  timer=setTimeout(go,390)
+  timeout=setTimeout(go,1100)
+  function painted(e){
+   if(e.data!=='sketchbook-painted'||!pending.delete(e.source)||pending.size)return
+   window.removeEventListener('message',painted)
+   if(book!==spread||navigating)return
+   clearTimeout(timeout)
+   spread.querySelector('.book-front').append(snapshot())
+   spread.classList.add('flipping')
+   leaf.addEventListener('animationend',e=>{
+    if(e.target===leaf)go()
+   })
+   timeout=setTimeout(go,1000)
+  }
+  addEventListener('message',painted)
+  spread.cleanup=()=>removeEventListener('message',painted)
+  document.body.append(spread)
+  for(const face of spread.querySelectorAll('.book-under,.book-back')){
+   const frame=document.createElement('iframe')
+   frame.name='sketchbook-preview'
+   frame.tabIndex=-1
+   frame.src=dest.href
+   face.append(frame)
+   pending.add(frame.contentWindow)
+  }
+ }
+
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduce.matches)return
+  const link=e.target.closest('a[href]')
+  if(!(link instanceof HTMLAnchorElement)||link.target||link.hasAttribute('download'))return
+  const dest=new URL(link.href)
+  const index=pages.indexOf(dest.pathname.split('/').pop())
+  if(index<0||dest.hash||dest.pathname===location.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
+  const current=pages.indexOf(location.pathname.split('/').pop()||pages[0])
+  const chapter=current<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):current
+  e.preventDefault()
+  reset()
+  openBook(dest,index<chapter)
  })
- window.addEventListener('pagehide',clearSheet)
- window.addEventListener('pageshow',e=>{if(e.persisted)clearSheet()})
 })()

@@ -71,7 +71,7 @@ function watchSketchbook(){
     const side=rect.bottom<0?'above':'below'
     if(pending.get(el)!==side)outgoing.push({el,side})
    }else if(rect.bottom>0 && rect.top<height){
-    if(pending.has(el)||(initial&&el.dataset.paper!=='intro')){
+    if(pending.has(el)||(initial&&!document.body.classList.contains('turn-in')&&el.dataset.paper!=='intro')){
      incoming.push({el,rect,side:pending.get(el)||'below'})
     }
    }else if(initial){
