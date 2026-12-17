@@ -10,9 +10,9 @@ function show(title,body,extra='',before=''){
 $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 dialog.onclose=()=>document.body.append(cursor)
-const email='hello@example.com'
+const email='csq666@muse.ai'
 document.querySelectorAll('.contact').forEach(b=>b.onclick=()=>{
- show('给 CSQ666 写信',email+(email.endsWith('@example.com')?'（示例邮箱）':''),'<a class="btn primary" href="mailto:'+email+'">打开邮件应用 ↗</a>')
+ show('给 CSQ666 写信',email,'<a class="btn primary" href="mailto:'+email+'">打开邮件应用 ↗</a>')
 })
 const theme=$('#theme')
 function syncTheme(){
