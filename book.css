@@ -252,5 +252,43 @@ dialog:has(.project-print) p{margin:8px 0 16px;line-height:1.65}
 @media(max-width:760px){
  dialog .project-print:has(img+img){display:grid;gap:12px;max-height:none}
  dialog .project-print img:not(:only-child){width:100%;height:auto;max-height:68dvh}
- dialog:has(.project-print img+img) .close{position:sticky;float:right;top:0;margin:-38px 0 0;z-index:1;background:var(--paper);border-radius:50%;width:38px}
+}
+
+/* Keep the touch target wider than the ink, including in landscape. */
+@media(max-width:760px),(pointer:coarse){
+ header nav a{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px}
+ header nav a:after{width:86%;left:7%}
+ header .github{min-width:44px}
+ header .contact,.filters button,.copy-email,#cover button{min-height:44px}
+ footer a,footer button,.shelf a,.detail>a:first-child,.contents a,.more{display:inline-flex;align-items:center;min-height:44px}
+ .more:after{bottom:4px}
+ .contents{padding-block:6px}
+ .contents summary{min-height:44px;padding:11px 0}
+ .contents ol{margin:0 0 6px}
+ .contents a{line-height:1.5;padding-block:6px}
+ .note-find input{min-height:44px;font-size:16px}
+ .note-find label{padding-block:3px}
+ dialog:has(>article){padding-top:0;overscroll-behavior:contain}
+ dialog:has(>article) .close{position:sticky;display:block;top:2px;margin:0 -10px 0 auto;width:44px;height:44px;line-height:1;background:var(--paper);border-radius:50%;z-index:2}
+ #viewer{overscroll-behavior:contain}
+ footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(min-width:761px) and (max-width:960px) and (pointer:coarse){
+ header{gap:8px}
+ header nav{gap:1vw}
+ header .contact{padding-inline:10px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:960px){
+ header{height:auto;min-height:72px}
+ #theme{height:72px}
+ #theme canvas{width:148px;height:170px}
+ .index .hero{padding-top:12px;gap:0;flex-direction:row;justify-content:space-between}
+ .hero .intro{width:48%;text-align:left}
+ .hero .art{width:51%;margin:0}
+ .hero .hello{font-size:30px;margin:0}
+ .hero .particle-title{font-size:4.65vw;margin:.2em 0 .38em}
+ .hero .intro p{font-size:14px;line-height:1.65;margin:0 0 12px}
+ .hero .actions{gap:16px;justify-content:flex-start;font-size:14px;flex-wrap:wrap}
+ .hero .btn{padding:9px 14px;gap:8px;min-height:44px}
+ main:not(.index){padding-top:22px}
 }
