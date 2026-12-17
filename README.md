@@ -30,6 +30,6 @@
 - `strokes` 的每行依次是秒数、笔尖横坐标、纵坐标和抬笔高度。`sleep()` 控制猫的呼吸和耳朵，`pet()` 响应鼠标或触摸。插画离开视口后会暂停绘制。
 - 本地字体为 Caveat 和 ZCOOL KuaiLe 子集。新增文字缺字时会使用系统字体。字体许可见 caveat-license.txt 和 zcoolkuaile-license.txt。
 - 修改首页标题时，请同步编辑 `index.html` 中 `.particle-title button` 的文字和无障碍标签。按钮末尾的 `span` 包裹橙色名字。点击或按 Enter 可触发散开。系统开启“减少动态效果”时显示静态标题。
-- `ParticleText.js` 中的 `density` 是采样间距，数值越小粒子越密。标题倾角由 `motion.css` 中的 `--tilt` 控制。`cord.js` 用九段绳索和带重量的小吊灯模拟拉绳。横向拖动或上提可以摆弄绳子，下拉松开或轻点可以切换昼夜。
+- `ParticleText.js` 中的 `density` 是采样间距，数值越小粒子越密。字形按 `letters` 中的比例逐字放大，倾角由 `motion.css` 中的 `--tilt` 控制。`cord.js` 用九段绳索模拟日月小猫挂件。横向拖动或上提可以摆弄绳子，下拉松开或轻点会让小猫翻面、切换昼夜。
 
 提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。

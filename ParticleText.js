@@ -50,6 +50,23 @@ const waitForFonts = async font => {
 const container = document.querySelector('.particle-title')
 const button = container.querySelector('button')
 const canvas = container.querySelector('canvas')
+const letters = [];
+const nameNode = button.querySelector('span');
+const total = Array.from(button.textContent).length;
+for (const node of [...button.childNodes]) {
+  const name = node === nameNode;
+  const parts = Array.from(node.textContent, char => {
+    const scale = .78 + .57 * (letters.length / Math.max(1,total - 1)) ** 1.35;
+    letters.push({char,scale,name});
+    const el = document.createElement('bdi');
+    el.textContent = char;
+    el.style.fontSize = scale+'em';
+    if (char === '，') el.style.marginRight = '-.37em';
+    return el;
+  });
+  if (name) node.replaceChildren(...parts);
+  else node.replaceWith(...parts);
+}
 const settings = {
   text: button.textContent, particleSize: 2.05, density: 2.55,
   color: 'currentColor', highlightColor: '#ff5a36', highlightMode: 'motion',
@@ -510,38 +527,34 @@ const sampleText = async () => {
   const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
   if (!offCtx) return;
 
-  const content = String(s.text || ' ');
-  const maxTextWidth = nextWidth * 0.89;
-  offCtx.font = font;
-  let metrics = offCtx.measureText(content);
-  const measuredWidth = Math.max(1, metrics.width);
-  if (measuredWidth > maxTextWidth) {
-    resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / measuredWidth));
-    font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
-    await waitForFonts(font);
-    if (currentBuild !== buildId) return;
-    offCtx.font = font;
-    metrics = offCtx.measureText(content);
+  // Measure every glyph at its own size, then fit the whole signature as one line.
+  const layout = size => {
+    let width = 0, ascent = 0, descent = 0;
+    const glyphs = letters.map(({char,scale,name}) => {
+      const font = `${s.fontWeight} ${size*scale}px ${resolvedFamily}`;
+      offCtx.font = font;
+      const metrics = offCtx.measureText(char);
+      const x = width;
+      width += metrics.width * (char === '，' ? .63 : 1);
+      ascent = Math.max(ascent,metrics.actualBoundingBoxAscent);
+      descent = Math.max(descent,metrics.actualBoundingBoxDescent);
+      return {font,char,x,name};
+    });
+    return {glyphs,width,ascent,descent};
+  };
+  const measured = layout(resolvedSize);
+  resolvedSize *= Math.min(1, nextWidth * .88 / measured.width);
+  const line = layout(resolvedSize);
+  const padding = 16;
+  offscreen.width = Math.ceil(line.width) + padding*2;
+  offscreen.height = Math.ceil(line.ascent+line.descent) + padding*2;
+  offCtx.fillStyle = '#fff';
+  for(const glyph of line.glyphs){
+    offCtx.font = glyph.font;
+    offCtx.fillText(glyph.char,padding+glyph.x,padding+line.ascent);
   }
-
-  const left = Math.ceil(metrics.actualBoundingBoxLeft || 0);
-  const right = Math.ceil(metrics.actualBoundingBoxRight || metrics.width);
-  const ascent = Math.ceil(metrics.actualBoundingBoxAscent || resolvedSize * 0.78);
-  const descent = Math.ceil(metrics.actualBoundingBoxDescent || resolvedSize * 0.22);
-  const padding = Math.max(12, Math.ceil(resolvedSize * 0.08));
-  const textWidth = Math.max(1, left + right);
-  const textHeight = Math.max(1, ascent + descent);
-
-  offscreen.width = textWidth + padding * 2;
-  offscreen.height = textHeight + padding * 2;
-  offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
-  offCtx.font = font;
-  offCtx.textAlign = 'left';
-  offCtx.textBaseline = 'alphabetic';
-  offCtx.fillStyle = '#ffffff';
-  offCtx.fillText(content, padding + left, padding + ascent);
-  const nameStart = padding + left + offCtx.measureText(button.firstChild.textContent).width;
-
+  const nameStart = padding + (line.glyphs.find(g => g.name)?.x ?? line.width);
+  container.style.setProperty('--name-start', (100*nameStart/offscreen.width)+'%');
   const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
   const targets = [];
   // Scale spacing, dot diameter and idle motion together for dense Chinese characters.
