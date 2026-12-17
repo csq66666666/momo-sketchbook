@@ -13,7 +13,8 @@
 | notes.html、note-1.html 至 note-3.html | 随笔目录和正文 |
 | style.css、pages.css、motion.css | 全站样式、内页布局、动画 |
 | app.js、motion.js、cord.js | 联系弹窗和主题状态、插画互动、拉绳开关 |
-| idle.js | 首页和关于页的人物呼吸、发梢摆动、手腕画画，以及小猫呼吸、抖耳和轻抚反馈 |
+| idle.js | 首页和关于页的人物呼吸、前臂与画笔联动、小猫互动、纸飞机浮动与盆栽摇曳 |
+| github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
 | hero.png、三个 SVG 文件 | 首页插画与作品图 |
 
 ## 自定义

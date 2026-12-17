@@ -1,4 +1,4 @@
-// Articulated cutouts in hero.png coordinates. Keep the face, hands and desk pinned.
+// Articulated cutouts in hero.png coordinates. Keep the face and desk pinned.
 ;(() => {
  const portrait = document.querySelector('.art')
  const source = portrait.querySelector('img')
@@ -109,13 +109,12 @@
   pen.restore()
  }
 
- // Bind the pen to the fingers. The wrist rotates over the fixed sleeve opening.
- const hand=joint('M803 789 L800 748 L808 737 L846 720 L877 662 L898 650 L909 663 L882 716 L898 716 L923 745 Q957 760 951 797 L939 815 L927 816 L913 829 L854 832 L831 817 L804 844 L801 829 L813 794Z',938,792)
- const cuff=joint('M929 734 Q986 714 1015 772 L1016 830 L1001 843 L966 831 L934 817Z',938,792)
- const shirt=new Path2D('M801 783 L798 740 L845 716 L876 654 L903 649 L907 673 L887 712 L905 719 L915 737 L949 756 L956 808 L818 799Z')
- const page=new Path2D('M795 800 Q804 791 820 795 L962 826 L965 837 L828 836 L810 844 L798 842Z')
- const opening=new Path2D('M914 742 Q956 749 964 794 L957 827 L904 819Z')
- const edge=new Path2D('M796 798 Q804 794 817 796 Q897 823 959 827')
+ // A single continuous piece from the nib to the forearm. Only the solid
+ // orange fabric near the elbow overlaps the stationary upper sleeve.
+ const arm=joint('M802 791 L799 746 Q809 729 847 720 L875 661 Q891 646 907 662 L882 716 L903 715 L913 729 Q945 686 977 694 L1054 719 L1056 825 L1025 842 L983 839 L962 829 L922 825 Q892 836 852 831 L830 815 L803 845 L800 826 L812 795Z',1050,784)
+ const shirt=new Path2D('M801 788 L798 740 L845 716 L876 654 L903 649 L907 673 L887 712 L905 719 L915 732 Q944 690 978 694 L1017 727 L1018 832 L953 826 L818 799Z')
+ const page=new Path2D('M795 800 Q804 791 820 795 L924 815 L960 819 L965 837 L828 836 L810 844 L798 842Z')
+ const edge=new Path2D('M796 798 Q804 794 817 796 Q897 823 964 825')
  // Pen-tip coordinates and lift above the page, in seconds.
  const strokes=[
   [0,805,841,0],[.30,815,833,0],[.48,816,837,4],
@@ -130,14 +129,14 @@
   const i=strokes.findIndex(s=>s[0]>t)
   const a=strokes[i-1],b=strokes[i]
   const f=(1-Math.cos(Math.PI*(t-a[0])/(b[0]-a[0])))/2
-  const [,x,y,lift]=a.map((v,j)=>v+(b[j]-v)*f)
+  const [,tipX,y,lift]=a.map((v,j)=>v+(b[j]-v)*f)
+  const x=805+(tipX-805)*.66
   pen.save()
   pen.fillStyle='#ff5918'
   pen.fill(shirt)
   pen.fillStyle='#fff'
   pen.fill(page)
   pen.fillStyle=pen.strokeStyle='#151210'
-  pen.fill(opening)
   pen.lineWidth=7
   pen.lineCap='round'
   pen.stroke(edge)
@@ -146,17 +145,43 @@
   for(const n of [1,4,7]){
    if(i<n)break
    pen.beginPath()
-   pen.moveTo(strokes[n-1][1],strokes[n-1][2])
-   pen.lineTo(i===n?x:strokes[n][1],i===n?y:strokes[n][2])
+   pen.moveTo(805+(strokes[n-1][1]-805)*.66,strokes[n-1][2])
+   pen.lineTo(i===n?x:805+(strokes[n][1]-805)*.66,i===n?y:strokes[n][2])
    pen.stroke()
   }
   pen.restore()
-  const angle=(841-y+lift)*.007
-  // Inverse pivot offset keeps the nib on the same path as the ink.
-  const dx=x-938+133*Math.cos(angle)+49*Math.sin(angle)
-  const dy=y-lift-792+133*Math.sin(angle)-49*Math.cos(angle)
-  cuff(angle*12,0,dx*.48)
-  hand(angle*180/Math.PI,-dy,dx)
+  const angle=Math.asin((841-y+lift)/245)
+  const dx=x-1050+245*Math.cos(angle)+57*Math.sin(angle)
+  const dy=y-lift-784+245*Math.sin(angle)-57*Math.cos(angle)
+  arm(angle*180/Math.PI,-dy,dx)
+ }
+
+ const planeShape='M235 143 L425 105 L424 143 L353 231 L304 227 L289 226 L276 187Z'
+ const paperPlane=joint(planeShape,330,172)
+ const sky=new Path2D(planeShape)
+ const planeButton=portrait.querySelector('#plane')
+ const foliage='M1255 486 H1518 V688 L1423 714 L1420 735 L1403 735 L1398 699 L1348 693 L1288 685 L1255 638Z'
+ const plant=joint(foliage,1410,734,foliage)
+ const leafLeft=joint('M1303 497 H1376 L1406 582 L1398 588 L1303 543Z',1399,579,
+  'M1310 501 H1370 L1400 570 L1390 564 L1310 540Z')
+ const leafRight=joint('M1410 488 H1515 V544 L1430 573 L1410 592Z',1417,573,
+  'M1415 493 H1510 V542 L1418 573Z')
+ function breezeEffects(){
+  pen.fillStyle='#fff'
+  pen.fill(sky)
+  if(!planeButton.classList.contains('flying')){
+   const bob=Math.sin(time*2.1)
+   paperPlane(5*Math.sin(time*2.1+.9),14*bob,9*Math.cos(time*2.1))
+  }
+  const sway=3.1*Math.sin(time*1.65)+1.3*Math.sin(time*2.4)
+  plant(sway)
+  pen.save()
+  pen.translate(1410,734)
+  pen.rotate(sway*Math.PI/180)
+  pen.translate(-1410,-734)
+  leafLeft(6*Math.sin(time*2.3-.8))
+  leafRight(5*Math.sin(time*2.1-1.4))
+  pen.restore()
  }
 
  let visible=false, ready=false, request=0, previous=0, time=0
@@ -176,6 +201,7 @@
   const breath=.5-.5*Math.cos(phase+.19*Math.sin(phase))
   const wind=delay=>Math.sin(phase*1.42-delay)*.85+Math.sin(phase*2.35-delay)*.24+breeze
   pen.clearRect(0,0,1536,1024)
+  breezeEffects()
   fringe(10*wind(.1))
   tuft(16*wind(.45))
   crown(10*wind(.8))

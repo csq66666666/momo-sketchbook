@@ -102,9 +102,10 @@ if(art){
 $('#cat').addEventListener('click',()=>{
  if(!reduced.matches)$('#cat span').animate([{scale:.2,opacity:0},{scale:1.2,offset:.6},{scale:1,opacity:1}],{duration:370})
 })
-if($('.hello'))$('#plane').onclick=()=>{
+$('#plane').onclick=()=>{
  if(reduced.matches||$('.flight'))return
- const from=$('#plane').getBoundingClientRect(),to=$('.hello').getBoundingClientRect()
+ const from=$('#plane').getBoundingClientRect(),to=($('.hello')||$('#about h2')).getBoundingClientRect()
+ $('#plane').classList.add('flying')
  const x=from.left+from.width/2,y=from.top+from.height/2
  const tx=to.right+20,ty=to.top+14
  const flight=document.createElementNS(svgNS,'svg')
@@ -122,6 +123,7 @@ if($('.hello'))$('#plane').onclick=()=>{
   if(t<1&&!reduced.matches)requestAnimationFrame(fly)
   else{
    burst(tx,ty,7)
+   $('#plane').classList.remove('flying')
    flight.animate([{opacity:1},{opacity:0}],280).onfinish=()=>flight.remove()
   }
  }
