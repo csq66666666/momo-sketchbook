@@ -48,7 +48,7 @@ main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 }
 @media(max-width:370px){
  header{column-gap:3px}
- .logo{font-size:28px}
+ .logo{font-size:23px}
  .logo svg{width:32px;margin-right:6px}
  header .btn{padding:7px 10px}
 }

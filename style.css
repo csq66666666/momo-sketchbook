@@ -8,7 +8,8 @@ button,a{color:inherit;background:none;border:none;font:inherit;text-decoration:
 svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 header,nav,.btn,.logo,.actions,.more,h2,footer,.list a{display:flex;align-items:center}
 header{height:110px;gap:32px}
-.logo{font:700 41px pen;letter-spacing:-2px;margin-right:auto;transform:rotate(-4deg)}
+@font-face{font-family:signature;src:url(signature.ttf);font-weight:700}
+.logo{font:700 35px signature,sans-serif;letter-spacing:-1.5px;margin-right:auto;transform:rotate(-4deg);white-space:nowrap}
 .logo svg{width:46px;margin-right:10px;stroke:#171512;stroke-width:2.6;transition:.4s}
 .logo:hover svg{transform:rotate(72deg)}
 .logo span,.hello,h1 span,h2 svg{color:var(--orange)}
@@ -70,7 +71,7 @@ article p{font-size:16px;white-space:pre-line}
 body{width:90%}header{gap:18px}nav{margin-right:0}.actions{gap:24px}.intro{width:48%}.art{width:53%}h1{font-size:7vw}.intro p{font-size:15px}.gallery{gap:15px}}
 @media(max-width:760px){
 header{flex-wrap:wrap;height:auto;padding:20px 0 0;row-gap:10px}
-.logo{font-size:34px}.logo svg{width:38px}header .btn{padding:8px 15px;font-size:14px}
+.logo{font-size:27px}.logo svg{width:38px}header .btn{padding:8px 15px;font-size:14px}
 nav{order:4;width:100%;justify-content:space-around;gap:0;font-size:15px}
 .hero{flex-direction:column;padding:40px 0 49px;gap:40px}
 .intro,.art{width:min(100%,480px);padding:0;margin:0}

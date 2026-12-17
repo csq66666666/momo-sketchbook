@@ -2,7 +2,8 @@
 :root{--spring:cubic-bezier(.21,1.45,.42,1);--ease:cubic-bezier(.2,.75,.25,1)}
 .glyph{display:inline-block}
 @font-face{font-family:particle-ink;src:url(title.ttf);font-weight:800}
-.particle-title{position:relative;font-family:particle-ink,ink;font-weight:800}
+.hero .particle-title{position:relative;font-family:particle-ink,Arial,sans-serif;font-weight:800;font-size:min(4.65vw,65px);line-height:1.55}
+@media(max-width:760px){.hero .particle-title{font-size:min(10.5vw,55px)}}
 .particle-title button{display:block;width:100%;line-height:inherit;transition:none}
 .particle-title canvas{position:absolute;width:110%;height:360px;left:-5%;top:50%;transform:translateY(-50%);pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
