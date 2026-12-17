@@ -4,9 +4,8 @@ const svgNS='http://www.w3.org/2000/svg'
 
 // Split only display lettering. Preserve accessible headings and the original SVG accents.
 $('h1 path')?.setAttribute('pathLength','1')
-all('h1,h2,nav a').forEach(title=>{
+all('h1:not(.particle-title),h2,nav a').forEach(title=>{
  const nodes=[...title.childNodes]
- if(title.matches('.hero h1'))nodes.push($('h1 span').firstChild)
  let index=0
  title.setAttribute('aria-label',title.textContent)
  nodes.filter(n=>n.nodeType===3).forEach(node=>{

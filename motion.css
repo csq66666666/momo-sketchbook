@@ -1,6 +1,15 @@
 /* Keep the stationery still when motion is disabled. */
 :root{--spring:cubic-bezier(.21,1.45,.42,1);--ease:cubic-bezier(.2,.75,.25,1)}
 .glyph{display:inline-block}
+@font-face{font-family:particle-ink;src:url(title.ttf);font-weight:800}
+.particle-title{position:relative;font-family:particle-ink,ink;font-weight:800}
+.particle-title button{display:block;width:100%;line-height:inherit;transition:none}
+.particle-title canvas{position:absolute;width:110%;height:360px;left:-5%;top:50%;transform:translateY(-50%);pointer-events:none}
+.particle-title.ready button{color:transparent}
+@media(prefers-reduced-motion:reduce){
+ .particle-title canvas{display:none}
+ .particle-title.ready button{color:inherit}
+}
 .art .details{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
 .art .idle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .night .details,.night .idle{filter:invert(1) hue-rotate(180deg)}
