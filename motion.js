@@ -1,0 +1,140 @@
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const all=s=>document.querySelectorAll(s)
+const svgNS='http://www.w3.org/2000/svg'
+
+// Split only display lettering. Preserve accessible headings and the original SVG accents.
+$('h1 path')?.setAttribute('pathLength','1')
+all('h1,h2,nav a').forEach(title=>{
+ const nodes=[...title.childNodes]
+ if(title.matches('.hero h1'))nodes.push($('h1 span').firstChild)
+ let index=0
+ title.setAttribute('aria-label',title.textContent)
+ nodes.filter(n=>n.nodeType===3).forEach(node=>{
+  const letters=Array.from(node.data,char=>{
+   const el=document.createElement('bdi')
+   el.className='glyph'
+   el.setAttribute('aria-hidden','true')
+   el.style.setProperty('--i',index++)
+   el.textContent=char
+   return el
+  })
+  node.replaceWith(...letters)
+ })
+ title.addEventListener('pointerenter',()=>{
+  if(reduced.matches)return
+  title.querySelectorAll('.glyph').forEach((letter,i)=>{
+   if(letter.getAnimations().length)return
+   letter.animate([{transform:'none'},{transform:'translateY(-.16em) rotate(-6deg)',offset:.4},{transform:'none'}],{duration:390,delay:i*42})
+  })
+ })
+})
+const observer=new IntersectionObserver(entries=>{
+ for(const item of entries)if(item.isIntersecting){
+  item.target.classList.add('seen')
+  observer.unobserve(item.target)
+ }
+})
+all('main section[id]').forEach(section=>observer.observe(section))
+all('.gallery,.list').forEach(group=>[...group.children].forEach((el,i)=>el.style.setProperty('--i',i)))
+
+// The drawing uses the same coordinate system as the original 1536 × 1024 sheet.
+const art=$('.art')
+if(art){
+art.insertAdjacentHTML('beforeend',`<svg class="details" viewBox="0 0 1536 1024" aria-hidden="true">
+ <g fill="white">
+  <ellipse cx="614" cy="283" rx="13" ry="19"/>
+  <ellipse cx="697" cy="295" rx="14" ry="20"/>
+ </g>
+ <g id="gaze" fill="#151310">
+  <ellipse class="eye" cx="614" cy="283" rx="7.6" ry="13"/>
+  <ellipse class="eye" cx="697" cy="295" rx="8.2" ry="13.6"/>
+ </g>
+ <g stroke="#1d1915" stroke-width="6" fill="none">
+  <path class="mist" d="M332 575q-29-30-4-63"/>
+  <path class="mist" style="animation-delay:-1.5s" d="M368 526q23-24-3-55"/>
+ </g>
+ <g fill="#ff6027"><g transform="translate(1280 308) scale(2)"><use class="glint" href="#star"/></g>
+ <g transform="translate(334 310) scale(1.5)"><use class="glint" style="animation-delay:-1.4s" href="#star"/></g></g>
+ </svg><button id="plane" aria-label="放飞纸飞机"></button>`)
+const gaze=$('#gaze')
+let frame=0
+window.addEventListener('pointermove',e=>{
+ if(reduced.matches||dialog.open||e.pointerType!=='mouse')return
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>{
+  const r=art.getBoundingClientRect()
+  if(r.bottom<0)return
+  const dx=e.clientX-r.left-r.width*.426,dy=e.clientY-r.top-r.height*.28
+  const d=Math.hypot(dx,dy,90)
+  gaze.setAttribute('transform','translate('+dx*6/d+' '+dy*5/d+')')
+ })
+})
+}
+all('.gallery a,.portfolio a').forEach(card=>{
+ const img=card.querySelector('img')
+ card.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return
+  const r=card.getBoundingClientRect()
+  img.style.transform='perspective(750px) rotateY('+((e.clientX-r.left)/r.width-.5)*16+'deg) rotateX('+(0.5-(e.clientY-r.top)/r.height)*12+'deg)'
+ })
+ card.onpointerleave=()=>img.style.transform=''
+})
+function burst(x,y,n){
+ if(reduced.matches)return
+ for(let i=0;i<n;i++){
+  const star=document.createElementNS(svgNS,'svg')
+  star.classList.add('spark')
+  star.setAttribute('viewBox','0 0 24 24')
+  star.innerHTML='<use href="#star"/>'
+  star.style.left=x-8+'px'
+  star.style.top=y-8+'px'
+  document.body.append(star)
+  const angle=i*2*Math.PI/n+.4,r=32+Math.random()*44
+  const end='translate('+Math.cos(angle)*r+'px,'+Math.sin(angle)*r+'px)'
+  star.animate([{transform:'scale(.2)'},{transform:end+' rotate(55deg)',opacity:1,offset:.55},{transform:end+' translateY(8px) scale(.2)',opacity:0}],{duration:530+i*22,easing:'ease-out'}).onfinish=()=>star.remove()
+ }
+}
+document.addEventListener('click',e=>{
+ if(dialog.open||!e.detail||e.target.closest('a,button')&&!e.target.closest('#cat,.logo'))return
+ burst(e.clientX,e.clientY,e.target.closest('#cat')?9:5)
+})
+if(art){
+$('#cat').addEventListener('click',()=>{
+ if(!reduced.matches)$('#cat span').animate([{scale:.2,opacity:0},{scale:1.2,offset:.6},{scale:1,opacity:1}],{duration:370})
+})
+if($('.hello'))$('#plane').onclick=()=>{
+ if(reduced.matches||$('.flight'))return
+ const from=$('#plane').getBoundingClientRect(),to=$('.hello').getBoundingClientRect()
+ const x=from.left+from.width/2,y=from.top+from.height/2
+ const tx=to.right+20,ty=to.top+14
+ const flight=document.createElementNS(svgNS,'svg')
+ flight.classList.add('flight')
+ flight.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;color:var(--orange);z-index:5'
+ flight.innerHTML=`<path stroke-dasharray="5 7" d="M${x} ${y} C${x+140} ${y-160} ${tx+35} ${Math.max(10,ty-180)} ${tx} ${ty}"/><path fill="var(--paper)" stroke-width="3" d="M26 0L-17 -16L-10 0L-17 16ZM-10 0H26"/>`
+ document.body.append(flight)
+ const [trail,plane]=flight.children,len=trail.getTotalLength(),start=performance.now()
+ function fly(now){
+  const t=Math.max(0,Math.min(1,(now-start)/1050)),s=len*(1-(1-t)**1.6)
+  const p=trail.getPointAtLength(Math.min(s,len-.5)),q=trail.getPointAtLength(s+.4)
+  const angle=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI
+  plane.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${angle})`)
+  trail.style.strokeDasharray='5 7 '.repeat(Math.floor(s/12))+'0 '+(len+1)
+  if(t<1&&!reduced.matches)requestAnimationFrame(fly)
+  else{
+   burst(tx,ty,7)
+   flight.animate([{opacity:1},{opacity:0}],280).onfinish=()=>flight.remove()
+  }
+ }
+ fly(start)
+}
+}
+function toggleLight(){
+ if(reduced.matches||!document.startViewTransition){switchTheme();return}
+ const r=theme.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ const transition=document.startViewTransition(switchTheme)
+ transition.ready.then(()=>{
+  root.animate({clipPath:[0,radius].map(v=>'circle('+v+'px at '+x+'px '+y+'px)')},
+   {duration:580,easing:'cubic-bezier(.3,.05,.2,1)',pseudoElement:'::view-transition-new(root)'})
+ }).catch(()=>{})
+}

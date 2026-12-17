@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢半拍咖啡 · 阿墨 Momo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="pages.css">
+<body id="home">
+<script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="arrow" d="M3 13Q11 12 22 12M15 5L23 12L16 20"/>
+<path id="mail" d="M2 5Q9 4 22 5L22 19L2 19ZM3 6L12 13L21 6"/>
+<path id="star" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/>
+</defs></svg>
+<header>
+<a class="logo" href="index.html"><svg viewBox="0 0 50 50"><path fill="#ff6128" d="M16 12C13 -2 35 -2 33 12C46 4 53 25 40 27C54 36 35 52 28 40C24 55 5 45 12 33C-4 36 -1 13 12 17Q8 10 16 12Z"/><path d="M19 20v4m10 -4v4m-12 4q7 10 15 -1"/></svg>Momo<span>.</span></a>
+<nav><a href="index.html">首页</a><a class="active" aria-current="page" href="works.html">作品</a><a href="notes.html">随笔</a><a href="about.html">关于我</a></nav>
+<button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
+<button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
+</header>
+<main class="works"><section class="detail" id="entry"><a href="works.html">← 全部作品</a><h1>慢半拍咖啡</h1><small>品牌插画</small><img src="coffee.svg" alt="慢半拍咖啡"><p>给一间想象中的街角咖啡店画的招牌。杯子长了脚，正慢悠悠地走去上班。</p><a class="btn" href="hills.html">下一件作品 →</a></section></main>
+<footer>© 2026 Momo<a href="#home">回到顶部 ↑</a></footer>
+<dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
+<div id="cursor"></div>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="cord.js"></script>
+</body></html>

@@ -1,0 +1,47 @@
+const $ = s => document.querySelector(s)
+const dialog = $('dialog'), cursor = $('#cursor')
+function show(title,body,extra='',before=''){
+ $('article').innerHTML=before+'<h3>'+title+'</h3><p>'+body+'</p>'+extra
+ dialog.setAttribute('aria-label',title)
+ dialog.append(cursor)
+ dialog.showModal()
+ dialog.scrollTop=0
+}
+$('.close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+dialog.onclose=()=>document.body.append(cursor)
+const email='hello@example.com'
+document.querySelectorAll('.contact').forEach(b=>b.onclick=()=>{
+ show('给阿墨写信',email+(email.endsWith('@example.com')?'（示例邮箱）':''),'<a class="btn primary" href="mailto:'+email+'">打开邮件应用 ↗</a>')
+})
+const theme=$('#theme')
+function syncTheme(){
+ theme.setAttribute('aria-pressed',document.body.classList.contains('night'))
+}
+function switchTheme(){
+ const dark=document.body.classList.toggle('night')
+ syncTheme()
+ try{localStorage.momoTheme=dark?'night':'day'}catch{}
+}
+syncTheme()
+window.addEventListener('pageshow',()=>{
+ try{document.body.classList.toggle('night',localStorage.momoTheme==='night')}catch{}
+ syncTheme()
+})
+let reset,count=0
+if($('#cat'))$('#cat').onclick=()=>{
+ clearTimeout(reset)
+ $('#cat span').textContent=['喵！','♡ ♡','Z z z'][count++%3]
+ reset=setTimeout(()=>$('#cat span').textContent='',1600)
+}
+const root=document.documentElement
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return
+ root.classList.add('tracking')
+ cursor.style.left=e.clientX+'px'
+ cursor.style.top=e.clientY+'px'
+ cursor.classList.toggle('hover',!!e.target.closest('button,a'))
+})
+root.onpointerleave=window.onblur=()=>root.classList.remove('tracking')
+window.onpointerdown=()=>cursor.classList.add('down')
+window.onpointerup=()=>cursor.classList.remove('down')

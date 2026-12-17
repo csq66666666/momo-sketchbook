@@ -1,0 +1,25 @@
+# Momo · 个人速写簿
+
+手绘风个人网站，使用原生 HTML、CSS 和 JavaScript。插画、字体和脚本均保存在仓库内，无需安装依赖或构建。
+
+## 继续编辑
+
+在编辑器中克隆本仓库，打开项目根目录。双击 `index.html` 即可浏览。也可以在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 http://127.0.0.1:8000/ 预览。
+
+| 文件 | 内容 |
+| --- | --- |
+| index.html、about.html | 首页、个人介绍 |
+| works.html、hills.html、radio.html、coffee.html | 作品目录和三件作品 |
+| notes.html、note-1.html 至 note-3.html | 随笔目录和正文 |
+| style.css、pages.css、motion.css | 全站样式、内页布局、动画 |
+| app.js、motion.js、cord.js | 联系弹窗和主题状态、插画互动、拉绳开关 |
+| hero.png、三个 SVG 文件 | 首页插画与作品图 |
+
+## 自定义
+
+- 阿墨、Momo、作品与随笔均为示例内容。请在 HTML 文件中更换个人资料，并在 `app.js` 中将 `hello@example.com` 改为公开联系邮箱。
+- 每页有独立的页头和导航。新增作品或随笔时，复制对应详情页，更新标题、正文、目录链接和下一篇链接。首页精选作品单独维护。
+- 插画眼睛、纸飞机和小猫的交互位置与原图对应。更换主图后检查 `motion.js`、`motion.css` 和 `style.css` 中的坐标。
+- 本地字体为 Caveat 和 ZCOOL KuaiLe 子集。新增文字缺字时会使用系统字体。字体许可见 caveat-license.txt 和 zcoolkuaile-license.txt。
+
+提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。

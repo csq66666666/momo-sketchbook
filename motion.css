@@ -1,0 +1,56 @@
+/* Keep the stationery still when motion is disabled. */
+:root{--spring:cubic-bezier(.21,1.45,.42,1);--ease:cubic-bezier(.2,.75,.25,1)}
+.glyph{display:inline-block}
+.art .details{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
+.night .details{filter:invert(1) hue-rotate(180deg)}
+#plane{position:absolute;inset:10% 72% 76% 15%;border-radius:50%}
+#plane:focus-visible,#cat:focus-visible{outline:3px dashed #ff6027}
+.spark{position:fixed;pointer-events:none;z-index:90;color:var(--orange);width:17px;stroke-width:2.6;fill:var(--paper)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:1}
+@keyframes stamp{
+ from{opacity:0;transform:translateY(.55em) rotate(-12deg) scale(.75)}
+ 65%{opacity:1;transform:translateY(-.08em) rotate(3deg) scale(1.04)}
+ to{opacity:1;transform:none}
+}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes sketch{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+@keyframes pop{from{opacity:0;scale:.88;rotate:-3deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes mist{from{opacity:0;translate:0 38px}40%{opacity:.7}to{opacity:0;translate:12px -74px}}
+@keyframes blink{0%,94%,100%{scale:1}97%{scale:1.15 .12}}
+@keyframes glint{0%,100%{scale:0;rotate:0deg}55%{scale:1;rotate:85deg}}
+@keyframes shade{from{background:transparent}}
+@media(prefers-reduced-motion:no-preference){
+ .hello{animation:sketch .56s var(--ease) both}
+ h1 .glyph,.seen h2 .glyph{animation:stamp .48s var(--ease) calc(var(--i)*55ms + .12s) backwards}
+ h1 path{stroke-dasharray:1;animation:draw .55s ease-out .64s backwards}
+ .intro p,.actions,.art{animation:rise .55s var(--ease) .47s backwards}
+ .actions{animation-delay:.61s}
+ .art{animation-delay:.16s}
+ .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+ .mist{animation:mist 3s infinite ease-in-out}
+ .glint{transform-box:fill-box;transform-origin:center;animation:glint 3s infinite}
+ .seen em{animation:sketch .6s .25s both}
+ .seen h2 svg{transition:rotate .65s var(--spring)}
+ .seen h2:hover svg{rotate:120deg}
+ .seen .gallery a,.seen .list a,.seen>p{animation:rise .56s var(--ease) calc(.1s + var(--i,0)*95ms) backwards}
+ .seen:before{animation:sketch .8s var(--ease)}
+ .gallery a img{transition:transform .42s var(--ease),box-shadow .3s;will-change:transform}
+ .gallery a:hover img{box-shadow:4px 6px var(--black)}
+ .btn svg,.list span,.close{transition:transform .38s var(--spring)}
+ .btn:hover svg{transform:translateX(5px)}
+ .contact:hover svg{transform:translateY(-3px) rotate(-12deg)}
+ .btn:active{scale:.94}
+ .list a{position:relative;isolation:isolate}
+ .list a:before{content:"";position:absolute;inset:22% 0;background:#ff70283b;clip-path:polygon(0 12%,100% 0,99.6% 84%,.3% 100%);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
+ .list a:is(:hover,:focus-visible){padding-inline:14px;color:inherit}
+ .list a:is(:hover,:focus-visible):before{transform:scaleX(1)}
+ .list a:hover span{transform:rotate(45deg) scale(1.5)}
+ dialog[open]{animation:pop .34s var(--spring)}
+ dialog[open]::backdrop{animation:shade .3s}
+ dialog article{animation:rise .33s .08s backwards}
+ .close:hover{transform:rotate(90deg)}
+
+}
+@media(prefers-reduced-motion:reduce){.details,#plane{display:none}*::before,*::after{transition:none!important}}
