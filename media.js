@@ -1,0 +1,48 @@
+;(() => {
+ const gallery=$('.album'),movie=$('.film video'),viewer=$('#viewer')
+ const photos=[...all('.photo')]
+ let index=0,startX=null
+ for(const filter of all('.filters button')){
+  filter.onclick=()=>{
+   const kind=filter.dataset.kind
+   if(gallery.dataset.filter===kind)return
+   if(kind==='photo')movie.pause()
+   gallery.dataset.filter=kind
+   for(const b of all('.filters button'))b.setAttribute('aria-pressed',String(b===filter))
+   for(const item of gallery.children){
+    item.hidden=kind!=='all'&&!item.classList.contains(kind)
+    if(!item.hidden&&!reduced.matches)item.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'})
+   }
+  }
+ }
+ function display(next){
+  index=(next+photos.length)%photos.length
+  const source=photos[index].querySelector('img'),picture=viewer.querySelector('img')
+  picture.src=source.src
+  picture.alt=source.alt
+  viewer.querySelector('output').textContent=source.alt+' · '+(index+1)+' / '+photos.length
+  if(!reduced.matches)picture.animate([{opacity:.45,scale:.97},{opacity:1,scale:1}],220)
+ }
+ photos.forEach((card,i)=>card.onclick=()=>{
+  movie.pause()
+  display(i)
+  viewer.append(cursor)
+  viewer.showModal()
+ })
+ $('.prev').onclick=()=>display(index-1)
+ $('.next').onclick=()=>display(index+1)
+ $('.dismiss').onclick=()=>viewer.close()
+ viewer.onclose=()=>document.body.append(cursor)
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ viewer.onkeydown=e=>{
+  if(e.key==='ArrowLeft')display(index-1)
+  if(e.key==='ArrowRight')display(index+1)
+ }
+ viewer.ontouchstart=e=>{startX=e.touches.length===1?e.touches[0].clientX:null}
+ viewer.ontouchend=e=>{
+  if(startX===null)return
+  const distance=e.changedTouches[0].clientX-startX
+  if(Math.abs(distance)>45)display(index+(distance<0?1:-1))
+  startX=null
+ }
+})()

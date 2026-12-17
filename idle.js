@@ -184,6 +184,37 @@
   pen.restore()
  }
 
+ // Isolate the four ink stars from the paper, preserving the hand-drawn edges.
+ // The short radiating strokes have a separate pulse.
+ const stars=[
+  {x:406,y:363,w:72,h:94,phase:.2,rays:[438,306,28,34]},
+  {x:1035,y:152,w:72,h:96,phase:2.1,rays:[1051,177,31,34]},
+  {x:1087,y:408,w:66,h:84,phase:4.2},
+  {x:1190,y:268,w:117,h:112,phase:1,rays:[1245,180,60,74],orange:true}
+ ]
+ function twinkle(){
+  for(const {x,y,w,h,phase,rays,orange} of stars){
+   const beat=time*(orange?2.45:3.2)+phase
+   const pulse=.5+.5*Math.sin(beat)
+   const size=orange ? .85+.29*pulse : .55+.58*pulse
+   pen.fillStyle='#fff'
+   pen.fillRect(x-w/2,y-h/2,w,h)
+   if(rays)pen.fillRect(...rays)
+   pen.save()
+   pen.translate(x+6*Math.cos(beat*.73),y+13*Math.sin(beat*.82))
+   pen.rotate(orange ? .29*Math.sin(beat) : .42*Math.sin(beat+.5))
+   pen.scale(size,size)
+   pen.drawImage(source,x-w/2,y-h/2,w,h,-w/2,-h/2,w,h)
+   pen.restore()
+   if(rays){
+    const [rx,ry,rw,rh]=rays
+    pen.globalAlpha=pulse*pulse
+    pen.drawImage(source,rx,ry,rw,rh,rx+8*pulse,ry-6*pulse,rw,rh)
+    pen.globalAlpha=1
+   }
+  }
+ }
+
  let visible=false, ready=false, request=0, previous=0, time=0
  let breeze=0, velocity=0
  const still=matchMedia('(prefers-reduced-motion: reduce)')
@@ -202,6 +233,7 @@
   const wind=delay=>Math.sin(phase*1.42-delay)*.85+Math.sin(phase*2.35-delay)*.24+breeze
   pen.clearRect(0,0,1536,1024)
   breezeEffects()
+  twinkle()
   fringe(10*wind(.1))
   tuft(16*wind(.45))
   crown(10*wind(.8))

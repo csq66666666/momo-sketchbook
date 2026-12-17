@@ -1,4 +1,5 @@
 header{position:relative;gap:24px}
+header a,header button{transition-property:transform,background-color,color,box-shadow}
 .github{display:grid;place-items:center;width:40px;height:44px}
 .github img{width:28px}
 .night .github img{filter:invert(1)}
@@ -29,6 +30,11 @@ main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 .detail img{border-radius:15px;width:100%;margin:32px auto}
 .detail p{white-space:pre-line;margin:32px 0 50px;line-height:2.2}
 @media(max-width:950px){header{gap:14px}}
+@media(min-width:761px) and (max-width:1100px){
+ header{gap:12px}
+ nav{gap:2.7vw;margin-right:0}
+ header .contact{padding-inline:14px}
+}
 @media(max-width:760px){
  header{padding-top:0;gap:0 12px}
  #theme{height:72px;width:44px}

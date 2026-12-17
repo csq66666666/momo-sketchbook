@@ -1,7 +1,7 @@
 // Two halves of a paper turn meet on the same frame across HTML documents.
 ;(() => {
- const pages = ['index.html','works.html','notes.html','about.html']
- const labels = ['首页','作品','随笔','关于我']
+ const pages = ['index.html','works.html','notes.html','media.html','about.html']
+ const labels = ['首页','作品','随笔','影像','关于我']
  const key = 'csq.paper-turn'
  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
  const here = location.pathname.split('/').pop() || pages[0]
@@ -20,7 +20,7 @@
   panel.innerHTML = `<div class="turn-sheet">
     <div class="binding"></div>
     <div class="turn-stamp">
-     <div class="turn-number">0${index+1} <i></i> 04</div>
+     <div class="turn-number">0${index+1} <i></i> 0${pages.length}</div>
      <div class="turn-title"><img width="60" height="60" src="flower.svg" alt="">${labels[index]}</div>
      <svg viewBox="0 0 240 30"><path pathLength="1" d="M5 20Q93 1 234 10Q131 10 47 24"/></svg>
     </div>

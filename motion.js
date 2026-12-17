@@ -37,7 +37,7 @@ function watchSketchbook(){
  })
  const groups={
   heading:'main h2,main h1:not(.particle-title)',
-  card:'.repo-grid>a,.tool-grid>a,.gallery>a,.list>a,.print',
+  card:'.repo-grid>a,.tool-grid>a,.gallery>a,.list>a,.print,.album>.photo,.film',
   picture:'.portfolio img,.compare',
   copy:'.portfolio a>div,#about p,.detail p,.method',
   accent:'.palette,.edition,.shelf,.detail>.btn,.open-source>.more,#about .actions',

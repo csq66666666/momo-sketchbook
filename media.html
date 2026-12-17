@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CSQ666 的影像集，收录手绘短片、光影练习和日常插画。">
+<link rel="icon" type="image/svg+xml" href="flower.svg">
+<title>影像 · CSQ666</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="media.css">
+<body id="home">
+<script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
+<script src="turn.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="arrow" d="M3 13Q11 12 22 12M15 5L23 12L16 20"/>
+<path id="mail" d="M2 5Q9 4 22 5L22 19L2 19ZM3 6L12 13L21 6"/>
+<path id="star" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/>
+</defs></svg>
+<header>
+<a class="logo" href="index.html"><svg viewBox="0 0 50 50"><path fill="#ff6128" d="M16 12C13 -2 35 -2 33 12C46 4 53 25 40 27C54 36 35 52 28 40C24 55 5 45 12 33C-4 36 -1 13 12 17Q8 10 16 12Z"/><path d="M19 20v4m10 -4v4m-12 4q7 10 15 -1"/></svg>CSQ666<span>.</span></a>
+<nav><a href="index.html">首页</a><a href="works.html">作品</a><a href="notes.html">随笔</a><a class="active" aria-current="page" href="media.html">影像</a><a href="about.html">关于我</a></nav>
+<a class="github" href="https://github.com/csq66666666" target="_blank" rel="noopener noreferrer" aria-label="GitHub 个人主页（新窗口）" title="GitHub · csq66666666"><img src="github.svg" alt="" width="28" height="28"></a>
+<button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
+<button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
+</header>
+<main class="media">
+<section>
+<div class="media-heading">
+<h1 class="chapter"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M6 14L15 13L19 7L31 7L35 13L45 14Q49 27 46 41L5 42Q2 28 6 14Z"/><path d="M35 27A10 10 0 1 1 15 27A10 10 0 1 1 35 27M38 19h2"/></svg>影像</h1>
+<div class="filters" role="group" aria-label="筛选影像">
+<button aria-pressed="true" data-kind="all">全部</button>
+<button aria-pressed="false" data-kind="photo">图片</button>
+<button aria-pressed="false" data-kind="film">视频</button>
+</div>
+</div>
+<div class="album">
+<figure class="film"><video controls playsinline preload="metadata" poster="hero.png" width="1200" height="800" aria-label="速写簿的一天，手绘无声动画" src="sketchbook.mp4"></video><figcaption>速写簿的一天<small>动态短片 · 00:10</small></figcaption></figure>
+<button class="photo" aria-label="放大查看海边的光"><img src="auroral.png" alt="海边的光"><span>海边的光<small>光影练习 ↗</small></span></button>
+<button class="photo" aria-label="放大查看去山里吹风"><img src="hills.svg" alt="去山里吹风"><span>去山里吹风<small>旅行海报 ↗</small></span></button>
+<button class="photo" aria-label="放大查看小猫电台"><img src="radio.svg" alt="小猫电台"><span>小猫电台<small>角色插画 ↗</small></span></button>
+<button class="photo" aria-label="放大查看慢半拍咖啡"><img src="coffee.svg" alt="慢半拍咖啡"><span>慢半拍咖啡<small>品牌插画 ↗</small></span></button>
+</div>
+</section></main>
+<footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
+<dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
+<div id="cursor"></div>
+<dialog id="viewer" aria-label="图片预览"><button class="dismiss" aria-label="关闭预览">×</button><img alt=""><div><button class="prev" aria-label="上一张">←</button><output aria-live="polite"></output><button class="next" aria-label="下一张">→</button></div></dialog>
+<script src="app.js"></script>
+<script src="motion.js"></script>
+<script src="cord.js"></script>
+<script src="media.js"></script>
+</body></html>
