@@ -19,9 +19,9 @@
  function display(next){
   index=(next+photos.length)%photos.length
   const source=photos[index].querySelector('img'),picture=viewer.querySelector('img')
-  picture.src=source.src
+  picture.src=source.dataset.full || source.src
   picture.alt=source.alt
-  viewer.querySelector('output').textContent=source.alt+' · '+(index+1)+' / '+photos.length
+  viewer.querySelector('output').textContent=(photos[index].querySelector('span').firstChild.textContent || source.alt)+' · '+(index+1)+' / '+photos.length
   if(!reduced.matches)picture.animate([{opacity:.45,scale:.97},{opacity:1,scale:1}],220)
  }
  photos.forEach((card,i)=>card.onclick=()=>{

@@ -139,7 +139,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if key in ("href", "src", "poster") and value:
+            if key in ("href", "src", "poster", "data-full") and value:
                 self.check(value)
 
 

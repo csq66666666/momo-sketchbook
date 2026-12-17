@@ -36,3 +36,17 @@ title.ttf
 turn.js
 works.html
 zcoolkuaile-license.txt
+assets/auroral/61-small.webp
+assets/auroral/61.webp
+assets/auroral/60-small.webp
+assets/auroral/60.webp
+assets/auroral/59-small.webp
+assets/auroral/59.webp
+assets/auroral/58-small.webp
+assets/auroral/58.webp
+assets/auroral/48-small.webp
+assets/auroral/48.webp
+assets/auroral/32-small.webp
+assets/auroral/32.webp
+assets/auroral/26-small.webp
+assets/auroral/26.webp

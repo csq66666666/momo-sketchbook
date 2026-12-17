@@ -73,7 +73,7 @@ git diff --check
 | 任务 | 编辑入口 |
 | --- | --- |
 | 作品和开源项目 | 在 `works.html` 复制同类卡片，首页精选在 `index.html` 单独维护。新插画页可复制 `coffee.html`，同步调整标题、摘要、插图和上一层目录、下一件链接。 |
-| 图片与短片 | 在 `media.html` 的 `.album` 内复制 `button.photo` 或 `figure.film`，更新 src、alt、说明、视频封面与时长。检查图片和视频筛选。 |
+| 图片与短片 | 在 `media.html` 的 `.album` 内复制 `button.photo` 或 `figure.film`，更新 src、alt、说明、视频封面与时长。竖图可沿用 portrait 卡片，src 指向缩略图，data-full 指向大图，两份文件都要登记。检查图片和视频筛选。 |
 | 个人介绍和联系方式 | `about.html` 维护介绍，`app.js` 内 email 当前为 `csq666@muse.ai`。GitHub 主页为 https://github.com/csq66666666 。 |
 | 导航和动画 | 随笔共用 `templates/notes.html`，其余页独立维护导航。改顺序时同步 `turn.js`。动画、字体、插画坐标和许可证见 [DESIGN.md](DESIGN.md)。 |
 

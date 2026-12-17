@@ -29,6 +29,17 @@ body:has(video:hover) #cursor{display:none}
 #viewer button:hover{color:var(--orange)}
 #viewer .dismiss{position:absolute;top:-3px;right:2px}
 #viewer output{font-weight:bold}
+.album .portrait img,.album[data-filter=photo] .film+.photo img{aspect-ratio:3/4}
+.album .portrait img{object-position:50% 38%}
+@media(min-width:701px){
+ .album:not([data-filter=film]){grid-template-columns:repeat(12,minmax(0,1fr))}
+ .album .film{grid-column:span 8}
+ .album .photo{grid-column:span 4}
+ .album .quartet,.album[data-filter=photo] :is(.portrait,.film+.photo){grid-column:span 3}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .album .quartet,.album[data-filter=photo] :is(.portrait,.film+.photo){grid-column:span 6}
+}
 @media(max-width:900px){
  .album{gap:26px 15px}
  .album span,.album figcaption{font-size:16px;flex-wrap:wrap}
@@ -41,5 +52,6 @@ body:has(video:hover) #cursor{display:none}
  .album,.album[data-filter=photo]{grid-template-columns:minmax(0,1fr)}
  .film{grid-column:auto}
  .album .film+.photo img{aspect-ratio:3/4}
+ .album .portrait.tall img{aspect-ratio:1088/1936}
  .album .photo,.film{padding:7px 7px 0}
 }
