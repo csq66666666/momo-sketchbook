@@ -213,12 +213,12 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 /* The lights share the exact drawing coordinates and crop of river.svg. */
 .river-lights{position:absolute;inset:auto 0 0;aspect-ratio:1200/128;overflow:hidden;pointer-events:none;z-index:1;color:#ffe79a}
 .river-lights svg{display:block;width:100%;height:100%}
-.river-lights g{opacity:0;transition:opacity .28s}
-.night .river-lights g{opacity:1;filter:drop-shadow(0 0 3px #ff9d2e) drop-shadow(0 0 5px #ffbb497a);transition:opacity .56s var(--delay,0s)}
-.skyline{--delay:.16s}
-.bridge{--delay:.38s}
-.windows{--delay:.62s}
-.water{--delay:.88s}
+.river-lights g{opacity:0;transition:opacity .22s ease-out}
+.night .river-lights g{opacity:1;filter:drop-shadow(0 0 3px #ff9d2e) drop-shadow(0 0 5px #ffbb497a);transition:opacity .26s ease-in-out var(--delay,.16s)}
+.skyline{--delay:.22s}
+.bridge{--delay:.28s}
+.windows{--delay:.34s}
+.water{--delay:.4s}
 .night .river-lights .water{opacity:.58}
 @media(prefers-reduced-motion:no-preference){
  .night .river-lights .water path{animation:water-glimmer 4s ease-in-out infinite alternate}

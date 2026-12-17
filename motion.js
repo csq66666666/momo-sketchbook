@@ -237,10 +237,11 @@ function toggleLight(){
  if(reduced.matches||!document.startViewTransition){switchTheme();return}
  const r=theme.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ // Keep the expanding edge moving through the far corner as the charm finishes its turn.
  const transition=document.startViewTransition(switchTheme)
  transition.ready.then(()=>{
   root.animate({clipPath:[0,radius].map(v=>'circle('+v+'px at '+x+'px '+y+'px)')},
-   {duration:580,easing:'cubic-bezier(.3,.05,.2,1)',pseudoElement:'::view-transition-new(root)'})
+   {duration:570,easing:'cubic-bezier(.32,.09,.62,.82)',pseudoElement:'::view-transition-new(root)'})
  }).catch(()=>{})
 }
 
