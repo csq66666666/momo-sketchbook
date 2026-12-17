@@ -243,3 +243,23 @@ function toggleLight(){
    {duration:580,easing:'cubic-bezier(.3,.05,.2,1)',pseudoElement:'::view-transition-new(root)'})
  }).catch(()=>{})
 }
+
+// Use local lighting on prints only while the mouse is over them.
+all('.pins a,.project-cover').forEach(card=>{
+ const reset=()=>card.classList.remove('lifted')
+ card.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse'||dialog.open)return
+  const rect=card.getBoundingClientRect()
+  const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))
+  const y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))
+  const angle=card.classList.contains('project-cover')?9:19
+  card.style.setProperty('--pitch',(0.5-y)*angle+'deg')
+  card.style.setProperty('--yaw',(x-0.5)*angle+'deg')
+  card.style.setProperty('--light-x',100*x+'%')
+  card.style.setProperty('--light-y',100*y+'%')
+  card.style.setProperty('--cast-x',(0.5-x)*14+'px')
+  card.classList.add('lifted')
+ })
+ for(const event of ['pointerleave','pointercancel','click'])card.addEventListener(event,reset)
+ reduced.addEventListener('change',reset)
+})

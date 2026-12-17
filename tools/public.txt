@@ -4,6 +4,7 @@ assets/desk.webp
 assets/seaside.webp
 reading.js
 app.js
+arm.js
 auroral.png
 book.css
 caveat-license.txt

@@ -39,3 +39,9 @@
 - 作品页的每个 .project 包含预览按钮和独立的仓库链接。按钮中的 .project-print 支持一张图或多张图。影像缩略图按 -small.webp 文件名约定载入大图，手机弹窗按纵向展示多张作品。
 - assets/projects/arm.png 来自 ros2-moveit2-arm-control-tutorial 的 image-20260618162239838.png，stm.jpg 来自 vscode-stm32 的 docs/images/overview.jpg。balance.svg 是起立过程示意图。更换真实演示素材时同步更新说明与 tools/public.txt。
 - 首页 .river-lights 使用与 river.svg 相同的 1200 × 128 坐标。更新山城图时在 book.css 同步调整两层的移动端裁切。开启减少动态效果后，夜灯保持常亮。
+
+## 桌面机械臂与相纸
+
+首页「开源项目」旁的 #desk-arm 由 arm.js 绘制，采用三维坐标正交投影和两段连杆逆运动学。这是可交互的装饰模型，项目截图仍在作品页。移动鼠标可转动底座，点击、触摸或按回车切换举起和放下。离开视口或动作结束后停止逐帧绘制。减少动态效果模式下直接切换姿态。
+
+motion.js 和 book.css 为 .pins a 和 .project-cover 提供随鼠标移动的透视及局部反光。触屏只在按下时反馈，保留原有点击和滑动手势。
