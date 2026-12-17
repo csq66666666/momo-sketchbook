@@ -51,11 +51,11 @@ const container = document.querySelector('.particle-title')
 const button = container.querySelector('button')
 const canvas = container.querySelector('canvas')
 const settings = {
-  text: button.textContent, particleSize: 2.2, density: 4,
+  text: button.textContent, particleSize: 2.05, density: 2.55,
   color: 'currentColor', highlightColor: '#ff5a36', highlightMode: 'motion',
   shape: 'circle', intro: 'gather', scatter: 190, gatherDuration: 1600,
   stagger: 420, clickBurst: true, burstStrength: 1, pointerRepel: 42,
-  repelRadius: 120, idleDrift: 0.8, trigger: 'mount',
+  repelRadius: 120, idleDrift: 0.36, trigger: 'mount',
   fontSize: 'clamp(3.5rem, 13vw, 9rem)', fontWeight: 800, fontFamily: 'inherit', glow: true
 }
 
@@ -95,7 +95,8 @@ let accent = { r: 0, g: 0, b: 0 };
 const bounds = { left: 0, right: 0, top: 0, bottom: 0 };
 const swirl = { x: 0, y: 0, aspect: 1 };
 const scan = { from: 0, to: 0, top: 0, bottom: 0, duration: 1 };
-const buckets = Array.from({ length: TONES * FADES }, () => []);
+// Extra bucket keeps the name orange as its particles move across the greeting.
+const buckets = Array.from({ length: (TONES + 1) * FADES }, () => []);
 const pointer = { active: false, x: 0, y: 0, smoothX: 0, smoothY: 0 };
 
 const family = s =>
@@ -118,11 +119,13 @@ const toRgb = value => {
 };
 
 const ensureColors = s => {
-  const current = window.getComputedStyle(container).color || '#000000';
+  const style = window.getComputedStyle(container);
+  const current = style.color || '#000000';
+  const orange = style.getPropertyValue('--orange').trim();
   const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
   const base = pick(s.color);
   const highlight = pick(s.highlightColor);
-  const key = `${base}|${highlight}`;
+  const key = `${base}|${highlight}|${orange}`;
   if (key === colorKey) return;
   colorKey = key;
   const from = toRgb(base);
@@ -135,6 +138,7 @@ const ensureColors = s => {
     const b = Math.round(from.b + (accent.b - from.b) * t);
     return `rgb(${r}, ${g}, ${b})`;
   });
+  palette.push(orange);
 };
 
 const travelTime = (s, particle) => {
@@ -395,7 +399,7 @@ const step = now => {
       : particle.tone;
     const tone = Math.round(heat * (TONES - 1));
     const fade = Math.round((floor + (1 - floor) * progress) * (FADES - 1));
-    buckets[fade * TONES + tone].push(particle);
+    buckets[fade * (TONES + 1) + (particle.name ? TONES : tone)].push(particle);
   }
 
   if (gathering && complete) gathering = false;
@@ -423,7 +427,7 @@ const step = now => {
     let lit = false;
     for (let fade = 0; fade < FADES; fade++) {
       for (let tone = 1; tone < TONES; tone++) {
-        const group = buckets[fade * TONES + tone];
+        const group = buckets[fade * (TONES + 1) + tone];
         if (!group.length) continue;
         layerCtx.globalAlpha = (tone / (TONES - 1)) * fadeAlpha(fade);
         drawGroup(layerCtx, group, sizeBase, s.shape);
@@ -442,8 +446,8 @@ const step = now => {
 
   for (let fade = 0; fade < FADES; fade++) {
     ctx.globalAlpha = fadeAlpha(fade);
-    for (let tone = 0; tone < TONES; tone++) {
-      const group = buckets[fade * TONES + tone];
+    for (let tone = 0; tone <= TONES; tone++) {
+      const group = buckets[fade * (TONES + 1) + tone];
       if (!group.length) continue;
       if (lines) ctx.strokeStyle = palette[tone];
       else ctx.fillStyle = palette[tone];
@@ -536,6 +540,7 @@ const sampleText = async () => {
   offCtx.textBaseline = 'alphabetic';
   offCtx.fillStyle = '#ffffff';
   offCtx.fillText(content, padding + left, padding + ascent);
+  const nameStart = padding + left + offCtx.measureText(button.firstChild.textContent).width;
 
   const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
   const targets = [];
@@ -548,6 +553,7 @@ const sampleText = async () => {
       const alpha = imageData.data[(Math.floor(y) * offscreen.width + Math.floor(x)) * 4 + 3];
       if (alpha > 40) {
         targets.push({
+          name: x >= nameStart,
           x: nextWidth / 2 - offscreen.width / 2 + x,
           y: nextHeight / 2 - offscreen.height / 2 + y,
           alpha: alpha / 255
@@ -556,7 +562,7 @@ const sampleText = async () => {
     }
   }
 
-  const maxParticles = 5200;
+  const maxParticles = 9000;
   const stride = Math.max(1, Math.ceil(targets.length / maxParticles));
   const selected = targets.filter((_, index) => index % stride === 0);
   const intro = introPending && !reducedMotion;
@@ -596,6 +602,7 @@ const sampleText = async () => {
       startX: target.x,
       startY: target.y,
       targetX: target.x,
+      name: target.name,
       targetY: target.y,
       weight: target.alpha,
       tone: clamp(target.x / Math.max(1, width) + (seed - 0.5) * 0.35, 0, 1),

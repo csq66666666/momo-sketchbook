@@ -1,3 +1,4 @@
+;(() => {
 // The cord pivots at the top edge. Distances are in canvas design units.
 const canvas=theme.querySelector('canvas')
 const ctx=canvas.getContext('2d')
@@ -5,7 +6,7 @@ canvas.width=576
 canvas.height=660
 ctx.scale(3,3)
 ctx.lineCap='round'
-let x=0,y=0,z=0,vx=0,vy=0,vz=0,drag=null,raf=0,last=0
+let z=0,drag=null,raf=0,last=0
 
 // Project a ball with a fixed light source and a brass ferrule.
 function handle(dark){
@@ -37,71 +38,163 @@ function handle(dark){
  }
  c.fillStyle='#ffffff75';c.beginPath();c.ellipse(-8,-8,3,1.3,-.75,0,Math.PI*2);c.fill()
 }
+// Flexible cord with a weighted tip. Each segment limits extension but can fold
+// freely when the ball is lifted. Coordinates are relative to the top eyelet.
+const count=9
+const lengthAtRest=72
+const nodes=Array.from({length:count+1},(_,i)=>({
+ x:0,y:lengthAtRest*i/count,px:0,py:lengthAtRest*i/count,
+ inverseMass:i===0?0:i===count ? .045 : 1
+}))
+const ball=nodes[count]
+let elapsed=0,visible=true,twist=0,spin=0,extension=0
 function draw(){
  const dark=document.body.classList.contains('night')
- const scale=340/(340-z),dx=x*scale,dy=(72+y)*scale
  ctx.clearRect(0,0,192,220)
  ctx.save()
  ctx.translate(96,-2)
- ctx.rotate(-Math.atan2(dx,dy))
- const len=Math.hypot(dx,dy)
- for(const [width,color,dashes] of [[5.2,'#492e22',[]],[3.6,'#cfac7b',[]],[2.7,'#fff0c9',[1,3]]]){
+ const path=new Path2D()
+ path.moveTo(0,-3)
+ for(let i=1;i<count;i++){
+  const a=nodes[i],b=nodes[i+1]
+  path.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2)
+ }
+ path.lineTo(ball.x,ball.y)
+ for(const [width,color,dashes] of [[5.5,'#382619',[]],[3.8,'#ce9d61',[]],[2.6,'#fff0c9',[1.2,3.2]]]){
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashes)
-  ctx.beginPath();ctx.moveTo(0,-5);ctx.quadraticCurveTo(vx*.025,len*.52,0,len-13);ctx.stroke()
+  ctx.stroke(path)
  }
  ctx.setLineDash([])
- ctx.translate(0,len)
+ ctx.translate(ball.x,ball.y)
+ const neck=nodes[count-3]
+ ctx.rotate(-Math.atan2(ball.x-neck.x,ball.y-neck.y))
+ const scale=340/(340-z)
  ctx.scale(scale,scale)
  handle(dark)
  ctx.restore()
 }
+function simulate(dt){
+ elapsed+=dt
+ const wind=55*Math.sin(elapsed*1.35)+28*Math.sin(elapsed*2.25+.6)
+ for(let i=1;i<=count;i++){
+  const n=nodes[i]
+  if(n===ball&&drag)continue
+  const damping=Math.exp(-(n===ball?2.7:5.6)*dt)
+  const dx=(n.x-n.px)*damping,dy=(n.y-n.py)*damping
+  n.px=n.x;n.py=n.y
+  n.x+=dx+wind*dt*dt
+  n.y+=dy+1600*dt*dt
+ }
+ // Stretch under tension. During a drag the anchor and handle are both fixed.
+ const distance=Math.hypot(ball.x,ball.y)
+ if(drag)extension=Math.max(0,distance-lengthAtRest)
+ else extension*=Math.exp(-8*dt)
+ const rest=(lengthAtRest+extension)/count
+ for(let pass=0;pass<10;pass++){
+  for(let i=1;i<=count;i++){
+   const a=nodes[i-1],b=nodes[i]
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)
+   if(len<=rest)continue
+   const wa=a.inverseMass,wb=drag&&b===ball?0:b.inverseMass
+   const factor=(len-rest)/(len*(wa+wb))
+   a.x+=dx*factor*wa;a.y+=dy*factor*wa
+   b.x-=dx*factor*wb;b.y-=dy*factor*wb
+  }
+ }
+ if(!drag){
+  ball.x=Math.max(-72,Math.min(72,ball.x))
+  ball.y=Math.max(25,ball.y)
+  // Dissipate radial recoil while keeping tangential momentum for the swing.
+  const radius=Math.hypot(ball.x,ball.y)
+  const nx=ball.x/radius,ny=ball.y/radius
+  const inward=(ball.px-ball.x)*nx+(ball.py-ball.y)*ny
+  if(inward>0){
+   const dragForce=inward*(1-Math.exp(-16*dt))
+   ball.px-=dragForce*nx
+   ball.py-=dragForce*ny
+  }
+ }
+ spin+=(-twist*62-spin*6)*dt
+ twist+=spin*dt
+ z=twist
+}
 function step(now){
- const dt=Math.min(.033,(now-last)/1000)
+ raf=0
+ const dt=Math.min(.05,Math.max(0,(now-last)/1000))
  last=now
- // Damped lateral swing and a stiffer spring along the pull direction.
- vx+=(-110*x-6*vx)*dt
- vy+=(-320*y-20*vy)*dt
- vz+=(-150*z-9*vz)*dt
- x+=vx*dt;y+=vy*dt;z+=vz*dt
- if(reduced.matches||Math.abs(x)+Math.abs(y)+Math.abs(z)+Math.abs(vx)+Math.abs(vy)+Math.abs(vz)<.15){
-  x=y=z=vx=vy=vz=raf=0
- }else raf=requestAnimationFrame(step)
+ const steps=Math.max(1,Math.ceil(dt*120))
+ for(let i=0;i<steps;i++)simulate(dt/steps)
+ draw()
+ if(visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(step)
+}
+function resetCord(){
+ nodes.forEach((n,i)=>{
+  n.x=n.px=0
+  n.y=n.py=lengthAtRest*i/count
+ })
+ extension=twist=spin=z=0
  draw()
 }
-function release(toggle,tap){
- if(tap)y=26
- vx=toggle?95:0
- vy=0
- vz=toggle?200:0
- if(toggle)toggleLight()
- last=performance.now()
+function resume(){
  cancelAnimationFrame(raf)
+ if(reduced.matches){resetCord();return}
+ if(!visible||document.hidden)return
+ last=performance.now()
  raf=requestAnimationFrame(step)
+}
+function release(toggle,tap){
+ if(toggle)toggleLight()
+ if(reduced.matches){resetCord();return}
+ if(tap){ball.y=96;ball.px=ball.x-.75}
+ extension=Math.max(0,Math.hypot(ball.x,ball.y)-lengthAtRest)
+ ball.py=ball.y
+ spin=toggle?140:60
+ resume()
 }
 theme.addEventListener('pointerdown',e=>{
  if(e.button!==0||drag)return
- cancelAnimationFrame(raf)
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0}
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0,down:0,
+  startX:ball.x,startY:ball.y,scale:192/canvas.getBoundingClientRect().width}
  theme.setPointerCapture(e.pointerId)
 })
 theme.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return
- const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+ const dx=(e.clientX-drag.x)*drag.scale,dy=(e.clientY-drag.y)*drag.scale
  drag.distance=Math.max(drag.distance,Math.hypot(dx,dy))
- x=46*Math.tanh(dx/50)
- y=82*Math.tanh(Math.max(0,dy)/82)
- z=y*.18
- vx=0
- draw()
+ drag.down=dy
+ const prev=ball.x
+ ball.x=Math.max(-70,Math.min(70,drag.startX+dx))
+ ball.y=Math.max(26,drag.startY+90*Math.tanh(dy/90))
+ ball.px=ball.x-Math.max(-1.6,Math.min(1.6,(ball.x-prev)*.28))
+ ball.py=ball.y
+ if(reduced.matches){
+  for(let i=1;i<count;i++){
+   nodes[i].x=ball.x*i/count
+   nodes[i].y=ball.y*i/count
+  }
+  draw()
+ }
 })
 function finish(e){
  if(!drag||drag.id!==e.pointerId)return
- const tap=drag.distance<6
+ const tap=drag.distance<6,down=drag.down
  drag=null
  const up=e.type==='pointerup'
- release(up&&(tap||y>=20),up&&tap)
+ release(up&&(tap||down>=20),up&&tap)
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])theme.addEventListener(event,finish)
 theme.addEventListener('click',e=>{if(!e.detail&&!drag)release(true,true)})
 new MutationObserver(draw).observe(theme,{attributes:true,attributeFilter:['aria-pressed']})
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ resume()
+}).observe(theme)
+document.addEventListener('visibilitychange',resume)
+reduced.addEventListener('change',resume)
+if(!reduced.matches){
+ ball.x=26;ball.px=26
+ ball.y=ball.py=54
+}
 draw()
+resume()
+})()

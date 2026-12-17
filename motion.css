@@ -5,7 +5,9 @@
 .particle-title{position:relative;font-family:particle-ink,ink;font-weight:800}
 .particle-title button{display:block;width:100%;line-height:inherit;transition:none}
 .particle-title canvas{position:absolute;width:110%;height:360px;left:-5%;top:50%;transform:translateY(-50%);pointer-events:none}
-.particle-title.ready button{color:transparent}
+@media(prefers-reduced-motion:no-preference){
+ .particle-title.ready button,.particle-title.ready span{color:transparent}
+}
 @media(prefers-reduced-motion:reduce){
  .particle-title canvas{display:none}
  .particle-title.ready button{color:inherit}
