@@ -2,7 +2,7 @@
  const gallery=$('.album'),viewer=$('#viewer')
  const pauseFilms=()=>all('.film video').forEach(video=>video.pause())
  const photos=[...all('.photo')]
- let index=0,startX=null
+ let index=0,touch=null
  for(const filter of all('.filters button')){
   filter.onclick=()=>{
    const kind=filter.dataset.kind
@@ -55,11 +55,16 @@
   if(e.key==='ArrowLeft')display(index-1)
   if(e.key==='ArrowRight')display(index+1)
  }
- viewer.ontouchstart=e=>{startX=e.touches.length===1?e.touches[0].clientX:null}
+ viewer.ontouchstart=e=>{
+  touch=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null
+ }
+ viewer.ontouchcancel=()=>{touch=null}
  viewer.ontouchend=e=>{
-  if(startX===null)return
-  const distance=e.changedTouches[0].clientX-startX
-  if(Math.abs(distance)>45)display(index+(distance<0?1:-1))
-  startX=null
+  const start=touch
+  touch=null
+  if(!start||e.touches.length||window.visualViewport?.scale>1)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.6))display(index+(dx<0?1:-1))
  }
 })()

@@ -65,6 +65,8 @@ article p{font-size:16px;white-space:pre-line}
 @media(pointer:fine){
 .tracking,.tracking *,.tracking dialog::backdrop{cursor:none}
 .tracking #cursor{display:grid}
+ .tracking input[type=search]{cursor:text}
+ .tracking:has(input[type=search]:hover) #cursor{display:none}
 #cursor.hover{width:43px;height:43px;background:#ff602727;border-color:var(--orange)}
 #cursor.down{width:22px;height:22px}}
 @media(max-width:950px){

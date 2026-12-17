@@ -66,3 +66,21 @@ main:not(.index) h2{font-size:clamp(42px,5vw,65px);margin-bottom:40px}
 .prose pre code{background:none;padding:0}
 .prose img{display:block;height:auto}
 .notes time{display:block;font-size:14px;opacity:.75}
+
+.note-find:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 38px}
+.note-find label{display:flex;align-items:center;flex:1;gap:12px;min-width:min(230px,100%);padding:10px 4px;border-bottom:2px solid currentColor}
+.note-find label:focus-within{border-color:var(--orange)}
+.note-find svg{color:var(--orange);flex:none;transform:rotate(-8deg)}
+.note-find input{font:inherit;min-width:0;flex:1;color:inherit;background:transparent;border:0;outline:none;padding:4px 0}
+.note-find input::placeholder{color:inherit;opacity:.63}
+.note-find output,.byline{font-size:14px;opacity:.8}
+.notes .list a[hidden]{display:none}
+.byline{display:flex;align-items:center;gap:1.2em}
+.byline time{opacity:1}
+.contents{margin:28px 0;padding:16px 20px;background:#eca84113;border-left:3px solid var(--orange);border-radius:3px 9px 9px 3px}
+.contents summary{font-weight:bold}
+.contents ol{padding-left:1.5em;margin:12px 0 0;line-height:2}
+.contents li::marker,.contents a:hover{color:var(--orange)}
+.prose h2{scroll-margin-top:24px}
+.reading-progress{position:fixed;inset:0 0 auto 0;height:4px;background:var(--orange);transform-origin:left center;z-index:80;pointer-events:none;border-radius:0 8px 8px 0}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}

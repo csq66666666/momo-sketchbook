@@ -114,7 +114,7 @@
  [data-enter="above"]{--dir:-1;--from:100% 0 0 0;--anchor:top}
  [data-paper="heading"][data-enter] .glyph{
   position:relative;
-  animation:letterpress .45s var(--ease) calc(var(--pause) + var(--i)*48ms) backwards
+  animation:letterpress .45s var(--ease) calc(var(--pause) + min(var(--i)*48ms,400ms)) backwards
  }
  [data-paper="heading"][data-enter] em{animation:sketch .54s var(--ease) calc(var(--pause) + .16s) backwards}
  [data-paper="heading"][data-enter] svg{animation:ink-pop .5s var(--ease) var(--pause) backwards;transition:rotate .65s var(--spring)}

@@ -3,7 +3,7 @@ import argparse
 import re
 import tomllib
 from datetime import date
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -100,6 +100,22 @@ def load_note(path):
     return day or date.min, slug, escape(meta["title"]), escape(meta["summary"]), markdown(body)
 
 
+def reading_guide(body):
+    # Only the restricted markup produced by markdown() is passed in here.
+    text = unescape(re.sub("<[^>]+>", " ", body))
+    words = re.findall(r"[a-zA-Z0-9]+|[^\s\W]", text)
+    minutes = max(1, (len(words) + 299) // 300)
+    titles = re.findall(r"<h2>(.*?)</h2>", body)
+    links = []
+    if len(titles) >= 2:
+        for i, title in enumerate(titles, 1):
+            body = body.replace("<h2>", f'<h2 id="part-{i}" tabindex="-1">', 1)
+            links.append(f'<li><a href="#part-{i}">{title}</a></li>')
+    toc = ('<details class="contents"><summary>文章目录</summary><ol>'
+           + "".join(links) + "</ol></details>") if links else ""
+    return body, toc, minutes, escape(" ".join(text.split()))
+
+
 def render():
     template = read("templates/notes.html")
 
@@ -119,15 +135,20 @@ def render():
     cards = []
     for i, (day, slug, title, summary, body) in enumerate(posts):
         stamp = f'<time datetime="{day}">{day}</time>' if day != date.min else ""
-        cards.append(f'<a href="{slug}.html"><div><em>{i+1:02}</em>{title}'
+        body, toc, minutes, searchable = reading_guide(body)
+        cards.append(f'<a href="{slug}.html" data-text="{searchable}"><div><em>{i+1:02}</em>{title}'
                      f'<small>{summary}</small>{stamp}</div><span>↗</span></a>')
         next_slug = posts[(i+1) % len(posts)][1]
         more = f'<a class="btn" href="{next_slug}.html">下一篇随笔 →</a>' if len(posts) > 1 else ""
         pages[slug + ".html"] = page(title, summary,
             '<section class="detail" id="entry"><a href="notes.html">← 全部随笔</a>'
-            f'<h1>{title}</h1>{stamp}<div class="prose">{body}</div>{more}</section>')
+            f'<h1>{title}</h1><div class="byline">{stamp}约 {minutes} 分钟读完</div>{toc}<div class="prose">{body}</div>{more}</section>')
     pages["notes.html"] = page("随笔", "CSQ666 的日常随笔与创作记录。",
         '<section id="notes"><h1 class="chapter">随笔<em>Notes</em></h1>'
+        '<div class="note-find" hidden><label><svg aria-hidden="true" viewBox="0 0 24 24">'
+        '<circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>'
+        '<input type="search" placeholder="搜索标题或正文" aria-label="搜索随笔" autocomplete="off"></label>'
+        '<output aria-live="polite"></output></div>'
         '<div class="list">' + "\n".join(cards) + "</div></section>")
     # Only the delimited list on the hand-authored homepage is generated.
     home = read("index.html")

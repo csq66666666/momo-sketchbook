@@ -109,6 +109,7 @@ function watchSketchbook(){
  }
  addEventListener('scroll',requestRefresh,{passive:true})
  addEventListener('resize',requestRefresh)
+ addEventListener('notesfilter',requestRefresh)
  addEventListener('load',requestRefresh)
  if('ResizeObserver' in window)new ResizeObserver(requestRefresh).observe($('main'))
  document.addEventListener('focusin',e=>{
