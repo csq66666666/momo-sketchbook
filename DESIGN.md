@@ -33,3 +33,9 @@
 提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。
 
 部署时若现有站点禁止同源页面嵌入，翻页会超时并自动使用普通跳转。预览由 turn.js 标记为 book-preview，避免在预览内再次开场或启动人物动画。以后加访问统计时应排除这类预览。
+
+## 项目预览和山城夜景
+
+- 作品页的每个 .project 包含预览按钮和独立的仓库链接。按钮中的 .project-print 支持一张图或多张图。影像缩略图按 -small.webp 文件名约定载入大图，手机弹窗按纵向展示多张作品。
+- assets/projects/arm.png 来自 ros2-moveit2-arm-control-tutorial 的 image-20260618162239838.png，stm.jpg 来自 vscode-stm32 的 docs/images/overview.jpg。balance.svg 是起立过程示意图。更换真实演示素材时同步更新说明与 tools/public.txt。
+- 首页 .river-lights 使用与 river.svg 相同的 1200 × 128 坐标。更新山城图时在 book.css 同步调整两层的移动端裁切。开启减少动态效果后，夜灯保持常亮。

@@ -49,3 +49,6 @@ assets/auroral/32-small.webp
 assets/auroral/32.webp
 assets/auroral/26-small.webp
 assets/auroral/26.webp
+assets/projects/arm.png
+assets/projects/balance.svg
+assets/projects/stm.jpg

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 460">
+ <defs>
+  <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#ac997d" opacity=".43"/></pattern>
+  <g id="body" stroke="#302921" stroke-width="5" stroke-linejoin="round">
+   <path d="M-47-51Q-65-10 0 1Q65-8 48-54Z" fill="#534e47"/>
+   <path d="M-48-49L-40-130Q-39-154-18-154L26-152Q45-150 43-124L49-52Q1-42-48-49Z" fill="#ff7139"/>
+   <path d="M-39-129Q-6-135 39-129L39-96Q0-89-40-95Z" fill="#302921"/>
+   <path d="M-15-118V-108M14-118V-108" stroke="#fff6dd" stroke-width="7"/>
+   <circle cy="-64" r="14" fill="#fff8e8"/><circle cy="-64" r="4"/>
+  </g>
+  <g id="arrow" fill="none" stroke="#db5428" stroke-width="5"><path d="M-40 9Q-4-19 38 4L17 7M38 4L26-14"/></g>
+ </defs>
+ <rect width="840" height="460" fill="#fff6df"/><rect width="840" height="460" fill="url(#dots)"/>
+ <g fill="none" stroke="#302921" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M48 321Q209 316 428 320T791 319M102 328l72 1m218-2h65m190 2h82"/>
+  <g fill="#453c35" opacity=".12" stroke="none"><ellipse cx="162" cy="317" rx="101" ry="8"/><ellipse cx="403" cy="318" rx="87" ry="7"/><ellipse cx="679" cy="318" rx="66" ry="7"/></g>
+  <g transform="translate(210 270) rotate(-88)"><use xlink:href="#body"/><path d="M0-64L-11-22L-43-6" stroke-width="11"/></g>
+  <use xlink:href="#arrow" x="277" y="195"/>
+  <g transform="translate(451 300) rotate(-39)"><use xlink:href="#body"/><path d="M0-64L-49-43L-94-53" stroke-width="12"/><circle cx="-49" cy="-43" r="9" fill="#fed990"/></g>
+  <path d="M357 275q-18-50 12-103l-17 7m17-7 2 19" stroke="#8c7962" stroke-dasharray="5 9"/>
+  <use xlink:href="#arrow" x="540" y="174"/>
+  <use xlink:href="#body" x="676" y="317"/>
+  <path d="M674 254L704 270L722 294" stroke-width="11"/>
+  <path d="M639 139l-9-19m43 12 3-31m32 35 12-18" stroke="#fd6827" stroke-width="7"/>
+ </g>
+ <g font-family="monospace" font-size="19" font-weight="bold" letter-spacing="2" fill="#69584b" text-anchor="middle"><text x="150" y="366">01 / REST</text><text x="410" y="366">02 / PUSH</text><text x="680" y="366">03 / BALANCE</text></g>
+</svg>

@@ -209,3 +209,48 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
  .pins span{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.pins a:is(:hover,:focus-visible){transform:none}}
+
+/* The lights share the exact drawing coordinates and crop of river.svg. */
+.river-lights{position:absolute;inset:auto 0 0;aspect-ratio:1200/128;overflow:hidden;pointer-events:none;z-index:1;color:#ffe79a}
+.river-lights svg{display:block;width:100%;height:100%}
+.river-lights g{opacity:0;transition:opacity .28s}
+.night .river-lights g{opacity:1;filter:drop-shadow(0 0 3px #ff9d2e) drop-shadow(0 0 5px #ffbb497a);transition:opacity .56s var(--delay,0s)}
+.skyline{--delay:.16s}
+.bridge{--delay:.38s}
+.windows{--delay:.62s}
+.water{--delay:.88s}
+.night .river-lights .water{opacity:.58}
+@media(prefers-reduced-motion:no-preference){
+ .night .river-lights .water path{animation:water-glimmer 4s ease-in-out infinite alternate}
+ @keyframes water-glimmer{from{opacity:.45;transform:translateX(-2px)}to{opacity:1;transform:translateX(3px)}}
+}
+@media(max-width:760px){
+ .river-lights{height:clamp(50px,12vw,92px);aspect-ratio:auto}
+ .river-lights svg{position:absolute;left:62%;transform:translateX(-62%);width:auto;min-width:0;max-width:none;aspect-ratio:1200/128}
+}
+.project{min-width:0;border:2px solid;border-radius:14px 8px 15px 10px;padding:12px;background:#d59d3c0b;transition:box-shadow .24s,transform .24s}
+.project:is(:hover,:focus-within){box-shadow:4px 5px var(--black);transform:translate(-3px,-3px)}
+.repo-grid .project a{padding:18px 9px 10px;border:0;background:none;transform:none;box-shadow:none}
+.project a:hover h3{color:var(--orange)}
+.project-cover{position:relative;display:block;width:100%;border-radius:7px;overflow:hidden}
+.project-print{display:flex;aspect-ratio:1.82;overflow:hidden;background:#fff6df;gap:3px}
+.project-print img{flex:1;min-width:0;height:100%;object-fit:cover;transition:transform .55s}
+.project-cover:is(:focus-visible,:hover) img{transform:scale(1.045)}
+.project-cover .caption{position:absolute;left:10px;bottom:10px;background:#fffaf0;color:#211912;box-shadow:1px 2px 0 #20180866;border:1px solid;border-radius:4px;padding:5px 9px;transform:rotate(-2deg);font-size:13px;font-weight:bold}
+dialog:has(.project-print){width:min(94vw,1080px);padding:44px 16px 18px}
+dialog .project-print{aspect-ratio:auto;background:transparent;max-height:65dvh}
+dialog .project-print img{width:0;height:auto;max-height:65dvh;object-fit:contain;border:0;border-radius:0;margin:0}
+dialog .project-print img:only-child{width:100%}
+dialog:has(.project-print) h3{margin:12px 0 4px}
+dialog:has(.project-print) p{margin:8px 0 16px;line-height:1.65}
+@media(max-width:760px){
+ .project{padding:8px}
+ .repo-grid .project a{padding:15px 7px 9px}
+ .project-cover .caption{font-size:12px;padding:4px 6px}
+}
+
+@media(max-width:760px){
+ dialog .project-print:has(img+img){display:grid;gap:12px;max-height:none}
+ dialog .project-print img:not(:only-child){width:100%;height:auto;max-height:68dvh}
+ dialog:has(.project-print img+img) .close{position:sticky;float:right;top:0;margin:-38px 0 0;z-index:1;background:var(--paper);border-radius:50%;width:38px}
+}

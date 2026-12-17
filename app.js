@@ -73,3 +73,20 @@ document.querySelectorAll('.compare input').forEach(input=>{
  window.addEventListener('pageshow',update)
  update()
 })
+
+document.querySelectorAll('.project-cover').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const link=button.nextElementSibling
+  const title=link.querySelector('h3').textContent.replace(' ↗','')
+  const label=button.querySelector('.caption').textContent.replace(' ＋','')
+  show(title+' · '+label,link.querySelector('p').textContent)
+  const article=dialog.querySelector('article')
+  const print=button.querySelector('.project-print').cloneNode(true)
+  print.querySelectorAll('img').forEach(img=>{img.src=img.src.replace('-small.webp','.webp')})
+  const repo=link.cloneNode(false)
+  repo.className='btn primary'
+  repo.textContent='在 GitHub 查看 ↗'
+  article.prepend(print)
+  article.append(repo)
+ })
+})
