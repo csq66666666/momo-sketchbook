@@ -1,8 +1,8 @@
 /* Warm paper, cool shadows and a small illustrated sky over the river. */
-body[data-period=dawn]{--wash:#ffd48354;--shade:#f8ab681c;--sun-x:18%}
-body[data-period=day]{--wash:#ffe59529;--shade:#95cbe41c;--sun-x:35%}
-body[data-period=sunset]{--wash:#ff9a4b68;--shade:#d5765c28;--sun-x:77%}
-body[data-period=night]{--wash:#fdb95f26;--shade:#6586cf21;--sun-x:70%}
+body[data-period=dawn]{--wash:#ffd48354;--shade:#f8ab681c;--sun-x:23%}
+body[data-period=day]{--wash:#ffe59529;--shade:#95cbe41c;--sun-x:26%}
+body[data-period=sunset]{--wash:#ff9a4b68;--shade:#d5765c28;--sun-x:28%}
+body[data-period=night]{--wash:#fdb95f26;--shade:#6586cf21;--sun-x:26%}
 body:is([data-sky=cloud],[data-sky=rain],[data-sky=storm]){--shade:#699aca32;--wash:#9dafc323}
 body[data-sky=storm]{--shade:#6885b544}
 .index .hero:before{
@@ -14,10 +14,10 @@ body[data-sky=storm]{--shade:#6885b544}
 .skyscape,.skyscape canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skyscape{z-index:0}
 .skyscape canvas{mask-image:radial-gradient(ellipse 38% 37% at 67% 44%,transparent 36%,#000 100%),linear-gradient(90deg,transparent,#000 7% 94%,transparent);mask-composite:intersect}
-.skyline{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible;stroke-width:2;color:#e88632}
+.skyscape .skyline{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible;stroke-width:2;color:#e88632}
 .orb{filter:drop-shadow(0 0 13px #ffb44ab0)}
-[data-period=dawn] .orb{translate:-28px 10px}
-[data-period=sunset] .orb{translate:40px 12px}
+[data-period=dawn] .orb{translate:-28px -7px}
+[data-period=sunset] .orb{translate:22px 7px}
 [data-period=sunset] .sun path:first-child{fill:#ff8242}
 .night .orb{color:#ffe0a1}
 .night .sun,body:not(.night) .crescent{display:none}
@@ -52,5 +52,5 @@ dialog:has(#sky-settings) article p{display:none}
  #sky-clock{margin-top:10px;gap:5px;font-size:12px}
  #sky-clock time{font-size:16px}
  #sky-clock svg{width:18px}
- .skyline{width:122%;left:-11%;bottom:10px;max-width:none}
+ .skyscape .skyline{width:122%;left:-11%;bottom:10px;max-width:none}
 }

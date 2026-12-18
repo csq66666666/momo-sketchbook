@@ -93,7 +93,7 @@
    scene=document.createElement('div')
    scene.className='skyscape';scene.setAttribute('aria-hidden','true')
    scene.innerHTML=`<svg viewBox="0 0 1200 145" class="skyline">
-   <g class="orb" transform="translate(637 40)">
+   <g class="orb" transform="translate(310 20)">
     <g class="sun"><path fill="#ffad53" d="M-20 2C-24-24 20-28 21-1C24 24-18 28-20 2Z"/>
     <path d="M0-28V-34M21-19l5-5M28 0h8M21 20l5 6M1 28v6M-20 20l-5 6M-28 1h-7M-20-20l-5-6"/></g>
     <g class="crescent"><path fill="#ffdc91" d="M7-22C-29-19-26 25 4 22Q19 21 24 8Q-6 13 7-22Z"/>
