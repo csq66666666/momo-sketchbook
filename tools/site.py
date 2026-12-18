@@ -1,5 +1,6 @@
 """Generate the notebook and package only public files. Python 3.11+."""
 import argparse
+import json
 import re
 import tomllib
 from datetime import date
@@ -195,13 +196,21 @@ def render():
             '<label class="catalog-field"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>'
             '<input type="search" autocomplete="off" aria-label="搜索全站" placeholder="搜随笔、项目、插画或影像" autofocus></label>'
             '<div class="catalog-tabs" role="group" aria-label="按类型筛选">' + filters + '</div>'
-            '<output aria-live="polite"></output><div class="matches">' + "".join(results) + '</div></section>')
+            '<output aria-live="polite"></output><div class="matches">' + "".join(result_row(**item) for item in results) + '</div></section>')
     pages["search.html"] = page("全站索引", "搜索 CSQ666 的随笔、作品与影像。", body).replace(
         'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
+    # A classic script keeps quick search available even on file:// previews.
+    data = json.dumps(results, ensure_ascii=False, indent=2)
+    pages["catalog.js"] = f"// {MARK}\nwindow.sketchCatalog = {data}\n"
     return pages
 
 
 def result(kind, href, title, summary, extra=""):
+    return dict(kind=kind, href=href, title=unescape(title), summary=unescape(summary), extra=unescape(extra))
+
+
+def result_row(kind, href, title, summary, extra):
+    title, summary, extra = map(escape, (title, summary, extra))
     return (f'<a href="{escape(href)}" data-kind="{kind}" data-extra="{extra}">'
             f'<em>{kind}</em><div><strong>{title}</strong><small>{summary}</small></div><span>↗</span></a>')
 
@@ -333,7 +342,7 @@ def main():
             for name in files:
                 archive.write(ROOT / name, name)
         print("dist/site.zip")
-    print(f"{action} OK: {len(pages)-4} posts, {len(files)} public files")
+    print(f"{action} OK: {sum(name.startswith("note-") for name in pages)} posts, {len(files)} public files")
 
 
 if __name__ == "__main__":

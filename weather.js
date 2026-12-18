@@ -54,7 +54,10 @@
   timer=setTimeout(refresh,60020-Date.now()%60000)
  }
  read();render()
- window.sketchSky={pull(){set(body.classList.contains('night')?'day':'night',sky)}}
+ window.sketchSky={
+  light(value){if(Object.hasOwn(phases,value))set(value,sky)},
+  weather(value){if(Object.hasOwn(skies,value))set(light,value)},
+  pull(){set(body.classList.contains('night')?'day':'night',sky)}}
  addEventListener('pageshow',()=>{read();refresh()})
  addEventListener('storage',e=>{if(!e.key||['momoTheme','sketchWeather'].includes(e.key)){read();render()}})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})

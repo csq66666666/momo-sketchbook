@@ -7,7 +7,6 @@
  'M20 34V22M7 35h26M20 4L8 17H13L4 27H35L27 17H32Z',
  'M6 35L26 15M11 30Q2 12 34 5Q33 37 11 30M17 24L16 16M20 21H26']
  const seals={
-  laptop:['小黑客','打开电脑','M6 28V7H34V28M2 28H38L33 34H7ZM12 13L17 17L12 21M20 21H27'],
   cup:['听雨','轻点杯子','M6 15H29V23A11 11 0 0 1 6 23ZM30 17Q41 18 30 26M13 11Q9 7 14 3M21 11Q17 6 22 3'],
   cat:['好梦','摸摸猫','M6 17L6 5L15 12H25L34 5V17Q40 35 20 35Q0 35 6 17M10 22L15 21M25 21L30 22M17 26Q20 30 23 26'],
   plane:['风来信','放飞纸飞机','M3 15L37 4L24 35L17 24L12 30V21ZM12 21L37 4L17 24'],
@@ -50,7 +49,7 @@
  if(!seen&&(/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(max-width:760px) and (pointer:coarse)').matches)){
   const tip=document.createElement('div')
   tip.className='desktop-tip'
-  tip.innerHTML=svg(seals.laptop[2])+'<span>建议用电脑打开，体验鼠标拖拽和键盘互动。</span><button>继续浏览</button>'
+  tip.innerHTML=svg('M6 28V7H34V28M2 28H38L33 34H7Z')+'<span>建议用电脑打开，体验鼠标拖拽和键盘互动。</span><button>继续浏览</button>'
   $('main').before(tip)
   window.addEventListener('pageshow',()=>{try{if(sessionStorage.getItem('desktop-tip'))tip.remove()}catch{}})
   tip.querySelector('button').onclick=()=>{
@@ -68,20 +67,6 @@
  }
  const art=$('.art')
  if(!art||!$('#reveal-desk'))return
- function terminal(){
-  show('桌上终端','输入命令后按回车。','<form id="term"><pre>help · ls · garden · about · clear</pre><label>csq ~ $ <input aria-label="命令" autocomplete="off" spellcheck="false" maxlength="50"></label></form>')
-  const input=$('#term input'),out=$('#term pre')
-  input.focus()
-  $('#term').onsubmit=e=>{
-   e.preventDefault()
-   const cmd=input.value.trim().toLowerCase()
-   input.value=''
-   if(['garden','about'].includes(cmd)){location.href=cmd+'.html';return}
-   const help='help · ls · garden · about · clear'
-   out.textContent=cmd==='clear'?'':(out.textContent+'\n$ '+cmd+'\n'+(cmd==='help'?help:cmd==='ls'?'garden/   about/':'试试 help')).slice(-1800)
-   out.scrollTop=out.scrollHeight
-  }
- }
  function shelf(one){
   const links=all('.entries>a')
   if(dialog.open||document.hidden||!links.length)return
@@ -118,7 +103,6 @@
  }
  grow()
  const actions={
-  laptop:['打开终端','64% 80% 9% 4%',terminal],
   plant:['给盆栽浇水','46% 3% 35% 83%',()=>{
    level=level>=3?1:level+1;grow()
    try{localStorage.setItem('desk-bloom',level)}catch{}
@@ -126,7 +110,7 @@
   }],
   books:['桌边书架','84% 10% 6% 67%',()=>shelf(false)],
   pen:['随手画画','65% 38% 17% 50%',doodle],
-  cat:['摸摸小猫'],cup:['开关雨声',null,()=>$('[data-sound=rain]')?.click()],
+  cat:['双击带路'],cup:['开关雨声',null,()=>$('[data-sound=rain]')?.click()],
   plane:['随机来信',null,()=>setTimeout(()=>shelf(true),matchMedia('(prefers-reduced-motion:reduce)').matches?0:1060)]
  }
  for(const [id,[name,inset,fn]] of Object.entries(actions)){
