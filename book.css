@@ -54,22 +54,22 @@ html,body{overflow-x:clip}
 #cover,#cover *{cursor:auto}
 #cover button{position:absolute;right:5vw;bottom:6vh;padding:12px;cursor:pointer;font-size:15px}
 #cover button:hover,#replay:hover{color:var(--orange)}
-#cover button:focus:not(:focus-visible){outline:none}
-.cover-center{width:min(66vw,330px);text-align:center;animation:pop .35s var(--spring)}
-.cover-center img{width:78px;margin:auto;animation:bloom .88s var(--spring) both}
-.cover-center strong{display:block;font:700 58px signature,sans-serif;transform:rotate(-4deg);margin:2px 0 46px}
+#cover button:focus-visible{outline:2px dashed var(--orange);outline-offset:2px;border-radius:12px}
+.cover-center{width:min(82vw,540px,85dvh);text-align:center;animation:pop .32s var(--spring)}
+.cover-center strong{display:block;font:700 clamp(42px,9vw,68px)/1 signature,cursive;transform:rotate(-5deg);margin-bottom:18px}
 .cover-center span{color:var(--orange)}
-.track{position:relative;transform:rotate(-1deg)}
-.track progress{appearance:none;width:100%;height:14px;display:block;border:2px solid var(--black);border-radius:9px 6px 10px 5px;background:var(--paper);overflow:hidden}
+.postcard{display:block;width:100%;height:auto;overflow:visible;stroke-width:2.6}
+.moonrise,.night .dawn{display:none}
+.night .moonrise{display:inline}
+.night .lit-windows{stroke:#ffd678;filter:drop-shadow(0 0 4px #ffad3e)}
+.track{position:relative;transform:rotate(-.5deg);margin:12px 3% 0}
+.track progress{appearance:none;width:100%;height:9px;display:block;border:1.5px solid var(--black);border-radius:9px 6px 10px 5px;background:var(--paper);overflow:hidden}
 .track progress::-webkit-progress-bar{background:transparent}
 .track progress::-webkit-progress-value{background:var(--orange)}
 .track progress::-moz-progress-bar{background:var(--orange)}
-.pencil{position:absolute;bottom:4px;left:var(--done);margin-left:-4px;width:41px;stroke:#201c17;stroke-width:3;transform-origin:8% 93%;animation:scribble .15s alternate infinite ease-in-out}
-.cover-caption{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;letter-spacing:.05em}
+.cover-caption{display:flex;justify-content:space-between;margin:14px 3% 0;font-size:14px;letter-spacing:.05em}
 .cover-caption output{font:700 16px monospace}
 #cover.unfold{animation:turn .32s ease-in both}
-@keyframes bloom{from{scale:.25;rotate:-100deg}to{scale:1;rotate:0deg}}
-@keyframes scribble{to{rotate:-11deg}}
 @keyframes turn{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 100%)}}
 @keyframes page{from{opacity:.15;transform:perspective(1500px) rotateY(-14deg);clip-path:polygon(0 0,15% 0,0 100%,0 100%)}to{opacity:1;transform:perspective(1500px) rotateY(0);clip-path:polygon(0 0,120% 0,110% 120%,0 120%)}}
 @media(prefers-reduced-motion:no-preference){
@@ -78,7 +78,13 @@ html,body{overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){#replay{display:none}}
 @media(max-width:440px){footer{font-size:13px}}
-@media(max-height:400px){.cover-center img{width:40px;height:40px}.cover-center strong{font-size:36px;margin-bottom:24px}}
+
+@media(max-height:480px){
+ .cover-center strong{font-size:clamp(26px,10dvh,40px);margin-bottom:8px}
+ #cover button{right:2vw;bottom:2vh}
+ .track{margin-top:4px}
+ .cover-caption{margin-top:7px;font-size:12px}
+}
 
 /* Inner pages */
 .index .hero{padding-bottom:clamp(96px,10.6vw,154px);position:relative}

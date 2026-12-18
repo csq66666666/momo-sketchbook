@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CSQ666 的个人速写簿。这里有机器人与控制工程项目、开源教程、插画和日常随笔。">
 <link rel="icon" type="image/svg+xml" href="flower.svg">
+<link rel="preload" href="opening.js?v=3" as="script">
 <title>个人速写簿 · CSQ666</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
-<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="book.css?v=3">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <script src="turn.js?v=2"></script>
@@ -18,6 +19,57 @@
 <path id="mail" d="M2 5Q9 4 22 5L22 19L2 19ZM3 6L12 13L21 6"/>
 <path id="star" d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1Z"/>
 </defs></svg>
+<dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
+<dialog id="cover" aria-label="正在打开 CSQ666 的速写簿">
+ <div class="cover-center">
+  <strong>CSQ666<span>.</span></strong>
+  <svg class="postcard" viewBox="0 0 500 216" aria-hidden="true">
+   <defs>
+    <clipPath id="ink-reveal"><rect width="500" height="216"/></clipPath>
+    <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="216"><path d="M32 56C92 5 142 87 203 48S190 1 200 36S295 61 345 23Q382 2 442 18" stroke="white" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></mask>
+   </defs>
+   <g clip-path="url(#ink-reveal)">
+    <g class="dawn"><circle cx="98" cy="94" r="29" fill="var(--orange)" stroke="none"/>
+    <path d="M65 87l-11-4m19-15-7-9m25 1-3-13m23 11 4-10m11 20 9-9" stroke="var(--orange)" stroke-width="3"/></g>
+    <g class="moonrise" fill="#ffd678" stroke="none">
+     <path d="M96 61a29 29 0 1 0 30 35q-34 2-30-35Z"/>
+     <path d="M125 63q1 10 9 11-8 1-9 10-1-9-9-10 8-1 9-11M52 92q0 7 7 8-6 0-7 7-1-7-7-7 6-1 7-8"/>
+    </g>
+    <path fill="var(--paper)" d="M10 136q27-19 50-19c31 0 45-34 74-15s35 39 89 43m50 6q37-13 70-35t49-3q46-22 96 13"/>
+    <path d="M18 144q44-18 78-22m15-3q17-14 35 1m181 13 20-11m87 1 33 9" opacity=".46"/>
+    <g fill="var(--paper)">
+     <path d="M24 161v-18l15-11 14 10v13m-33-10 18-15 19 14M58 158v-25l16-9 16 9v24m-17-21v6m-8-5v6m16-5v4M96 156v-16l10-6 11 6v13"/>
+     <path d="M321 157v-32h12v-22h15v34h11V92l5-1 1-10h7l1 10h4v53h7V81h5l2-9h6l1 9h5v59h6v-35h14v38h9v-22h13v33"/>
+     <path d="M351 102q34 6 62-5l4 10q-30 11-65 6Z"/>
+     <path class="lit-windows" d="M340 111v8m19 0v8m8-8v18m8-18v6m17-36v7m0 21v19m24-20v8m22 5v5"/>
+     <path d="M5 170q39-18 117-12l61 8m117-4q113-14 144-3l47 11"/>
+     <path d="M83 154q107-6 271-1v6q-162-5-271 1Z"/>
+     <path d="M149 170l3-81 7-1 2 82m113 1 2-88 7 1 3 88"/>
+    </g>
+    <path d="M84 152q50-19 69-60m6 0q62 99 118-5m6 0q19 48 71 65"/>
+    <path stroke-width="1.5" d="M111 140v11m14-22v21m14-36v36m35-37v36m17-19v19m17-9v9m17-9v9m17-15v15m17-30v30m39-34v35m15-18v18m15-9v10"/>
+    <path d="M312 61Q403 90 492 28m-182 28q94 28 182-33"/>
+    <g transform="translate(436 57) rotate(-12)">
+     <path d="M0 0v14m-7-13H6l-6 7"/>
+     <path fill="var(--orange)" d="M-14 14h28l3 22h-34Z"/>
+     <path fill="var(--paper)" d="M-10 18h20v10h-20Zm10 0v10"/>
+    </g>
+    <path d="M17 178h78m-52 8h28m32-12h64m-13 8h40m-54 11h23m90-12h58m-40 9h25m23-16h80m-60 11h25m42-9h77m-46 10h29m-225 16h46m51-4h41" stroke-width="1.7"/>
+    <g transform="translate(203 181)"><path fill="var(--paper)" d="M1 1v-10h21V0M9-9v-7"/><path fill="var(--orange)" d="M-12 0h49l-7 9H-5Z"/></g>
+   </g>
+   <path id="flight-path" mask="url(#trail-reveal)" stroke-dasharray="4 7" stroke-width="2" d="M32 56C92 5 142 87 203 48S190 1 200 36S295 61 345 23Q382 2 442 18"/>
+   <g id="cover-plane" transform="translate(32 56)">
+    <path fill="var(--paper)" d="M-23-12L24 0l-37 17-1-12Z"/>
+    <path fill="var(--orange)" d="M-23-12L24 0l-37 4Z"/>
+    <path d="M-13 16l7-11 30-5"/>
+   </g>
+  </svg>
+  <div class="track"><progress aria-label="加载进度" value="0" max="100"></progress></div>
+  <div class="cover-caption">正在翻开速写簿<output aria-hidden="true">0%</output></div>
+ </div>
+ <button autofocus>跳过开场 ↗</button>
+</dialog>
+<script src="opening.js?v=3"></script>
 <header>
 <a class="logo" href="index.html"><svg viewBox="0 0 50 50"><path fill="#ff6128" d="M16 12C13 -2 35 -2 33 12C46 4 53 25 40 27C54 36 35 52 28 40C24 55 5 45 12 33C-4 36 -1 13 12 17Q8 10 16 12Z"/><path d="M19 20v4m10 -4v4m-12 4q7 10 15 -1"/></svg>CSQ666<span>.</span></a>
 <nav><a class="active" aria-current="page" href="index.html">首页</a><a href="works.html">作品</a><a href="notes.html">随笔</a><a href="media.html">影像</a><a href="about.html">关于我</a></nav>
@@ -78,27 +130,8 @@
 </section>
 <section id="works"><h2><svg viewBox="0 0 40 40"><path d="M19 2l2 36M4 13l32 15M5 31L34 9M8 7l24 26"/></svg>精选作品<em>Selected Works</em></h2><div class="gallery"><a href="hills.html"><img src="hills.svg" alt="">去山里吹风 ↗<small>旅行海报</small></a><a href="radio.html"><img src="radio.svg" alt="">小猫电台 ↗<small>角色插画</small></a><a href="coffee.html"><img src="coffee.svg" alt="">慢半拍咖啡 ↗<small>品牌插画</small></a></div></section></main>
 <footer>© 2026 CSQ666<button id="replay">↻ 重播开场</button><a href="#home">回到顶部 ↑</a></footer>
-<dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
 <div id="cursor"></div>
 <script src="app.js"></script>
-<dialog id="cover" aria-label="正在打开 CSQ666 的速写簿">
- <div class="cover-center">
-  <img src="flower.svg" width="80" height="80" alt="">
-  <strong>CSQ666<span>.</span></strong>
-  <div class="track">
-   <progress aria-label="加载进度" value="0" max="100"></progress>
-   <svg class="pencil" viewBox="0 0 52 52" aria-hidden="true">
-    <path fill="var(--orange)" d="M4 47L9 31 37 3Q41 -1 50 10L20 42Z"/>
-    <path fill="#fff2ce" d="M4 47L9 31 20 42Z"/>
-    <path fill="#25221d" d="M4 47L6 39 12 44Z"/>
-    <path d="M14 36L40 10M33 7L45 18"/>
-   </svg>
-  </div>
-  <div class="cover-caption">正在翻开速写簿<output aria-hidden="true">0%</output></div>
- </div>
- <button autofocus>跳过开场 ↗</button>
-</dialog>
-<script src="opening.js"></script>
 <script src="ParticleText.js"></script>
 <script src="motion.js"></script>
 <script src="idle.js"></script>
