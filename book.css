@@ -122,12 +122,25 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 .palette i{height:23px;width:23px;border-radius:47% 54% 45% 50%;border:1px solid #29211d55}
 .detail .method{padding:20px 26px;border-left:4px solid var(--orange);margin:-16px 0 40px;background:#da9d4512;font-size:16px}
 .method strong{display:block}
-.notes .list{display:grid;gap:32px}
+.notes .list{display:grid;position:relative;gap:62px}
+.notes .flight-leg{
+ position:absolute;left:0;width:100%;height:1px;overflow:visible;
+ pointer-events:none;color:var(--orange);stroke-width:1.8
+}
+.flight-leg .trail{stroke-dasharray:4 6;opacity:.88}
+.flight-leg .glider{stroke:var(--black);fill:var(--paper);stroke-width:1.6}
+.flight-leg .fold{fill:var(--orange);stroke-width:1.2}
+@media(prefers-reduced-motion:no-preference){
+ .flight-leg{transition:opacity .2s}
+ .flight-leg.approaching{opacity:0}
+ .flight-leg.active .trail{animation:flight-dashes .8s linear 2}
+ @keyframes flight-dashes{to{stroke-dashoffset:-30}}
+}
 .notes .list a{border:1.5px solid;border-radius:3px 8px 4px 7px;padding:32px 26px;box-shadow:3px 4px var(--black);background:repeating-linear-gradient(transparent 0 30px,#9e928a20 30px 31px)}
 .notes .list a:after{content:"";position:absolute;top:-11px;left:7%;width:82px;height:24px;background:#ffce82a6;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,98% 32%,100% 65%,97% 100%,0 100%,3% 55%)}
 .notes .list a{position:relative;isolation:isolate}
-.notes .list a:nth-child(2):after{left:69%;background:#8dc5b9a6;transform:rotate(4deg)}
-.notes .list a:nth-child(3):after{background:#ff997fa6}
+.notes .list a:nth-child(3n+2):after{left:69%;background:#8dc5b9a6;transform:rotate(4deg)}
+.notes .list a:nth-child(3n):after{background:#ff997fa6}
 .notes .list em{font-size:22px;display:block;width:max-content;margin:0 0 8px}
 .notes .list a{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}
 .notes .list a.dragging{cursor:grabbing;box-shadow:3px 5px var(--black),0 10px 18px -12px #34241066}
@@ -138,7 +151,7 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
  main .chapter{font-size:38px;gap:9px}
  .chapter svg{width:31px}
  .chapter em{font-size:24px}
- .notes .list{margin-inline:3%}
+ .notes .list{margin-inline:3%;gap:54px}
  .notes .list a{padding:26px 18px}
  .detail .method{padding:14px}
 }
