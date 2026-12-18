@@ -4,15 +4,15 @@
  if(!list)return
  const still=matchMedia('(prefers-reduced-motion:reduce)')
  const sheets=[...list.querySelectorAll('a')].map(el=>({el,x:0,v:0,y:0,vy:0,near:true}))
- // One small SVG per gap, behind the paper. Keep links and their hit areas intact.
- const legs=sheets.slice(1).map(()=>{
+ // One pair of stitches per gap, with holes only where the thread meets paper.
+ const bindings=sheets.slice(1).map(()=>{
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
   svg.setAttribute('aria-hidden','true')
-  svg.classList.add('flight-leg')
-  svg.innerHTML='<g><path class="trail"/><g class="glider"><path d="M-12-9 15 0-11 8-6 0Z"/><path class="fold" d="M-6 0 15 0-8 4-11 8Z"/></g></g>'
+  svg.classList.add('binding')
+  svg.innerHTML='<circle class="hole" r="5"/><circle class="hole" r="5"/><circle class="hole" r="5"/><circle class="hole" r="5"/><path class="thread-edge"/><path class="thread"/>'
   list.append(svg)
-  const group=svg.firstElementChild
-  return {svg,group,trail:group.children[0],plane:group.children[1]}
+  const [leftTop,leftBottom,rightTop,rightBottom,edge,thread]=svg.children
+  return {svg,holes:[leftTop,leftBottom,rightTop,rightBottom],edge,thread}
  })
  const clamp=(n,max)=>Math.max(-max,Math.min(max,n))
  let chain=[],limit,gap,hand,frame=0,last=0,blocked=null
@@ -28,43 +28,42 @@
    s.paintedY=s.y
   }
   for(const s of chain)if(s.x||s.y)render(s)
-  for(let i=0;i<legs.length;i++){
-   const leg=legs[i],next=chain[i+1]
-   leg.svg.style.display=next?'':'none'
+  for(let i=0;i<bindings.length;i++){
+   const {svg}=bindings[i],next=chain[i+1]
+   svg.style.display=next?'':'none'
    if(!next)continue
-   leg.svg.style.top=next.top-gap+'px'
-   leg.direction=i%2?-1:1
-   leg.span=Math.min(190,next.w*.48)
-   leg.group.setAttribute('transform','translate('+next.w/2+' 0) scale('+leg.direction+' 1)')
+   svg.style.top=next.top-gap+'px'
    trace(i)
   }
-  syncTrails()
+  syncBindings()
  }
- // Project both attachment points from the swing state, without reading layout per frame.
- function endpoint(s,side,leg){
+ // Project the holes 14px inside each edge using the same rotation as the sheet.
+ function hole(s,side,edge){
   const {angle,rise}=pose(s)
-  const u=leg.direction*side*leg.span/2,v=-side*s.h/2
-  return [leg.direction*(s.x+u*Math.cos(angle)-v*Math.sin(angle)),
-   rise+u*Math.sin(angle)+v*(Math.cos(angle)-1)+(side>0?gap:0)]
+  const u=side*s.w*.18,v=edge*(s.h/2-14)
+  return [s.w/2+s.x+u*Math.cos(angle)-v*Math.sin(angle),
+   rise+u*Math.sin(angle)+v*Math.cos(angle)-edge*s.h/2+(edge<0?gap:0)]
  }
  function trace(i){
-  const leg=legs[i]
-  const [x,y]=endpoint(chain[i],-1,leg)
-  const [end,bottom]=endpoint(chain[i+1],1,leg)
-  const w=end-x,h=bottom-y
-  // A loop, a short glide, then a landing on the next sheet.
-  const point=(u,v)=>((x+u*w).toFixed(1)+' '+(y+v*h).toFixed(1))
-  leg.trail.setAttribute('d','M'+point(0,0)+' C'+point(.05,.53)+' '+point(.49,.86)+' '+point(.43,.37)
-   +' C'+point(.37,.01)+' '+point(.14,.48)+' '+point(.61,.54)
-   +' S'+point(.93,.61)+' '+point(1,1))
-  leg.plane.setAttribute('transform','translate('+point(.68,.55)+') rotate('+ (7+Math.atan2(h-gap,w)*40)+')')
+  const {holes,edge,thread}=bindings[i]
+  let d=''
+  for(const side of [-1,1]){
+   const [x,y]=hole(chain[i],side,1)
+   const [end,bottom]=hole(chain[i+1],side,-1)
+   const index=side<0?0:2
+   holes[index].setAttribute('transform','translate('+x+' '+y+')')
+   holes[index+1].setAttribute('transform','translate('+end+' '+bottom+')')
+   // A loose thread bows slightly and pulls straight as the sheets separate.
+   const bend=side*5*Math.min(1,55/Math.hypot(end-x,bottom-y))
+   d+='M'+x+' '+y+' Q'+((x+end)/2+bend)+' '+((y+bottom)/2)+' '+end+' '+bottom
+  }
+  edge.setAttribute('d',d)
+  thread.setAttribute('d',d)
  }
- function syncTrails(){
+ function syncBindings(){
   for(let i=0;i<chain.length-1;i++){
-   const svg=legs[i].svg
-   const pair=[chain[i].el,chain[i+1].el]
-   svg.classList.toggle('approaching',pair.some(el=>el.classList.contains('paper-wait')))
-   svg.classList.toggle('active',pair.some(el=>el.matches(':hover,:focus-visible,.dragging')))
+   const waiting=chain[i].el.classList.contains('paper-wait')||chain[i+1].el.classList.contains('paper-wait')
+   bindings[i].svg.classList.toggle('approaching',waiting)
   }
  }
  function wake(){
@@ -182,14 +181,8 @@
    if(blocked===el&&e.detail){e.preventDefault();blocked=null}
   },true)
  }
- const changes=new MutationObserver(syncTrails)
+ const changes=new MutationObserver(syncBindings)
  for(const {el} of sheets)changes.observe(el,{attributes:true,attributeFilter:['class']})
- for(const type of ['pointerover','pointerout','focusin','focusout']){
-  list.addEventListener(type,e=>{
-   const card=e.target.closest('a')
-   if(card&&!card.contains(e.relatedTarget))syncTrails()
-  })
- }
  const resize=new ResizeObserver(measure)
  resize.observe(list)
  window.addEventListener('notesfilter',reset)
