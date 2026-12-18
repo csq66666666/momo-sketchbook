@@ -45,7 +45,7 @@
 @keyframes shade{from{background:transparent}}
 @media(prefers-reduced-motion:no-preference){
  .hello{animation:sketch .56s var(--ease) both}
- .intro p,.intro .actions,.art{animation:rise .55s var(--ease) .47s backwards}
+ .intro .actions,.art{animation:rise .55s var(--ease) .47s backwards}
  .intro .actions{animation-delay:.61s}
  .art{animation-delay:.16s}
  .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
@@ -125,13 +125,12 @@
  }
  [data-paper="card"][data-enter] em{animation:ink-pop .42s var(--ease) calc(var(--pause) + .22s) backwards}
  [data-paper="card"][data-enter] .ink-circle path{stroke-dasharray:1;animation:draw .43s var(--ease) calc(var(--pause) + .38s) backwards}
- [data-paper="card"][data-enter] :is(h3,small,p,figcaption),[data-paper="copy"][data-enter],
- [data-paper="accent"][data-enter],.hero [data-paper="intro"][data-enter]:not(.particle-title){
+ [data-paper="card"][data-enter] :is(h3,figcaption),[data-paper="copy"][data-enter]:not(p,li,.portfolio a>div),
+ [data-paper="accent"][data-enter],.hero [data-paper="intro"][data-enter]:not(.particle-title,p){
   animation:ink-copy .5s var(--ease) var(--pause) backwards
  }
- [data-paper="card"][data-enter] :is(h3,small,p,figcaption){animation-delay:calc(var(--pause) + .05s)}
- [data-paper="card"][data-enter] small{animation-delay:calc(var(--pause) + .1s)}
- [data-paper="card"][data-enter] p{animation-delay:calc(var(--pause) + .14s)}
+ [data-paper="card"][data-enter] :is(h3,figcaption){animation-delay:calc(var(--pause) + .05s)}
+
  .print[data-enter]:after{
   transform-origin:left;animation:stick-tape .32s var(--ease) calc(var(--pause) + .31s) backwards
  }
@@ -144,21 +143,22 @@
 }
 
 /* Unroll the bound notes from their upper edge, then let the cord catch them. */
-.notes .list strong{display:block;width:fit-content;position:relative;font-weight:inherit}
-.notes .list strong:after{
+.notes .list strong{display:block;font-weight:inherit}
+.notes .list strong,:is(.repo-grid,.portfolio) h3{width:fit-content;position:relative}
+:is(.notes .list strong,.repo-grid h3,.portfolio h3):after{
  content:"";position:absolute;inset:auto 0 -.25em;height:.29em;background:var(--orange);
  clip-path:polygon(0 58%,16% 22%,61% 5%,93% 15%,100% 38%,89% 42%,96% 62%,52% 51%,3% 100%);
  transform:scaleX(0);transform-origin:left;pointer-events:none
 }
 .notes .list a:is(:hover,:focus-visible){color:inherit}
-.notes .list a:is(:hover,:focus-visible) strong:after{transform:scaleX(1)}
+:is(.notes .list a:is(:hover,:focus-visible) strong,.repo-grid a:is(:hover,:focus-visible) h3,.portfolio a:is(:hover,:focus-visible) h3):after{transform:scaleX(1)}
 .notes .list a:is(:hover,:focus-visible) span{color:var(--orange)}
 @media(prefers-reduced-motion:no-preference){
  .notes .list a{transition:box-shadow .2s}
  .notes .list a[data-enter]{animation:note-in .24s ease-out var(--pause) backwards}
  @keyframes note-in{from{opacity:0}}
- .notes .list strong:after{transition:transform .22s var(--ease)}
- .notes .list a:is(:hover,:focus-visible) strong:after{transition-duration:.45s}
+ :is(.notes .list strong,.repo-grid h3,.portfolio h3):after{transition:transform .22s var(--ease)}
+ :is(.notes .list a:is(:hover,:focus-visible) strong,.repo-grid a:is(:hover,:focus-visible) h3,.portfolio a:is(:hover,:focus-visible) h3):after{transition-duration:.45s}
  .notes .list a:is(:hover,:focus-visible) span{transform:translateX(3px) rotate(45deg) scale(1.15)}
  .notes .list a:active{box-shadow:1px 2px var(--black)}
 
