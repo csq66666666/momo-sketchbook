@@ -131,7 +131,7 @@
  }
  [data-paper="card"][data-enter] :is(h3,figcaption){animation-delay:calc(var(--pause) + .05s)}
 
- .print[data-enter]:after{
+ .notes .list a[data-enter]:after,.print[data-enter]:after{
   transform-origin:left;animation:stick-tape .32s var(--ease) calc(var(--pause) + .31s) backwards
  }
  [data-paper="picture"][data-enter],.gallery a[data-enter] img{
@@ -142,7 +142,7 @@
  .particle-title[data-enter]{animation:letterpress .54s var(--ease) var(--pause) backwards}
 }
 
-/* Unroll the bound notes from their upper edge, then let the cord catch them. */
+/* Draw a short ink stroke under the title on hover or focus. */
 .notes .list strong{display:block;font-weight:inherit}
 .notes .list strong,:is(.repo-grid,.portfolio) h3{width:fit-content;position:relative}
 :is(.notes .list strong,.repo-grid h3,.portfolio h3):after{

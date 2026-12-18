@@ -1,4 +1,4 @@
-// Suspended notes. Positions are measured from each sheet's resting center.
+// Taped notes. Positions are measured from each sheet's resting center.
 ;(() => {
  const list=document.querySelector('.notes .list')
  if(!list)return
@@ -12,7 +12,6 @@
   limit=Math.min(85,Math.max(12,(innerWidth-list.clientWidth)/2-(innerWidth<760?8:12)))
   for(const s of chain){
    s.w=s.el.clientWidth
-   s.h=s.el.offsetHeight
   }
  }
  function wake(){
@@ -27,26 +26,14 @@
   for(const s of sheets){
    Object.assign(s,{x:0,v:0,y:0,vy:0})
    s.el.classList.remove('dragging')
-   for(const prop of ['transform','--left-line','--right-line'])s.el.style.removeProperty(prop)
+   s.el.style.removeProperty('transform')
   }
   measure()
  }
- // Resolve the two previous attachment points in the rotated sheet's local coordinates.
- function render(s,above){
-  const a=-.29*s.x/s.w
-  const c=Math.cos(a),sn=Math.sin(a)
+ function render(s){
+  const angle=-.29*s.x/s.w
   const rise=s.y-s.x*s.x/(2*Math.max(65,limit*2.8))
-  const style=s.el.style
-  style.transform='translate3d('+s.x+'px,'+rise+'px,0) rotate('+a+'rad)'
-  for(const side of [-1,1]){
-   const u=side*.38*s.w
-   const dx=(above?.[side].x??u)-s.x
-   const dy=(above?.[side].y??0)-gap-rise-s.h/2
-   const x=c*dx+sn*dy-u,y=-sn*dx+c*dy+s.h/2
-   style.setProperty(side<0?'--left-line':'--right-line',
-    'rotate('+Math.atan2(x,-y)+'rad) scaleY('+Math.hypot(x,y)/gap+')')
-   s[side]={x:s.x+c*u-sn*s.h/2,y:rise+sn*u+(c-1)*s.h/2}
-  }
+  s.el.style.transform='translate3d('+s.x+'px,'+rise+'px,0) rotate('+angle+'rad)'
  }
  function tick(now){
   frame=0
@@ -73,14 +60,12 @@
   for(let i=0;i<chain.length;i++){
    const s=chain[i]
    if(Math.abs(s.x)+Math.abs(s.y)+.1*(Math.abs(s.v)+Math.abs(s.vy))>.09)moving=true
-   render(s,chain[i-1])
+   render(s)
   }
   if(moving||hand?.active)frame=requestAnimationFrame(tick)
   else for(const s of chain){
    s.x=s.v=s.y=s.vy=0
    s.el.style.removeProperty('transform')
-   s.el.style.removeProperty('--left-line')
-   s.el.style.removeProperty('--right-line')
   }
  }
  for(const s of sheets){
