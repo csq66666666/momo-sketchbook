@@ -63,7 +63,9 @@ html{overflow-x:clip}
 }
 
 /* Inner pages */
-.index .hero{padding-bottom:clamp(96px,10.6vw,154px);position:relative}
+/* The animated main isolates blending from the body. Keep paper behind the art even mid-transition. */
+.index .hero{padding-bottom:clamp(96px,10.6vw,154px);position:relative;isolation:isolate}
+.index .hero:before{content:"";position:absolute;inset:0 -2%;z-index:-1;background:var(--paper);pointer-events:none}
 .index .hero:after{content:"";position:absolute;inset:auto 0 0;aspect-ratio:1200/128;background:url(river.svg) center bottom/contain no-repeat;opacity:.54;pointer-events:none}
 .night .hero:after{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;opacity:.6}
 .index .open-source:before{display:none}
@@ -79,6 +81,8 @@ html{overflow-x:clip}
 .print{width:min(37%,390px);margin:0 4% 0 0;position:relative;padding:12px 12px 0;border:1px solid #181611;background:#fffcf1;color:#25231e;transform:rotate(3deg);box-shadow:4px 7px 0 #1f16142b}
 .print:after{content:"";position:absolute;left:32%;top:-14px;width:36%;height:35px;background:#f2d3a4ba;transform:rotate(-7deg);pointer-events:none}
 .print figcaption{display:flex;justify-content:space-between;padding:14px 6px;letter-spacing:.12em}
+.print a:after{content:"";position:absolute;inset:0;z-index:1}
+.print:focus-within figcaption span{color:var(--orange)}
 .tools{margin-top:90px;padding-bottom:0}
 .tool-grid,.repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .tool-grid a,.repo-grid a{display:flex;gap:22px;background:#d59d3c0b;border:2px solid;border-radius:14px 8px 15px 10px;padding:28px}
@@ -263,17 +267,24 @@ dialog:has(.project-print) p{margin:8px 0 16px;line-height:1.65}
  .project-heading{margin:-15px 0 14px}
 }
 @media(prefers-reduced-motion:no-preference){
- .pins a,.project-cover{transform-style:preserve-3d}
+ .pins a,.project-cover,.print{transform-style:preserve-3d}
+ .print{transition:transform .55s cubic-bezier(.2,1.55,.4,1),box-shadow .4s}
+ .print:after{transform:translateZ(3px) rotate(-7deg)}
+ .print figcaption span{transition:transform .28s,color .2s}
+ .print:is(.lifted,:focus-within) figcaption span{transform:translate(3px,-3px);color:var(--orange)}
+ .print:has(a:focus-visible){transform:translateY(-6px) rotate(0deg)}
  .project-cover{overflow:visible}
  .project-cover .project-print{border-radius:7px;box-shadow:0 2px 0 #56382165}
  .project-cover .caption{transform:translateZ(15px) rotate(-2deg)}
  .pins a:before{transform:translateZ(4px) rotate(-5deg)}
- .pins a.lifted,.project-cover.lifted{
+ .pins a.lifted,.project-cover.lifted,.print.lifted{
   z-index:4;transform:perspective(850px) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(12px);
   box-shadow:var(--cast-x) 12px 18px #26160338,0 3px 0 #ad906c;
   transition:transform .16s ease-out,box-shadow .22s
  }
  .pins a.lifted{transform:perspective(610px) translateY(-6%) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(24px)}
+ .print.lifted{transform:perspective(1050px) translateY(-7px) rotate(-1deg) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(18px)}
+ .print:active{transform:rotate(1deg) scale(.98);transition-duration:.09s;box-shadow:2px 3px 0 #1f16142b}
 }
 @media(hover:none) and (prefers-reduced-motion:no-preference){
  .pins a:active,.project-cover:active{transform:perspective(700px) rotateX(5deg) scale(.98);transition-duration:.1s}

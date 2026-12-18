@@ -136,7 +136,7 @@ def render():
     for i, (day, slug, title, summary, body) in enumerate(posts):
         stamp = f'<time datetime="{day}">{day}</time>' if day != date.min else ""
         body, toc, minutes, searchable = reading_guide(body)
-        cards.append(f'<a href="{slug}.html" data-text="{searchable}"><div><em>{i+1:02}</em>{title}'
+        cards.append(f'<a href="{slug}.html" data-text="{searchable}"><div><em>{i+1:02}</em><strong>{title}</strong>'
                      f'<small>{summary}</small>{stamp}</div><span>↗</span></a>')
         next_slug = posts[(i+1) % len(posts)][1]
         more = f'<a class="btn" href="{next_slug}.html">下一篇随笔 →</a>' if len(posts) > 1 else ""

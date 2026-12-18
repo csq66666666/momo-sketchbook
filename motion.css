@@ -57,11 +57,6 @@
  .btn:hover svg{transform:translateX(5px)}
  .contact:hover svg{transform:translateY(-3px) rotate(-12deg)}
  .btn:active{scale:.94}
- .list a{position:relative;isolation:isolate}
- .list a:before{content:"";position:absolute;inset:22% 0;background:#ff70283b;clip-path:polygon(0 12%,100% 0,99.6% 84%,.3% 100%);z-index:-1;transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
- .list a:is(:hover,:focus-visible){padding-inline:14px;color:inherit}
- .list a:is(:hover,:focus-visible):before{transform:scaleX(1)}
- .list a:hover span{transform:rotate(45deg) scale(1.5)}
  dialog[open]{animation:pop .34s var(--spring)}
  dialog[open]::backdrop{animation:shade .3s}
  dialog article{animation:rise .33s .08s backwards}
@@ -146,4 +141,30 @@
  [data-paper="picture"][data-enter="above"],.gallery a[data-enter="above"] img{animation-name:ink-copy}
  .palette[data-enter] i{animation:ink-pop .4s var(--ease) calc(var(--pause) + var(--order)*65ms) backwards}
  .particle-title[data-enter]{animation:letterpress .54s var(--ease) var(--pause) backwards}
+}
+
+/* Pin the note near its strip of tape and draw a dry-brush underline. */
+.notes .list strong{display:block;width:fit-content;position:relative;font-weight:inherit}
+.notes .list strong:after{
+ content:"";position:absolute;inset:auto 0 -.25em;height:.29em;background:var(--orange);
+ clip-path:polygon(0 58%,16% 22%,61% 5%,93% 15%,100% 38%,89% 42%,96% 62%,52% 51%,3% 100%);
+ transform:scaleX(0);transform-origin:left;pointer-events:none
+}
+.notes .list a:is(:hover,:focus-visible){color:inherit}
+.notes .list a:is(:hover,:focus-visible) strong:after{transform:scaleX(1)}
+.notes .list a:is(:hover,:focus-visible) span{color:var(--orange)}
+@media(prefers-reduced-motion:no-preference){
+ .notes .list a{--slant:-.32deg;transform-origin:12% 0;transition:transform .42s var(--spring),box-shadow .28s}
+ .notes .list a:nth-child(2){--slant:.32deg;transform-origin:74% 0}
+ .notes .list strong:after{transition:transform .22s var(--ease)}
+ .notes .list a:is(:hover,:focus-visible) strong:after{transition-duration:.45s}
+ .notes .list a:focus-visible{transform:translateY(-3px) rotate(var(--slant))}
+ .notes .list a:is(:hover,:focus-visible) span{transform:translateX(3px) rotate(45deg) scale(1.25)}
+ @media(hover:hover) and (pointer:fine){
+  .notes .list a:hover{
+   transform:perspective(1400px) rotateX(4deg) rotate(var(--slant));
+   box-shadow:3px 5px var(--black),3px 14px 14px -6px #29170b38
+  }
+ }
+ .notes .list a:active{transform:scale(.992);box-shadow:1px 2px var(--black);transition-duration:.08s}
 }
