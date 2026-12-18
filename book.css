@@ -124,10 +124,16 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 .method strong{display:block}
 /* Two fine strokes between sheets. Their ends move with the attachment points. */
 .notes .list{--gap:32px;display:grid;gap:var(--gap);padding-top:var(--gap);margin:0 2.5%}
+.notes .list a:nth-child(4n+1){--sheet:#ffe2c4;--ink:#a64013;--shade:#443128;--chalk:#ffb27e}
+.notes .list a:nth-child(4n+2){--sheet:#dcebd7;--ink:#32634c;--shade:#273b35;--chalk:#9ddbbc}
+.notes .list a:nth-child(4n+3){--sheet:#dbeaf5;--ink:#345e84;--shade:#263747;--chalk:#a4d2ff}
+.notes .list a:nth-child(4n){--sheet:#eae1f5;--ink:#71508e;--shade:#393046;--chalk:#d9b9ff}
+.night .notes .list a{--sheet:var(--shade);--ink:var(--chalk)}
 .notes .list a{
  position:relative;isolation:isolate;padding:26px 5%;border:1.5px solid;
  border-radius:8px 5px 10px 6px;box-shadow:1px 2px var(--black);
- background:var(--paper);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;
+ background:linear-gradient(115deg,#ffffff09,transparent 55%,#ffffff1a),var(--sheet);
+ touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;
  -webkit-tap-highlight-color:transparent
 }
 .notes .list a:before,.notes .list a:after{
@@ -145,7 +151,9 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 .notes .note-find:not([hidden]){margin-bottom:0;border-bottom:1.5px solid}
 .notes .note-find label{border-bottom:0}
 .notes .list:not(:has(a:not([hidden]))){display:none}
-.notes .list em{font-size:21px;display:block;width:max-content;margin:0 0 9px}
+.notes .list em{font-size:21px;display:block;width:max-content;margin:0 0 9px;color:var(--ink)}
+.notes .list .ink-circle{stroke:currentColor}
+.notes .list span{color:var(--ink)}
 .notes .list time{margin-top:8px;font-weight:400;font-size:13px;letter-spacing:.04em}
 .notes .detail p{padding:6px 0;background:repeating-linear-gradient(transparent 0 calc(2.2em - 1px),#99836d38 calc(2.2em - 1px) 2.2em)}
 #cursor[data-hint]:after{content:attr(data-hint);position:absolute;white-space:nowrap;left:90%;top:90%;background:var(--black);color:var(--paper);padding:4px 10px;border-radius:12px;font-size:12px}
