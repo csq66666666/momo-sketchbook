@@ -1,37 +1,28 @@
-// The two faces share a hinge. Each preview is clipped to its half of the spread.
+// The browser holds the previous document while the real destination paints.
+// No iframe preview and no second navigation at the end of the turn.
 ;(() => {
  const pages=['index.html','works.html','notes.html','media.html','about.html']
  const key='csq.book.arrival'
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const single=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')
- const preview=window!==top && window.name==='sketchbook-preview'
- if(preview){
-  document.documentElement.style.overflow='hidden'
-  document.body.classList.add('turn-in','book-preview')
-  addEventListener('load',async()=>{
-   await document.fonts.ready
-   requestAnimationFrame(()=>parent.postMessage('sketchbook-painted','*'))
-  })
-  return
- }
+ const root=document.documentElement
+ let outgoing=false,arrival
  try{
   const data=JSON.parse(sessionStorage.getItem(key))
   sessionStorage.removeItem(key)
-  if(data?.url===location.href && Date.now()-data.time<8000)
+  if(data?.url===location.href && Date.now()-data.time<8000){
+   arrival=data
    document.body.classList.add('turn-in')
- }catch{return}
+  }
+ }catch{}
 
- let book,timeout
- function reset(){
-  clearTimeout(timeout)
-  book?.cleanup()
-  book?.remove()
-  book=null
- }
- addEventListener('pagehide',reset)
- addEventListener('pageshow',e=>{if(e.persisted)reset()})
-
- function snapshot(){
+ // A second plane is needed only for the rotating half of a desktop spread.
+ function makeLeaf(){
+  const leaf=document.createElement('div')
+  leaf.className='turn-leaf'
+  leaf.inert=true
+  leaf.setAttribute('aria-hidden','true')
+  const layers=[]
   const copy=document.createElement('div')
   copy.className='print-copy'
   copy.style.width=document.documentElement.clientWidth+'px'
@@ -40,61 +31,58 @@
    const clone=node.cloneNode(true)
    const originals=node.querySelectorAll('canvas')
    clone.querySelectorAll('canvas').forEach((canvas,i)=>{
-    if(canvas.width && canvas.height)canvas.getContext('2d').drawImage(originals[i],0,0)
+    layers.push([originals[i],canvas,canvas.getContext('2d')])
    })
+   // The film poster is enough on a turning page.
+   clone.querySelectorAll('video').forEach(video=>video.removeAttribute('src'))
    copy.append(clone)
   }
-  return copy
+  leaf.append(copy)
+  document.body.append(leaf)
+  // Keep the particle text, drawing and pull cord in phase until the leaf lands.
+  function sync(){
+   if(!leaf.isConnected)return
+   for(const [source,canvas,ctx] of layers){
+    if(!source.width||!source.height)continue
+    if(canvas.width!==source.width)canvas.width=source.width
+    if(canvas.height!==source.height)canvas.height=source.height
+    ctx.globalCompositeOperation='copy'
+    ctx.drawImage(source,0,0)
+   }
+   if(!outgoing)requestAnimationFrame(sync)
+  }
+  sync()
  }
+ function cleanup(){
+  document.querySelector('.turn-leaf')?.remove()
+  delete root.dataset.flip
+  outgoing=false
+  arrival=null
+ }
+ addEventListener('pageswap',e=>{
+  const vt=e.viewTransition
+  if(!vt){outgoing=false;return}
+  if(!outgoing||reduce.matches){vt.skipTransition();return}
+  if(!single.matches)makeLeaf()
+  vt.finished.finally(cleanup)
+ })
+ addEventListener('pagereveal',e=>{
+  const vt=e.viewTransition
+  if(!vt)return
+  if(!arrival||reduce.matches||!document.getElementById('book-ready')){vt.skipTransition();return}
+  const mode=single.matches?'single':'spread'
+  root.dataset.flip=mode+(arrival.backwards?'-back':'')
+  if(!single.matches)makeLeaf()
+  vt.finished.finally(cleanup)
+ })
+ addEventListener('pageshow',e=>{if(e.persisted)cleanup()})
 
  function openBook(dest,backwards){
-  const spread=document.createElement('div')
-  book=spread
-  spread.className='book-stage'+(backwards?' previous':'')
-  const mobile=single.matches
-  spread.classList.toggle('single',mobile)
-  spread.inert=true
-  spread.setAttribute('aria-hidden','true')
-  spread.innerHTML=`<div class="book-under"></div>
-    <div class="book-cast"></div><div class="book-spine"></div>
-    <div class="book-leaf"><div class="book-front"></div><div class="book-back"></div></div>`
-  const leaf=spread.querySelector('.book-leaf')
-  const pending=new Set()
-  let navigating=false
-  function go(){
-   if(book!==spread || navigating)return
-   navigating=true
-   clearTimeout(timeout)
-   if(spread.classList.contains('flipping')){
-    try{sessionStorage.setItem(key,JSON.stringify({url:dest.href,time:Date.now()}))}catch{}
-   }
-   timeout=setTimeout(reset,4000)
-   location.assign(dest.href)
-  }
-  timeout=setTimeout(go,mobile?650:1100)
-  function painted(e){
-   if(e.data!=='sketchbook-painted'||!pending.delete(e.source)||pending.size)return
-   window.removeEventListener('message',painted)
-   if(book!==spread||navigating)return
-   clearTimeout(timeout)
-   spread.querySelector('.book-front').append(snapshot())
-   spread.classList.add('flipping')
-   leaf.addEventListener('animationend',e=>{
-    if(e.target===leaf)go()
-   })
-   timeout=setTimeout(go,1000)
-  }
-  addEventListener('message',painted)
-  spread.cleanup=()=>removeEventListener('message',painted)
-  document.body.append(spread)
-  for(const face of spread.querySelectorAll(mobile?'.book-under':'.book-under,.book-back')){
-   const frame=document.createElement('iframe')
-   frame.name='sketchbook-preview'
-   frame.tabIndex=-1
-   frame.src=dest.href
-   face.append(frame)
-   pending.add(frame.contentWindow)
-  }
+  try{
+   sessionStorage.setItem(key,JSON.stringify({url:dest.href,time:Date.now(),backwards}))
+   outgoing=true
+  }catch{}
+  location.assign(dest.href)
  }
 
  // Ignore OS edge gestures, controls, vertical scroll, pinch zoom and the viewer.
@@ -102,7 +90,7 @@
  let touch
  document.addEventListener('touchstart',e=>{
   touch=null
-  if(!single.matches||chapter<0||book||e.touches.length!==1||
+  if(!single.matches||chapter<0||outgoing||e.touches.length!==1||
      document.querySelector('dialog[open]')||window.visualViewport?.scale>1||
      e.target.closest('button:not(.photo),header a,input,textarea,select,video,dialog,pre,.compare,[contenteditable]'))return
   const {clientX:x,clientY:y}=e.touches[0]
@@ -118,7 +106,7 @@
  document.addEventListener('touchend',e=>{
   const start=touch
   touch=null
-  if(!start||book||e.touches.length||e.timeStamp-start.time>750||!getSelection()?.isCollapsed)return
+  if(!start||outgoing||e.touches.length||e.timeStamp-start.time>750||!getSelection()?.isCollapsed)return
   const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y
   if(Math.abs(dx)<Math.max(66,innerWidth*.19,Math.abs(dy)*2))return
   const next=pages[chapter+(dx<0?1:-1)]
@@ -138,7 +126,6 @@
   if(index<0||dest.hash||dest.pathname===location.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
   const current=chapter<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):chapter
   e.preventDefault()
-  reset()
   openBook(dest,index<current)
  })
 })()

@@ -1,76 +1,53 @@
-/* A hinged spread. The source document remains visible on the resting side. */
-.book-stage{
- position:fixed;inset:0;z-index:95;pointer-events:none;overflow:hidden;
- perspective:max(145vw,860px);perspective-origin:50% 48%;opacity:0;
- --spin:-180deg;--shadow:#321b0d66;--gloss:#fffbdf66;--duration:.82s
-}
-.night .book-stage{--shadow:#000a;--gloss:#ffe9cd22}
-.book-stage.previous{--spin:180deg}
-.book-stage.flipping{opacity:1}
-.book-stage iframe,.print-copy{position:absolute;top:0;width:200%;height:100%;border:0;left:0}
-.book-stage iframe{display:block}
-.print-copy{height:auto}
+@view-transition{navigation:auto}
+/* Keep rotated cards and canvas edges from changing the mobile snapshot size. */
+html,body{overflow-x:clip}
+.turn-in .intro .hello,.turn-in .intro p,.turn-in .intro .actions,.turn-in .hero .art,
+.turn-in .particle-title.ready button:after{animation:none}
+.turn-leaf{position:fixed;inset:0;overflow:hidden;view-transition-name:leaf;background:var(--paper);pointer-events:none}
+.print-copy{position:absolute;left:0}
 .print-copy>header,.print-copy>main,.print-copy>footer{width:min(86%,1190px);margin-inline:auto}
 .print-copy *{animation:none!important;transition:none!important}
-.book-under,.book-leaf,.book-cast{position:absolute;left:50%;top:0;width:50%;height:100%}
-.book-leaf{transform-origin:left center;transform-style:preserve-3d}
-.previous .book-leaf,.previous .book-under,.previous .book-cast{left:0;transform-origin:right center}
-.book-front,.book-back{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 0 1px #64361433}
-.book-under,.book-front,.book-back{overflow:hidden;background:var(--paper)}
-.book-back{transform:rotateY(180deg)}
-.book-under iframe,.book-front .print-copy{left:-100%}
-.previous .book-under iframe,.previous .book-front .print-copy{left:0}
-.previous .book-back iframe{left:-100%}
-.book-spine{
- position:absolute;inset:0 auto 0 50%;width:8%;translate:-50% 0;
- background:linear-gradient(90deg,transparent,var(--shadow) 49.8%,#402813aa 50%,var(--shadow) 50.2%,transparent)
-}
-.book-cast{background:linear-gradient(90deg,var(--shadow),transparent);transform-origin:left}
-.previous .book-cast{background:linear-gradient(-90deg,var(--shadow),transparent)}
-.book-front:after,.book-back:after{
- content:"";position:absolute;inset:0;--angle:90deg;
- background:linear-gradient(var(--angle),var(--shadow),transparent 22%,var(--gloss) 66%,transparent 90%,#71390a19 99%,var(--shadow));
- box-shadow:inset 0 0 2px #69310d80
-}
-.book-back:after,.previous .book-front:after{--angle:-90deg}
-.previous .book-back:after{--angle:90deg}
-.flipping .book-leaf,.flipping .book-spine,.flipping .book-cast,
-.flipping .book-front:after,.flipping .book-back:after{
- animation:hinge var(--duration) cubic-bezier(.38,.12,.42,.97) both
-}
-.flipping .book-spine,.flipping .book-front:after,.flipping .book-back:after{animation-name:paper-light}
-.flipping .book-cast{animation-name:paper-cast}
-@keyframes hinge{
- from{transform:rotateY(0deg)}
- to{transform:rotateY(var(--spin))}
-}
-@keyframes paper-light{0%,100%{opacity:0}30%,70%{opacity:.73}}
-@keyframes paper-cast{
- 0%{opacity:0;transform:scaleX(1)}
- 27%{opacity:.85;transform:scaleX(1)}
- 50%{opacity:.5;transform:scaleX(.2)}
- 73%{opacity:.85;transform:scaleX(-1)}
- 100%{opacity:0;transform:scaleX(-1)}
-}
-.turn-in .intro .hello,.turn-in .intro p,.turn-in .intro .actions,.turn-in .hero .art{animation:none}
-.book-preview{pointer-events:none}
-/* One complete page on a side hinge for small screens. */
 @media(max-width:950px){
  .print-copy>header,.print-copy>main,.print-copy>footer{width:90%}
 }
-.book-stage.single{perspective:240vw;perspective-origin:left center;--spin:-94deg;--duration:.53s}
-.book-stage.single.previous{perspective-origin:right center;--spin:94deg}
-.single :is(.book-leaf,.book-under,.book-cast){left:0;width:100%}
-.single .book-under iframe,.single .book-front .print-copy{left:0;width:100%}
-.single .book-spine,.single .book-back{display:none}
-.single .book-front{box-shadow:0 0 24px var(--shadow)}
-.single.flipping .book-cast{animation-name:single-cast}
-@keyframes single-cast{
- from{opacity:0}
- 45%{opacity:.78;transform:scaleX(1)}
- to{opacity:0;transform:scaleX(.08)}
+:root[data-flip]{
+ --right:inset(0 0 0 50%);--left:inset(0 50% 0 0);
+ --front:var(--right);--back:var(--left);--sign:-1;--hinge:left center
 }
-@media(prefers-reduced-motion:reduce){.book-stage{display:none}}
+:root[data-flip$="-back"]{--front:var(--left);--back:var(--right);--sign:1;--hinge:right center}
+:root[data-flip]::view-transition-group(*){animation:none}
+:root[data-flip]::view-transition-group(leaf){
+ z-index:2;
+ background:linear-gradient(90deg,transparent 42%,#301a0926 49.9%,#301a0926 50.1%,transparent 58%);
+ background-position:center;background-repeat:no-repeat;animation:spine-light .76s ease both
+}
+@keyframes spine-light{0%,100%{opacity:1;background-size:0 100%}40%,60%{background-size:100% 100%}}
+:root[data-flip]::view-transition{pointer-events:none}
+:root[data-flip^="spread"]::view-transition-new(root){clip-path:var(--front)}
+:root[data-flip]::view-transition-old(leaf),:root[data-flip]::view-transition-new(leaf){
+ mix-blend-mode:normal;backface-visibility:hidden;transform-origin:50% 48%;
+ animation:leaf-turn .76s cubic-bezier(.38,.12,.42,.97) both
+}
+:root[data-flip]::view-transition-old(leaf){clip-path:var(--front)}
+:root[data-flip]::view-transition-new(leaf){clip-path:var(--back);animation-name:leaf-land}
+@keyframes leaf-turn{
+ from{transform:perspective(150vw) rotateY(0deg)}
+ 50%,to{transform:perspective(150vw) rotateY(calc(var(--sign)*90deg));filter:brightness(.76)}
+}
+@keyframes leaf-land{
+ from,50%{transform:perspective(150vw) rotateY(calc(var(--sign)*-90deg));filter:brightness(.76)}
+ to{transform:perspective(150vw) rotateY(0deg)}
+}
+:root[data-flip^="single"]::view-transition-old(root){
+ z-index:2;transform-origin:var(--hinge);backface-visibility:hidden;
+ animation:single-turn .53s cubic-bezier(.38,.12,.42,.97) both;
+ box-shadow:0 0 24px #29190855
+}
+@keyframes single-turn{
+ from{transform:perspective(240vw) rotateY(0deg)}
+ to{transform:perspective(240vw) rotateY(calc(var(--sign)*94deg));filter:brightness(.75)}
+}
+
 #cover{margin:0;padding:0;border:0;border-radius:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(#92877330 .8px,transparent 1px);background-size:22px 22px;color:var(--black);animation:none}
 #cover[open]{display:grid;place-items:center}
 #cover::backdrop{background:transparent}
@@ -309,7 +286,8 @@ dialog:has(.project-print) p{margin:8px 0 16px;line-height:1.65}
  .project-cover .project-print{border-radius:7px;box-shadow:0 2px 0 #56382165}
  .project-cover .caption{transform:translateZ(15px) rotate(-2deg)}
  .pins a:before{transform:translateZ(4px) rotate(-5deg)}
- .pins a:after,.project-cover:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,30%),#fffbe955,transparent 55%);opacity:0;transition:opacity .25s}
+ .pins a:after,.project-cover:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 66px at var(--light-x,50%) var(--light-y,30%),#fffbe92e,transparent 100%);opacity:0;transition:opacity .25s}
+ .pins a:after{background:radial-gradient(circle 42px at var(--light-x,50%) var(--light-y,30%),#fffbe92e,transparent)}
  .pins a.lifted,.project-cover.lifted{
   z-index:4;transform:perspective(850px) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(12px);
   box-shadow:var(--cast-x) 12px 18px #26160338,0 3px 0 #ad906c;

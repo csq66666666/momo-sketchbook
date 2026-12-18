@@ -34,7 +34,7 @@
  $('.next').onclick=()=>display(index+1)
  $('.dismiss').onclick=()=>viewer.close()
  let shot=location.hash.match(/^#shot-(\d+)$/)
- if(shot&&!document.body.classList.contains('book-preview')){
+ if(shot){
   const card=photos.find(el=>el.querySelector('img').dataset.full==='assets/auroral/'+shot[1]+'.webp')
   if(card){
    card.focus({preventScroll:true})

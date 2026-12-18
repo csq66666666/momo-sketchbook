@@ -239,7 +239,7 @@ new IntersectionObserver(([entry])=>{
 }).observe(theme)
 document.addEventListener('visibilitychange',resume)
 reduced.addEventListener('change',resume)
-if(!reduced.matches){
+if(!reduced.matches&&!document.body.classList.contains("turn-in")){
  ball.x=26;ball.px=26
  ball.y=ball.py=54
 }
