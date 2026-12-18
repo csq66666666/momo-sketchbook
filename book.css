@@ -48,6 +48,27 @@ html,body{overflow-x:clip}
  to{transform:perspective(240vw) rotateY(calc(var(--sign)*94deg));filter:brightness(.75)}
 }
 
+/* The two pages need no shared snapshot for the small ink transition. */
+@media(prefers-reduced-motion:no-preference){
+ :root[data-ink]{--entry-x:clamp(16px,3vw,42px);--origin:left}
+ :root[data-ink="back"]{--entry-x:clamp(-42px,-3vw,-16px);--origin:right}
+ :root[data-ink] body.turn-in>main{animation:ink-settle .46s cubic-bezier(.2,.76,.32,1) backwards}
+ :root[data-ink] body>header:after{
+  content:"";position:absolute;inset:auto 0 -9px;height:7px;
+  pointer-events:none;background:var(--orange);transform-origin:var(--origin);
+  clip-path:polygon(0 52%,18% 20%,59% 28%,86% 15%,100% 38%,88% 62%,64% 53%,22% 91%,38% 52%,0 82%);
+  animation:ink-sweep .56s ease-out both
+ }
+ :root[data-ink] nav .active:after{transform-origin:var(--origin);animation:ink-mark .31s .13s backwards}
+ @keyframes ink-settle{from{opacity:.16;translate:var(--entry-x) 8px}}
+ @keyframes ink-sweep{
+  from{opacity:0;transform:scaleX(0)}
+  40%{opacity:.76}
+  to{opacity:0;transform:scaleX(1)}
+ }
+ @keyframes ink-mark{from{transform:rotate(-4deg) scaleX(0)}}
+}
+
 #cover{margin:0;padding:0;border:0;border-radius:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;background-color:var(--paper);background-image:radial-gradient(#92877330 .8px,transparent 1px);background-size:22px 22px;color:var(--black);animation:none}
 #cover[open]{display:grid;place-items:center}
 #cover::backdrop{background:transparent}

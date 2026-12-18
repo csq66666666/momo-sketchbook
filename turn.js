@@ -23,11 +23,25 @@
  try{
   const data=JSON.parse(sessionStorage.getItem(key))
   sessionStorage.removeItem(key)
-  if(data?.url&&pageURL(data.url).href===here.href && Date.now()-data.time<8000){
-   arrival=data
-   document.body.classList.add('turn-in')
-  }
+  if(data?.url&&pageURL(data.url).href===here.href && Date.now()-data.time<8000)arrival=data
  }catch{}
+ // Privacy settings can block session storage. Only infer a turn from a
+ // different chapter in this same directory, never from a direct visit.
+ if(!arrival&&document.referrer&&chapterOf(here)>=0){
+  const from=pageURL(document.referrer)
+  if(new URL('.',from).href===new URL('.',here).href&&chapterOf(from)>=0&&
+     chapterOf(from)!==chapterOf(here)&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){
+   arrival={backwards:chapterOf(from)>chapterOf(here)}
+  }
+ }
+ function inkTurn(direction){
+  if(!reduce.matches)root.dataset.ink=direction
+ }
+ if(arrival){
+  document.body.classList.add('turn-in')
+  // Default to CSS before first paint, including browsers without pagereveal.
+  inkTurn(arrival.backwards?'back':'forward')
+ }
 
  // A second plane is needed only for the rotating half of a desktop spread.
  function makeLeaf(){
@@ -83,12 +97,16 @@
   const vt=e.viewTransition
   if(!vt)return
   if(!arrival||reduce.matches||!document.getElementById('book-ready')){vt.skipTransition();return}
+  const direction=arrival.backwards?'back':'forward'
   const mode=single.matches?'single':'spread'
+  delete root.dataset.ink
   root.dataset.flip=mode+(arrival.backwards?'-back':'')
   if(!single.matches)makeLeaf()
+  // A browser can cancel the transition even after both pages opted in.
+  vt.ready.catch(()=>inkTurn(direction))
   vt.finished.finally(cleanup)
  })
- addEventListener('pageshow',e=>{if(e.persisted)cleanup()})
+ addEventListener('pageshow',e=>{if(e.persisted){cleanup();delete root.dataset.ink}})
 
  function openBook(dest,backwards){
   try{

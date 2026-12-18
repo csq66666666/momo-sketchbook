@@ -14,7 +14,7 @@
 | github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
 | hero.png、auroral.png | 原始素材。首页和影像封面用 assets/desk.webp（保留 1536 × 1024 以匹配动画），海边配图用 assets/seaside.webp，点击可看原图 |
 | opening.js、book.css、flower.svg、river.svg | 首次开场、进度显示、小花图标、内页转场、山城线稿及手账样式 |
-| turn.js | 使用浏览器跨文档视图过渡。桌面双页沿中线翻转，窄屏（≤760px）和触屏（≤960px）整页侧翻。主导航页支持横滑。浏览器不支持时使用普通链接。 |
+| turn.js | 使用浏览器跨文档视图过渡。桌面双页沿中线翻转，窄屏（≤760px）和触屏（≤960px）整页侧翻。主导航页支持横滑。浏览器不支持或取消跨页动画时，改用手绘墨线和轻微平移。系统减少动态效果时直接切换。 |
 | hills.svg、radio.svg、coffee.svg | 插画成稿。对应的 -line.svg 是由成稿提取的线条版 |
 
 ## 自定义
