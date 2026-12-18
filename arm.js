@@ -9,6 +9,7 @@
  const cream=[paper,'#e6d8c4','#ad9c89']
  const enamel=['#ffa55c',orange,'#d94c1d']
  const metal=['#756862','#443b37',ink]
+ let rest=950,manual=false
  let lift=0,target=0,yaw=.32,aim=.32,frame=0,last=0,visible=false
  const project=([x,y,z])=>[63+x*Math.cos(yaw)+z*Math.sin(yaw),
   133-y*.955+(z*Math.cos(yaw)-x*Math.sin(yaw))*.294]
@@ -78,7 +79,7 @@
   link([x-17,y-15],[x+17,y-15],7,9,cream)
   link([x-12,y-34],[x+12,y-34],24,24,enamel)
   for(const side of [-1,1]){
-   const t=x+side*15
+   const t=x+side*(15+4*Math.max(0,1-lift*12))
    link([t,y-18],[t,y-36],5,9,metal)
   }
   const [fx,fy]=project([x,y-34,12])
@@ -93,29 +94,41 @@
   path([[9,4],[18,5]],null,2.5,orange)
   c.restore()
  }
+ function toggle(byHand){
+  target=1-target
+  manual=byHand
+  button.setAttribute('aria-pressed',String(!!target))
+  button.title=target?'放下方块':'举起方块'
+ }
  function tick(now){
   frame=0
   const dt=Math.min(50,now-last)
   last=now
-  lift+=Math.sign(target-lift)*Math.min(Math.abs(target-lift),dt/510)
+  if(lift===target){
+   rest-=dt
+   if(rest<=0)toggle(false)
+  }
+  const previous=lift
+  lift+=Math.sign(target-lift)*Math.min(Math.abs(target-lift),dt/(manual?510:1250))
+  const lastYaw=yaw
   yaw+=(aim-yaw)*(1-Math.exp(-dt/83))
   if(Math.abs(yaw-aim)<.001)yaw=aim
-  draw()
-  if(lift!==target||yaw!==aim)frame=requestAnimationFrame(tick)
+  if(previous!==lift&&lift===target)rest=manual?4300:target?1050:1800
+  if(previous!==lift||yaw!==aim||lastYaw!==yaw)draw()
+  frame=requestAnimationFrame(tick)
  }
  function update(){
-  if(!visible||still.matches){
+  if(!visible||still.matches||document.hidden){
    cancelAnimationFrame(frame);frame=0
-   lift=target;yaw=.32;draw()
+   if(still.matches){lift=target;yaw=.32;draw()}
   }else if(!frame){
    last=performance.now()
    frame=requestAnimationFrame(tick)
   }
  }
  button.onclick=()=>{
-  target=1-target
-  button.setAttribute('aria-pressed',String(!!target))
-  button.title=target?'放下方块':'举起方块'
+  toggle(true)
+  rest=4300
   update()
  }
  button.addEventListener('pointermove',e=>{
@@ -133,6 +146,7 @@
  }
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(button)
  new MutationObserver(draw).observe(document.body,{attributes:true,attributeFilter:['class']})
+ document.addEventListener('visibilitychange',update)
  still.addEventListener('change',update)
  window.addEventListener('resize',resize)
  resize()

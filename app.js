@@ -110,9 +110,13 @@ document.querySelectorAll('.project-cover').forEach(button=>{
  // Keep link hints on captions, but lock corners only to the visible card or artwork.
  const cards=[
   '.gallery a img','.portfolio a img','.project-cover',
-  '.pins a','.album .photo','.print','.notes .list a','.repo-grid>a','.tool-grid>a'
+  '.pins a','.album .photo','.print','.repo-grid>a','.tool-grid>a'
  ]
  for(const card of document.querySelectorAll(cards.join(',')))card.classList.add('cursor-target')
+ // Local corners inherit the exact perspective of the paper, excluding the tape.
+ for(const note of document.querySelectorAll('.notes .list a')){
+  note.insertAdjacentHTML('beforeend','<i class="note-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></i>')
+ }
  const frame=document.createElement('div')
  frame.className='target-corners'
  frame.setAttribute('aria-hidden','true')
@@ -132,7 +136,7 @@ document.querySelectorAll('.project-cover').forEach(button=>{
   // The zoomed project image is clipped inside the cover's border.
   const {left,right,bottom}=r
   let top=r.top
-  if(target.matches('.pins a,.print,.notes .list a,.film+.photo'))top-=14
+  if(target.matches('.pins a,.print,.film+.photo'))top-=14
   const pad=target.matches('.project-cover')?(pressed?3:6):(pressed?5:10)
   const dx=Math.max(-3,Math.min(3,(px-r.left-r.width/2)*.035))
   const dy=Math.max(-3,Math.min(3,(py-r.top-r.height/2)*.035))

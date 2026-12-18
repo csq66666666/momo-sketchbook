@@ -168,3 +168,18 @@
  }
  .notes .list a:active{transform:scale(.992);box-shadow:1px 2px var(--black);transition-duration:.08s}
 }
+
+.note-frame{display:none}
+@media(hover:hover) and (pointer:fine){
+ .note-frame{display:block;position:absolute;inset:-11px;pointer-events:none;opacity:0}
+ .note-frame i{position:absolute;width:15px;height:15px;border:solid var(--orange);border-width:3px 0 0 3px;border-radius:7px 0 0}
+ .note-frame i:nth-child(1){left:0;top:0}
+ .note-frame i:nth-child(2){right:0;top:0;rotate:90deg}
+ .note-frame i:nth-child(3){right:0;bottom:0;rotate:180deg}
+ .note-frame i:nth-child(4){left:0;bottom:0;rotate:270deg}
+ .tracking .list a:hover .note-frame{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .note-frame{transition:opacity .14s,inset .26s var(--spring)}
+ .list a:not(:hover) .note-frame{inset:-18px}
+}

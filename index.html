@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="pages.css">
-<link rel="stylesheet" href="book.css?v=7">
+<link rel="stylesheet" href="book.css?v=8">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <script src="turn.js?v=5"></script>
@@ -87,7 +87,20 @@
 <div class="art"><img src="assets/desk.webp" width="1536" height="1024" fetchpriority="high" alt="穿橙色卫衣的 CSQ666 正在画画，身旁一只小猫睡在书上"><button id="cat" aria-label="摸摸小猫"><span aria-live="polite"></span></button></div>
 <div class="river-lights" aria-hidden="true">
 <svg viewBox="0 0 1200 128">
- <g class="cab" transform="translate(990 37) rotate(-4)"><path d="M-12 25h5m5 0h5m4 0h4" stroke-width="7"/></g>
+ <g class="river-motion" stroke="#564a3a" stroke-width="1.8">
+  <g class="boat" fill="#ff762e" stroke-width="1.5">
+   <path d="M458 104h53l-9 8h-37Z"/><path d="M471 103v-7h21v7m-12-7v-5" fill="#fff9eb"/>
+  </g>
+  <g class="cab" transform="translate(990 37) rotate(-4)">
+   <path d="M-5 0h10L2 9l6 6h-16l8-6Z"/>
+   <path d="M-18 16L16 15l3 23h-38Z" fill="#ff692d"/>
+   <path fill="#fffaf0" d="M-14 20h26l2 10h-29Zm9 0v10m9-10v10"/>
+  </g>
+  <g class="birds">  <path d="M461 32q7-3 12 3 5-8 13-8m9-10q6-2 10 4 5-6 10-6m144 27q6-3 10 2 4-6 9-5"/></g>
+  <path class="cloud" d="M36 31h42q-6-8-13-5-5-17-17-2-9-2-12 7Z"/>
+  <path class="ripples" d="M39 101h91m-18 5h35m63 3 32-1m66-5 84-1m-26 4h47m-68 10h32m48-1 73 1m-3 5 45-1m10-13h71m-48-6h60m-33 16 15-1m37-3h24m26-10 85-2m-14 9h27m-1-16 111-1m-59 9h46m41 9 97-2m-44 9h50m50-16 74-2" opacity=".76"/>
+</g>
+ <g class="cab lamp" transform="translate(990 37) rotate(-4)"><path d="M-12 25h5m5 0h5m4 0h4" stroke-width="7"/></g>
  <g class="skyline" stroke-width="3">
   <path d="M742 56v3m0 7v2m6-10v3m23 11v3m6-5v3m19-32v3m0 10v3m10-18v2m0 19v6m19-4v4m5 7v5m20-41v3m0 20v5m10-5v2m6 15v2m18-16v2m6 0v4m24 1v3"/>
   <path d="M785 50q48 6 91-4" stroke="#ffaa57" stroke-dasharray="5 4"/>
@@ -97,14 +110,14 @@
   <path d="M320 85h345" stroke="#ff9954" stroke-dasharray="3 10"/>
   <path d="M379 29v1m206-4v1" stroke-width="5" stroke="#ff7b43"/>
  </g>
- <g class="windows" stroke-width="5"><path d="M88 61v6m11-8v3m30 3v4m14-3v1m25 3v2m70 1v4m10-5v2m70-6v3m26 4v3M475 100h3m6 0h5"/></g>
+ <g class="windows" stroke-width="5"><path d="M88 61v6m11-8v3m30 3v4m14-3v1m25 3v2m70 1v4m10-5v2m70-6v3m26 4v3"/><path class="boat" d="M475 100h3m6 0h5"/></g>
  <g class="water" stroke-width="2.4">
   <path d="M76 94h24m-11 6h19m260 2h25m-18 5h9m84 9h29m-13 5h7m70-14h27m-9 5h18m151-14h43m-29 4h16m28-4h49m-38 6h47m-26 6h14m-33 5h27m74-19h18m63-6h18"/>
  </g>
 </svg>
 </div>
 </section>
-<section class="open-source" id="projects"><div class="project-heading"><h2>开源项目</h2><button id="desk-arm" type="button" title="举起方块" aria-label="机械臂举起方块" aria-pressed="false"><canvas width="240" height="156" aria-hidden="true"></canvas></button></div><div class="repo-grid"><a href="https://github.com/csq66666666/ros2-moveit2-arm-control-tutorial" target="_blank" rel="noopener noreferrer"><em>01</em><div><h3>六轴机械臂仿真 ↗</h3><small>ROS 2 · MoveIt 2</small></div></a><a href="https://github.com/csq66666666/RL-STACFORCE" target="_blank" rel="noopener noreferrer"><em>02</em><div><h3>让不倒翁自己站起来 ↗</h3><small>MuJoCo · ESP32-S3</small></div></a></div><a class="more" href="works.html">全部作品 →</a></section>
+<section class="open-source" id="projects"><div class="project-heading"><h2>开源项目</h2><button id="desk-arm" type="button" title="举起方块" aria-label="切换机械臂升降" aria-pressed="false"><canvas width="240" height="156" aria-hidden="true"></canvas></button></div><div class="repo-grid"><a href="https://github.com/csq66666666/ros2-moveit2-arm-control-tutorial" target="_blank" rel="noopener noreferrer"><em>01</em><div><h3>六轴机械臂仿真 ↗</h3><small>ROS 2 · MoveIt 2</small></div></a><a href="https://github.com/csq66666666/RL-STACFORCE" target="_blank" rel="noopener noreferrer"><em>02</em><div><h3>让不倒翁自己站起来 ↗</h3><small>MuJoCo · ESP32-S3</small></div></a></div><a class="more" href="works.html">全部作品 →</a></section>
 <section class="journal">
 <div class="pages-from">
 <h2>最近随笔<em>Notes</em></h2>
@@ -134,6 +147,6 @@
 <script src="ParticleText.js"></script>
 <script src="motion.js?v=5"></script>
 <script src="idle.js"></script>
-<script src="arm.js"></script>
+<script src="arm.js?v=2"></script>
 <script src="cord.js"></script>
 </body></html>

@@ -253,7 +253,7 @@ all('.pins a,.project-cover,.print').forEach(card=>{
   const rect=card.getBoundingClientRect()
   const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))
   const y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height))
- const angle=card.matches('.print')?15:card.matches('.project-cover')?9:19
+  const angle=card.matches('.print')?15:card.matches('.project-cover')?9:19
   card.style.setProperty('--pitch',(0.5-y)*angle+'deg')
   card.style.setProperty('--yaw',(x-0.5)*angle+'deg')
   card.style.setProperty('--cast-x',(0.5-x)*14+'px')
