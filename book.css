@@ -122,57 +122,40 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 .palette i{height:23px;width:23px;border-radius:47% 54% 45% 50%;border:1px solid #29211d55}
 .detail .method{padding:20px 26px;border-left:4px solid var(--orange);margin:-16px 0 40px;background:#da9d4512;font-size:16px}
 .method strong{display:block}
-/* Each visible slip carries the two short lengths of cord above it. */
-.notes .list{
- --tie:clamp(14px,3vw,29px);--gap:28px;--twine:7px;
- --rope:repeating-linear-gradient(150deg,#805032 0 1px,#e9b875 1.5px 3.5px,#bc7c42 4px 5px);
- --eye:radial-gradient(circle,#352418 0 4px,#ffc06a 4.5px 6px,#5b361c 6.5px 7.5px,transparent 8px);
- display:grid;position:relative;gap:var(--gap);padding:var(--gap) 0 45px
-}
-.notes .list:not(:has(a:not([hidden]))){display:none}
+/* Two fine strokes between sheets. Their ends move with the attachment points. */
+.notes .list{--gap:32px;display:grid;gap:var(--gap);padding-top:var(--gap);margin:0 2.5%}
 .notes .list a{
- position:relative;isolation:isolate;border:2px solid;border-radius:5px 9px 6px 8px;
- padding:25px calc(var(--tie) + 29px);box-shadow:2px 4px var(--black);
- background:repeating-linear-gradient(transparent 0 30px,#9e928a20 30px 31px),linear-gradient(94deg,#ca852310,transparent 40%,#cd81310c),var(--paper)
+ position:relative;isolation:isolate;padding:26px 5%;border:1.5px solid;
+ border-radius:8px 5px 10px 6px;box-shadow:1px 2px var(--black);
+ background:var(--paper);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-drag:none;
+ -webkit-tap-highlight-color:transparent
 }
 .notes .list a:before,.notes .list a:after{
- content:"";position:absolute;pointer-events:none;width:18px;top:calc(-1 * var(--gap) - 2px);bottom:-2px;
- --end:21px;--lead:calc(var(--gap) + var(--end));
- background:
-  var(--rope) center top/var(--twine) var(--lead),
-  var(--rope) center bottom/var(--twine) var(--end),
-  var(--eye) center calc(var(--lead) - 9px)/18px 18px,
-  var(--eye) center bottom calc(var(--end) - 9px)/18px 18px;
- background-repeat:no-repeat
+ content:"";position:absolute;pointer-events:none;bottom:100%;width:1.5px;height:var(--gap);
+ background:var(--black);opacity:.62;transform-origin:50% 100%
 }
-.notes .list a:before{left:calc(var(--tie) - 11px)}
-.notes .list a:after{right:calc(var(--tie) - 11px)}
-.notes .list:before,.notes .list:after{
- content:"";position:absolute;top:0;height:14px;width:30px;pointer-events:none;z-index:1;
- background:
- radial-gradient(ellipse at center,#ff743a 0 4px,#583522 4.5px 6px,transparent 6.5px) center top/16px 14px no-repeat
+.notes .list a:before{left:calc(12% - .75px);transform:var(--left-line)}
+.notes .list a:after{right:calc(12% - .75px);transform:var(--right-line)}
+.notes .list a>div:before,.notes .list a>div:after{
+ content:"";position:absolute;top:-3px;width:5px;height:5px;border-radius:100%;background:var(--orange)
 }
-.notes .list:before{left:calc(var(--tie) - 15px)}
-.notes .list:after{right:calc(var(--tie) - 15px);transform:scaleX(-1)}
-/* Attach the tassels to the last matching slip, including during a search. */
-.notes .list a:not(:has(~ a:not([hidden])))>div:before,
-.notes .list a:not(:has(~ a:not([hidden])))>div:after{
- content:"";position:absolute;width:30px;height:45px;bottom:-46px;pointer-events:none;
- background:url(assets/knot.svg) center/contain no-repeat
-}
-.notes .list a>div:before{left:calc(var(--tie) - 17px)}
-.notes .list a>div:after{right:calc(var(--tie) - 17px);transform:scaleX(-1)}
-.notes .note-find:not([hidden]){margin-bottom:18px}
-.notes .list em{font-size:22px;display:block;width:max-content;margin:0 0 8px}
+.notes .list a>div:before{left:calc(12% - 2.5px)}
+.notes .list a>div:after{right:calc(12% - 2.5px)}
+.notes .list a.dragging{cursor:grabbing;box-shadow:1px 3px var(--black),0 10px 18px -12px #34241066}
+.notes .note-find:not([hidden]){margin-bottom:0;border-bottom:1.5px solid}
+.notes .note-find label{border-bottom:0}
+.notes .list:not(:has(a:not([hidden]))){display:none}
+.notes .list em{font-size:21px;display:block;width:max-content;margin:0 0 9px}
+.notes .list time{margin-top:8px;font-weight:400;font-size:13px;letter-spacing:.04em}
 .notes .detail p{padding:6px 0;background:repeating-linear-gradient(transparent 0 calc(2.2em - 1px),#99836d38 calc(2.2em - 1px) 2.2em)}
 #cursor[data-hint]:after{content:attr(data-hint);position:absolute;white-space:nowrap;left:90%;top:90%;background:var(--black);color:var(--paper);padding:4px 10px;border-radius:12px;font-size:12px}
 @media(max-width:760px){
  main .chapter{font-size:38px;gap:9px}
  .chapter svg{width:31px}
  .chapter em{font-size:24px}
- .notes .list{--gap:23px;--twine:6px}
- .notes .list a{padding:21px calc(var(--tie) + 17px)}
- .notes .list span{position:absolute;right:32px;top:19px;margin:0}
+ .notes .list{--gap:27px;margin-inline:3%}
+ .notes .list a{padding:20px 6%}
+ .notes .list span{position:absolute;right:6%;top:17px;margin:0}
  .detail .method{padding:14px}
 }
 

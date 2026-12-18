@@ -59,7 +59,7 @@
   touch=null
   if(!swipeEnabled.matches||chapter<0||outgoing||e.touches.length!==1||
      document.querySelector('dialog[open]')||window.visualViewport?.scale>1||
-     e.target.closest('button:not(.photo),header a,input,textarea,select,video,dialog,pre,.compare,[contenteditable]'))return
+     e.target.closest('button:not(.photo),.notes .list a,header a,input,textarea,select,video,dialog,pre,.compare,[contenteditable]'))return
   const {clientX:x,clientY:y}=e.touches[0]
   if(x>28&&x<innerWidth-28)touch={x,y,time:e.timeStamp}
  },{passive:true})

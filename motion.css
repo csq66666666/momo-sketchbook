@@ -154,29 +154,14 @@
 .notes .list a:is(:hover,:focus-visible) strong:after{transform:scaleX(1)}
 .notes .list a:is(:hover,:focus-visible) span{color:var(--orange)}
 @media(prefers-reduced-motion:no-preference){
- .notes .list a{transform-origin:50% 0;transition:transform .42s var(--spring),box-shadow .28s}
- .notes .list a[data-enter]{
-  animation:unroll-note .76s ease-out calc(var(--pause) * 2.6) backwards
- }
- @keyframes unroll-note{
-  0%{opacity:0;transform:perspective(1350px) translateY(-26px) rotateX(-76deg);animation-timing-function:cubic-bezier(.38,0,.69,.38)}
-  36%{opacity:1}
-  52%{transform:perspective(1350px) translateY(3px) rotateX(10deg)}
-  74%{transform:perspective(1350px) translateY(-1px) rotateX(-5deg)}
-  90%{transform:perspective(1350px) rotateX(2deg)}
-  100%{transform:perspective(1350px) rotateX(0)}
- }
+ .notes .list a{transition:box-shadow .2s}
+ .notes .list a[data-enter]{animation:note-in .24s ease-out var(--pause) backwards}
+ @keyframes note-in{from{opacity:0}}
  .notes .list strong:after{transition:transform .22s var(--ease)}
  .notes .list a:is(:hover,:focus-visible) strong:after{transition-duration:.45s}
- .notes .list a:focus-visible{transform:perspective(4800px) rotateX(4deg)}
- .notes .list a:is(:hover,:focus-visible) span{transform:translateX(3px) rotate(45deg) scale(1.25)}
- @media(hover:hover) and (pointer:fine){
-  .notes .list a:hover{
-   transform:perspective(4800px) rotateX(6deg);
-   box-shadow:3px 5px var(--black),3px 14px 14px -6px #29170b38
-  }
- }
- .notes .list a:active{transform:scale(.992);box-shadow:1px 2px var(--black);transition-duration:.08s}
+ .notes .list a:is(:hover,:focus-visible) span{transform:translateX(3px) rotate(45deg) scale(1.15)}
+ .notes .list a:active{box-shadow:1px 2px var(--black)}
+
 }
 
 .note-frame{display:none}
