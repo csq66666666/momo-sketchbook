@@ -2,9 +2,12 @@
 // The cord pivots at the top edge. Distances are in canvas design units.
 const canvas=theme.querySelector('canvas')
 const ctx=canvas.getContext('2d')
-canvas.width=576
-canvas.height=660
-ctx.scale(3,3)
+const touch=matchMedia('(pointer:coarse)').matches
+let settleUntil=performance.now()+2300
+const resolution=Math.min(touch?2:3,Math.ceil(devicePixelRatio||1))
+canvas.width=192*resolution
+canvas.height=220*resolution
+ctx.scale(resolution,resolution)
 ctx.lineCap='round'
 let z=0,drag=null,raf=0,last=0
 
@@ -119,7 +122,7 @@ function draw(){
 }
 function simulate(dt){
  elapsed+=dt
- const wind=55*Math.sin(elapsed*1.35)+28*Math.sin(elapsed*2.25+.6)
+ const wind=touch?0:55*Math.sin(elapsed*1.35)+28*Math.sin(elapsed*2.25+.6)
  for(let i=1;i<=count;i++){
   const n=nodes[i]
   if(n===ball&&drag)continue
@@ -169,6 +172,8 @@ function step(now){
  const steps=Math.max(1,Math.ceil(dt*120))
  for(let i=0;i<steps;i++)simulate(dt/steps)
  draw()
+ // Stop simulating a settled cord until the next touch.
+ if(touch&&!drag&&now>=settleUntil)return
  if(visible&&!document.hidden&&!reduced.matches)raf=requestAnimationFrame(step)
 }
 function resetCord(){
@@ -197,6 +202,7 @@ function release(toggle,tap){
  extension=Math.max(0,Math.hypot(ball.x,ball.y)-lengthAtRest)
  ball.py=ball.y
  spin=toggle?140:60
+ settleUntil=performance.now()+2300
  resume()
 }
 theme.addEventListener('pointerdown',e=>{
@@ -204,6 +210,7 @@ theme.addEventListener('pointerdown',e=>{
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0,down:0,
   startX:ball.x,startY:ball.y,scale:192/canvas.getBoundingClientRect().width}
  theme.setPointerCapture(e.pointerId)
+ resume()
 })
 theme.addEventListener('pointermove',e=>{
  if(!drag||e.pointerId!==drag.id)return

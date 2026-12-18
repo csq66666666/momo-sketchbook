@@ -4,12 +4,21 @@
  const source = portrait.querySelector('img')
  const layer = document.createElement('canvas')
  layer.className = 'idle'
- layer.width = 1536
- layer.height = 1024
+ const touch=matchMedia('(pointer:coarse)').matches
  layer.setAttribute('aria-hidden','true')
  const pen = layer.getContext('2d')
  if (!pen) return
  source.after(layer)
+ // Keep the original drawing coordinates while rasterizing for the displayed size.
+ function resizeArt(){
+  const width=touch?Math.min(1536,Math.ceil(source.clientWidth*Math.min(devicePixelRatio,2)/3)*3):1536
+  if(!width||layer.width===width&&layer.height===width*2/3)return
+  layer.width=width
+  layer.height=width*2/3
+  pen.setTransform(width/1536,0,0,width/1536,0,0)
+ }
+ resizeArt()
+ new ResizeObserver(resizeArt).observe(source)
 
  // Cut through solid ink at each root so adjoining locks overlap as they turn.
  function joint(outline, px, py, backing) {
@@ -220,7 +229,7 @@
  const still=matchMedia('(prefers-reduced-motion: reduce)')
  function paint(now) {
   const dt=Math.min(.05,(now-previous)/1000)
-  if (dt<1/32) {
+  if (dt<(touch?1/65:1/32)) {
    request=requestAnimationFrame(paint)
    return
   }

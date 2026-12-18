@@ -139,7 +139,8 @@
  })
  button.onpointerleave=()=>{aim=.32;update()}
  function resize(){
-  const ratio=Math.min(3,devicePixelRatio||1)
+  const ratio=Math.min(3,Math.ceil(button.clientWidth*(devicePixelRatio||1))/240)
+  if(canvas.width===Math.floor(240*ratio)&&canvas.height===Math.floor(156*ratio))return
   canvas.width=240*ratio;canvas.height=156*ratio
   c.setTransform(canvas.width/240,0,0,canvas.height/156,0,0)
   draw()

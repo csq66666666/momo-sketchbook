@@ -67,13 +67,15 @@ for (const node of [...button.childNodes]) {
   if (name) node.replaceChildren(...parts);
   else node.replaceWith(...parts);
 }
+// Touch has no hover; leave the settled title on the canvas until tapped or recolored.
+const touch = matchMedia('(pointer:coarse)').matches;
 const settings = {
   text: button.textContent, particleSize: 2.05, density: 2.55,
   color: 'currentColor', highlightColor: '#ff5a36', highlightMode: 'motion',
   shape: 'circle', intro: 'gather', scatter: 190, gatherDuration: 1600,
   stagger: 420, clickBurst: true, burstStrength: 1, pointerRepel: 42,
-  repelRadius: 120, idleDrift: 0.36, trigger: 'mount',
-  fontSize: 'clamp(3.5rem, 13vw, 9rem)', fontWeight: 800, fontFamily: 'inherit', glow: true
+  repelRadius: 120, idleDrift: touch ? 0 : 0.36, trigger: 'mount',
+  fontSize: 'clamp(3.5rem, 13vw, 9rem)', fontWeight: 800, fontFamily: 'inherit', glow: !touch
 }
 
 const ctx = canvas?.getContext('2d');
@@ -674,6 +676,7 @@ const locate = event => {
 };
 
 const handlePointerMove = event => {
+  if (event.pointerType === 'touch') return;
   locate(event);
   if (!pointer.active) {
     pointer.smoothX = pointer.x;

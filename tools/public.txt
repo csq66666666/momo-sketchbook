@@ -1,6 +1,7 @@
 ParticleText.js
 about.html
 assets/desk.webp
+assets/paper.png
 assets/seaside.webp
 reading.js
 app.js

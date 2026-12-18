@@ -82,3 +82,8 @@ nav{order:4;width:100%;justify-content:space-around;gap:0;font-size:15px}
 h2{font-size:30px;gap:7px;margin-bottom:27px}h2 svg{width:30px}em{font-size:23px}
 section+section{padding:38px 0}.list a{font-size:16px}dialog{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Reuse a small raster grain tile on high-density touch screens. */
+@media(pointer:coarse){
+ body:after{background-image:url(assets/paper.png);background-size:96px 96px;opacity:.035}
+}

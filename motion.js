@@ -107,7 +107,12 @@ function watchSketchbook(){
   }
   refresh(true)
  }
- addEventListener('scroll',requestRefresh,{passive:true})
+ // On touch screens, sample positions only at entry and rearm boundaries.
+ if(matchMedia('(pointer:coarse)').matches&&'IntersectionObserver' in window){
+  const entering=new IntersectionObserver(requestRefresh,{threshold:[0,.01]})
+  const leaving=new IntersectionObserver(requestRefresh,{rootMargin:'84px 0px'})
+  for(const el of pieces){entering.observe(el);leaving.observe(el)}
+ }else addEventListener('scroll',requestRefresh,{passive:true})
  addEventListener('resize',requestRefresh)
  addEventListener('notesfilter',requestRefresh)
  addEventListener('load',requestRefresh)
