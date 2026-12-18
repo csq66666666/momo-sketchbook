@@ -177,13 +177,12 @@ def render():
                    for stage in ("全部", *STAGES))
     garden = ('<section class="garden"><h1 class="chapter">数字花园<em>Garden</em></h1>'
               f'<div class="now"><em>Now</em><div><strong>工作台近况</strong><p>{now}</p></div>'
-              '<a href="lab.html">去实验室 ↗</a></div>'
+              '<a href="notes.html">全部随笔 ↗</a></div>'
               '<div class="garden-tabs" role="group" aria-label="按文章成长阶段筛选">' + tabs + '</div>'
               '<div class="beds">' + "".join(plants) + '</div><output aria-live="polite"></output></section>')
     pages["garden.html"] = page("数字花园", "按成长阶段浏览文章与近况", garden).replace(
         'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
     results.append(result("关于", "garden.html", "数字花园", "文章的成长阶段与近况", now))
-    results.append(result("作品", "lab.html", "手绘实验室", "机械臂 · PID 控制 · 倒立摆 · 重力画板"))
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)
         parser.feed(read(name))

@@ -15,13 +15,9 @@
   plant:['开花啦','浇水三次',sprouts[1]],
   pen:['涂鸦家','拿起笔画画','M5 34L8 24L28 4L36 12L15 32ZM8 24L15 32M23 9L31 17M21 34H36'],
   garden:['园丁','筛选花园',sprouts[0]],
-  arm:['关节','操控机械臂','M4 34H22L18 29H8ZM12 29L6 13L18 5L31 16L27 23L16 15L17 29M28 22L33 30L37 24'],
-  pid:['调音师','试试 PID','M4 5V34H37M5 33Q15 -9 21 14T33 18M12 16H36'],
-  balance:['平衡术','推动摆杆','M8 24H32V31H8ZM15 31L13 36M26 31L28 36M20 24L26 11M26 11A4 4 0 1 0 25 11'],
-  gravity:['落笔','玩重力画板','M5 35H35M9 6V20L4 15M9 20L14 15M20 24A8 8 0 1 0 36 24A8 8 0 1 0 20 24']
  }
  const panel=$('#desk-panel')
- panel?.insertAdjacentHTML('afterbegin','<a href="lab.html">手绘实验室 ↗</a><a href="garden.html">数字花园 ↗</a><button data-passport>印章册 <small></small></button>')
+ panel?.insertAdjacentHTML('afterbegin','<a href="garden.html">数字花园 ↗</a><button data-passport>印章册 <small></small></button>')
  $('#desk-toggle')?.setAttribute('aria-label','探索、留言墙与环境音')
  const collected=new Set()
  function sync(){
@@ -45,11 +41,10 @@
   if(dialog.open)dialog.close()
   if(panel)panel.hidden=true
   $('#desk-toggle')?.setAttribute('aria-expanded','false')
-  show('探索印章册','在书桌、花园和实验室里收集，保存在当前浏览器。','<div class="seals">'+Object.entries(seals).map(([k,[title,hint,d]])=>
+  show('探索印章册','在书桌和花园里收集，保存在当前浏览器。','<div class="seals">'+Object.entries(seals).map(([k,[title,hint,d]])=>
    '<div class="'+(collected.has(k)?'stamped':'')+'">'+svg(d)+(collected.has(k)?title:hint)+'</div>').join('')+'</div>')
  }
  all('[data-passport]').forEach(b=>b.onclick=album)
- document.addEventListener('lab-play',e=>award(e.detail))
  let seen=false
  try{seen=sessionStorage.getItem('desktop-tip')}catch{}
  if(!seen&&(/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||matchMedia('(max-width:760px) and (pointer:coarse)').matches)){
@@ -74,16 +69,16 @@
  const art=$('.art')
  if(!art||!$('#reveal-desk'))return
  function terminal(){
-  show('桌上终端','输入命令后按回车。','<form id="term"><pre>help · ls · lab · garden · about · clear</pre><label>csq ~ $ <input aria-label="命令" autocomplete="off" spellcheck="false" maxlength="50"></label></form>')
+  show('桌上终端','输入命令后按回车。','<form id="term"><pre>help · ls · garden · about · clear</pre><label>csq ~ $ <input aria-label="命令" autocomplete="off" spellcheck="false" maxlength="50"></label></form>')
   const input=$('#term input'),out=$('#term pre')
   input.focus()
   $('#term').onsubmit=e=>{
    e.preventDefault()
    const cmd=input.value.trim().toLowerCase()
    input.value=''
-   if(['lab','garden','about'].includes(cmd)){location.href=cmd+'.html';return}
-   const help='help · ls · lab · garden · about · clear'
-   out.textContent=cmd==='clear'?'':(out.textContent+'\n$ '+cmd+'\n'+(cmd==='help'?help:cmd==='ls'?'lab/   garden/   about/':'试试 help')).slice(-1800)
+   if(['garden','about'].includes(cmd)){location.href=cmd+'.html';return}
+   const help='help · ls · garden · about · clear'
+   out.textContent=cmd==='clear'?'':(out.textContent+'\n$ '+cmd+'\n'+(cmd==='help'?help:cmd==='ls'?'garden/   about/':'试试 help')).slice(-1800)
    out.scrollTop=out.scrollHeight
   }
  }
@@ -98,7 +93,7 @@
   }
  }
  function doodle(){
-  show('随手一画','按住拖动画线，按 Esc 合上画本。','<canvas id="sketch" width="960" height="600"></canvas><div class="lab-actions"><button id="erase">清空</button><a download="csq-sketch.png" id="save-art">保存 PNG ↓</a></div>')
+  show('随手一画','按住拖动画线，按 Esc 合上画本。','<canvas id="sketch" width="960" height="600"></canvas><div class="sketch-actions"><button id="erase">清空</button><a download="csq-sketch.png" id="save-art">保存 PNG ↓</a></div>')
   const c=$('#sketch'),g=c.getContext('2d')
   const clear=()=>{g.fillStyle='#fcf9f0';g.fillRect(0,0,c.width,c.height)}
   clear();$('#erase').onclick=clear

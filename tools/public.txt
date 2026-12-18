@@ -11,8 +11,6 @@ explore.css
 weather.css
 weather.js
 explore.js
-lab.js
-lab.html
 wall.html
 wall.css
 wall.js
