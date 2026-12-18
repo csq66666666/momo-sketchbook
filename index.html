@@ -11,8 +11,9 @@
 <link rel="stylesheet" href="pages.css?v=3">
 <link rel="stylesheet" href="book.css?v=8">
 <link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="weather.css">
 <body id="home">
-<script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
+<script src="weather.js"></script>
 <script src="turn.js?v=5"></script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="arrow" d="M3 13Q11 12 22 12M15 5L23 12L16 20"/>
@@ -84,6 +85,7 @@
 <h1 class="particle-title"><button type="button" aria-label="嗨，我是CSQ666，点击散开粒子">嗨，我是<span>CSQ666</span></button><canvas aria-hidden="true"></canvas></h1>
 <p>重庆邮电大学 · 控制工程硕士<br>写代码让机器人动起来，也用 AI 画画。</p>
 <div class="actions"><a class="btn primary" href="works.html">看看作品<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a class="more" href="about.html">关于我 <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+<button id="sky-clock" aria-haspopup="dialog" aria-label="时间和天气"></button>
 </div>
 <div class="art"><img src="assets/desk.webp" width="1536" height="1024" fetchpriority="high" alt="穿橙色卫衣的 CSQ666 正在画画，身旁一只小猫睡在书上"><button id="cat" aria-label="摸摸小猫"><span aria-live="polite"></span></button></div>
 <div class="river-lights" aria-hidden="true">
@@ -152,7 +154,7 @@
 <div><strong>留言墙</strong><small>路过这里，留一张小纸条吧。</small></div><span>↗</span></a></section></main>
 <footer>© 2026 CSQ666<button id="replay">↻ 重播开场</button><a href="#home">回到顶部 ↑</a></footer>
 <div id="cursor"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=8"></script>
 <script src="ParticleText.js?v=2"></script>
 <script src="motion.js?v=9"></script>
 <script src="idle.js?v=2"></script>

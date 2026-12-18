@@ -33,15 +33,11 @@ function syncTheme(){
  theme.setAttribute('aria-pressed',document.body.classList.contains('night'))
 }
 function switchTheme(){
- const dark=document.body.classList.toggle('night')
+ if(window.sketchSky)window.sketchSky.pull()
+ else document.body.classList.toggle('night')
  syncTheme()
- try{localStorage.momoTheme=dark?'night':'day'}catch{}
 }
 syncTheme()
-window.addEventListener('pageshow',()=>{
- try{document.body.classList.toggle('night',localStorage.momoTheme==='night')}catch{}
- syncTheme()
-})
 let reset,count=0
 if($('#cat'))$('#cat').onclick=()=>{
  clearTimeout(reset)

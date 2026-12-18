@@ -8,6 +8,8 @@ reading.js
 search.js
 sounds.js
 explore.css
+weather.css
+weather.js
 explore.js
 lab.js
 lab.html
