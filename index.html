@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="motion.css?v=6">
 <link rel="stylesheet" href="pages.css?v=3">
 <link rel="stylesheet" href="book.css?v=8">
+<link rel="stylesheet" href="explore.css">
 <body id="home">
 <script>try{document.body.classList.toggle("night",localStorage.momoTheme==="night")}catch{}</script>
 <script src="turn.js?v=5"></script>
@@ -117,6 +118,12 @@
 </svg>
 </div>
 </section>
+<div class="discover" aria-label="探索速写簿">
+<button id="reveal-desk"><svg viewBox="0 0 24 24"><path d="M11 2Q10 11 3 12Q10 13 11 22Q12 13 19 12Q12 11 11 2ZM20 2v5m-2-3h4"/></svg>探索书桌</button>
+<a href="lab.html"><svg viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 20q8 2 16 0l-6-10V3M8 14h9"/></svg>手绘实验室</a>
+<a href="garden.html"><svg viewBox="0 0 24 24"><path d="M12 21Q10 4 22 4Q22 14 12 14Q4 15 2 7Q12 6 12 14M6 21h12"/></svg>数字花园</a>
+<button data-passport><svg viewBox="0 0 24 24"><path d="M4 17h16l-1-5h-5q-2-2 1-5a4 4 0 1 0-6 0q3 3 1 5H5ZM5 21h14"/></svg>印章册 <small></small></button>
+</div>
 <section class="open-source" id="projects"><div class="project-heading"><h2>开源项目</h2><button id="desk-arm" type="button" title="举起方块" aria-label="切换机械臂升降" aria-pressed="false"><canvas width="240" height="156" aria-hidden="true"></canvas></button></div><div class="repo-grid"><a href="https://github.com/csq66666666/ros2-moveit2-arm-control-tutorial" target="_blank" rel="noopener noreferrer"><em>01</em><div><h3>六轴机械臂仿真 ↗</h3><small>ROS 2 · MoveIt 2</small></div></a><a href="https://github.com/csq66666666/RL-STACFORCE" target="_blank" rel="noopener noreferrer"><em>02</em><div><h3>让不倒翁自己站起来 ↗</h3><small>MuJoCo · ESP32-S3</small></div></a></div><a class="more" href="works.html">全部作品 →</a></section>
 <section class="journal">
 <div class="pages-from">
@@ -153,4 +160,5 @@
 <script src="cord.js?v=2"></script>
 <script src="search.js"></script>
 <script src="sounds.js"></script>
+<script src="explore.js"></script>
 </body></html>

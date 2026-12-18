@@ -83,13 +83,16 @@ def markdown(body):
     return "\n".join(blocks)
 
 
+STAGES = ("萌芽", "生长", "常青", "落叶")
+
+
 def load_note(path):
     slug = path.stem
     if not re.fullmatch(r"note-[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("Expected note-my-title.md")
     first, metadata, body = read(path).split("+++", 2)
     meta = tomllib.loads(metadata)
-    if first.strip() or meta.keys() - {"title", "summary", "date"}:
+    if first.strip() or meta.keys() - {"title", "summary", "date", "stage"}:
         raise ValueError("Invalid front matter")
     if not body.strip() or not all(isinstance(meta.get(k), str) and meta[k].strip()
                                    for k in ("title", "summary")):
@@ -97,7 +100,10 @@ def load_note(path):
     day = meta.get("date")
     if type(day) is not date and not (slug in {"note-1", "note-2", "note-3"} and day is None):
         raise ValueError("Expected date = YYYY-MM-DD")
-    return day or date.min, slug, escape(meta["title"]), escape(meta["summary"]), markdown(body)
+    stage = meta.get("stage", "萌芽")
+    if stage not in STAGES:
+        raise ValueError("Unknown garden stage")
+    return day or date.min, slug, escape(meta["title"]), escape(meta["summary"]), markdown(body), stage
 
 
 def reading_guide(body):
@@ -133,13 +139,16 @@ def render():
     posts.sort(key=lambda post: post[0], reverse=True)
     pages = {}
     cards = []
+    plants = []
     results = []
-    for i, (day, slug, title, summary, body) in enumerate(posts):
+    for i, (day, slug, title, summary, body, stage) in enumerate(posts):
         stamp = f'<time datetime="{day}">{day}</time>' if day != date.min else ""
         body, toc, minutes, searchable = reading_guide(body)
         cards.append(f'<a href="{slug}.html" data-text="{searchable}"><div><em>{i+1:02}</em><strong>{title}</strong>'
                      f'<small>{summary}</small>{stamp}</div><span>↗</span></a>')
         results.append(result("随笔", slug + ".html", title, summary, (str(day) + " " if stamp else "") + searchable))
+        plants.append(f'<a href="{slug}.html" data-stage="{stage}"><span class="plant-art"></span>'
+                      f'<small>{stage} · {minutes} 分钟</small><strong>{title}</strong><span>{summary}</span></a>')
         next_slug = posts[(i+1) % len(posts)][1]
         more = f'<a class="btn" href="{next_slug}.html">下一篇随笔 →</a>' if len(posts) > 1 else ""
         pages[slug + ".html"] = page(title, summary,
@@ -158,11 +167,23 @@ def render():
     if home.count(start) != 1 or home.count(end) != 1 or home.index(start) >= home.index(end):
         raise ValueError("Check latest markers in index.html")
     latest = []
-    for i, (day, slug, title, summary, _) in enumerate(posts[:3], 1):
+    for i, (day, slug, title, summary, _, _) in enumerate(posts[:3], 1):
         stamp = f'<time datetime="{day}">{day:%m.%d}</time>' if day != date.min else ""
         latest.append(f'<a href="{slug}.html"><em>{i:02}</em><div>{title}<small>{summary}</small></div>{stamp}<span>↗</span></a>')
     feed = "\n".join(latest) or "<p>下一篇正在写。</p>"
     pages["index.html"] = home.split(start)[0] + start + "\n" + feed + "\n" + end + home.split(end)[1]
+    now = escape(read("content/now.txt").strip())
+    tabs = "".join(f'<button aria-pressed="{str(stage == "全部").lower()}">{stage}</button>'
+                   for stage in ("全部", *STAGES))
+    garden = ('<section class="garden"><h1 class="chapter">数字花园<em>Garden</em></h1>'
+              f'<div class="now"><em>Now</em><div><strong>工作台近况</strong><p>{now}</p></div>'
+              '<a href="lab.html">去实验室 ↗</a></div>'
+              '<div class="garden-tabs" role="group" aria-label="按文章成长阶段筛选">' + tabs + '</div>'
+              '<div class="beds">' + "".join(plants) + '</div><output aria-live="polite"></output></section>')
+    pages["garden.html"] = page("数字花园", "按成长阶段浏览文章与近况", garden).replace(
+        'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
+    results.append(result("关于", "garden.html", "数字花园", "文章的成长阶段与近况", now))
+    results.append(result("作品", "lab.html", "手绘实验室", "机械臂 · PID 控制 · 倒立摆 · 重力画板"))
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)
         parser.feed(read(name))
@@ -313,7 +334,7 @@ def main():
             for name in files:
                 archive.write(ROOT / name, name)
         print("dist/site.zip")
-    print(f"{action} OK: {len(pages)-3} posts, {len(files)} public files")
+    print(f"{action} OK: {len(pages)-4} posts, {len(files)} public files")
 
 
 if __name__ == "__main__":

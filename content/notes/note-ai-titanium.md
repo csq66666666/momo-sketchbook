@@ -1,4 +1,5 @@
 +++
+stage = "生长"
 title = "今日 AI 大事：一个只给守夜人的模型"
 summary = "Google 发布网络安全专用模型 Gemini Titanium，却只向严格审查的防御者开放。"
 date = 2026-12-17
