@@ -1,4 +1,8 @@
-html,body{overflow-x:clip}
+/* Clip at the viewport only. The centered body needs its margins for raised cards. */
+html{overflow-x:clip}
+@media(max-width:480px){
+ .project[data-paper="card"][data-enter]{transform-origin:center}
+}
 .turn-in .intro .hello,.turn-in .intro p,.turn-in .intro .actions,.turn-in .hero .art,
 .turn-in .particle-title.ready button:after{animation:none}
 /* A quick brush stroke follows the direction of navigation. */

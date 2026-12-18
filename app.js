@@ -104,15 +104,15 @@ document.querySelectorAll('.project-cover').forEach(button=>{
  ]
  for(const [selector,label] of labels){
   for(const el of document.querySelectorAll(selector)){
-   el.classList.add('cursor-target')
    el.dataset.cursorLabel??=label
   }
  }
- // A cover and its repository link have different actions but share one frame.
- for(const group of document.querySelectorAll('.project,.print')){
-  group.classList.add('cursor-target')
-  group.querySelectorAll('.cursor-target').forEach(el=>el.classList.remove('cursor-target'))
- }
+ // Keep link hints on captions, but lock corners only to the visible card or artwork.
+ const cards=[
+  '.gallery a img','.portfolio a img','.project-cover',
+  '.pins a','.album .photo','.print','.notes .list a','.repo-grid>a','.tool-grid>a'
+ ]
+ for(const card of document.querySelectorAll(cards.join(',')))card.classList.add('cursor-target')
  const frame=document.createElement('div')
  frame.className='target-corners'
  frame.setAttribute('aria-hidden','true')
@@ -129,17 +129,11 @@ document.querySelectorAll('.project-cover').forEach(button=>{
   if(!target)return
   const r=target.getBoundingClientRect()
   if(!r.width||!r.height||document.querySelector('dialog[open]'))return clear()
-  // Measure animated children as well as the card; transformed images can protrude.
-  let {left,top,right,bottom}=r
-  for(const item of target.querySelectorAll('.project-cover,img,.caption')){
-   const box=item.getBoundingClientRect()
-   left=Math.min(left,box.left)
-   top=Math.min(top,box.top)
-   right=Math.max(right,box.right)
-   bottom=Math.max(bottom,box.bottom)
-  }
+  // The zoomed project image is clipped inside the cover's border.
+  const {left,right,bottom}=r
+  let top=r.top
   if(target.matches('.pins a,.print,.notes .list a,.film+.photo'))top-=14
-  const pad=pressed?5:10
+  const pad=target.matches('.project-cover')?(pressed?3:6):(pressed?5:10)
   const dx=Math.max(-3,Math.min(3,(px-r.left-r.width/2)*.035))
   const dy=Math.max(-3,Math.min(3,(py-r.top-r.height/2)*.035))
   const dt=Math.min(.036,Math.max(0,(now-last)/1000))/3
