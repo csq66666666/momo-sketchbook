@@ -6,11 +6,24 @@
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const single=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')
  const root=document.documentElement
+ // Treat static filenames and their clean-URL redirects as the same document.
+ // Keep the origin, directory and query intact for subfolder deployments.
+ function pageURL(input){
+  const url=new URL(input)
+  url.pathname=url.pathname.replace(/\.html$/,'').replace(/\/index$/,'/')
+  return url
+ }
+ function chapterOf(input){
+  const name=pageURL(input).pathname.split('/').pop()||'index'
+  return pages.indexOf(name+'.html')
+ }
+ const here=pageURL(location.href)
+ const cleanHost=location.hostname==='csq666.dpdns.org'
  let outgoing=false,arrival
  try{
   const data=JSON.parse(sessionStorage.getItem(key))
   sessionStorage.removeItem(key)
-  if(data?.url===location.href && Date.now()-data.time<8000){
+  if(data?.url&&pageURL(data.url).href===here.href && Date.now()-data.time<8000){
    arrival=data
    document.body.classList.add('turn-in')
   }
@@ -82,11 +95,11 @@
    sessionStorage.setItem(key,JSON.stringify({url:dest.href,time:Date.now(),backwards}))
    outgoing=true
   }catch{}
-  location.assign(dest.href)
+  location.assign(cleanHost?pageURL(dest).href:dest.href)
  }
 
  // Ignore OS edge gestures, controls, vertical scroll, pinch zoom and the viewer.
- const chapter=pages.indexOf(location.pathname.split('/').pop()||pages[0])
+ const chapter=chapterOf(here)
  let touch
  document.addEventListener('touchstart',e=>{
   touch=null
@@ -122,8 +135,8 @@
   const link=e.target.closest('a[href]')
   if(!(link instanceof HTMLAnchorElement)||link.target||link.hasAttribute('download'))return
   const dest=new URL(link.href)
-  const index=pages.indexOf(dest.pathname.split('/').pop())
-  if(index<0||dest.hash||dest.pathname===location.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
+  const index=chapterOf(dest)
+  if(index<0||dest.hash||pageURL(dest).pathname===here.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
   const current=chapter<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):chapter
   e.preventDefault()
   openBook(dest,index<current)
