@@ -122,10 +122,10 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
 .palette i{height:23px;width:23px;border-radius:47% 54% 45% 50%;border:1px solid #29211d55}
 .detail .method{padding:20px 26px;border-left:4px solid var(--orange);margin:-16px 0 40px;background:#da9d4512;font-size:16px}
 .method strong{display:block}
-.notes .list{display:grid;position:relative;gap:30px}
+.notes .list{display:grid;position:relative;isolation:isolate;gap:30px}
 .notes .binding{
  position:absolute;left:0;width:100%;height:1px;overflow:visible;
- pointer-events:none;z-index:1;stroke-linecap:round
+ pointer-events:none;z-index:-1;stroke-linecap:round
 }
 .binding .hole{fill:#38291e;stroke:#e9d4b2;stroke-width:1.6}
 .binding .thread-edge{stroke:#703a20;stroke-width:3.6}
@@ -137,7 +137,18 @@ main .chapter{display:flex;align-items:center;gap:15px;font-size:clamp(42px,5vw,
  .binding{transition:opacity .16s}
  .binding.approaching{opacity:0}
 }
-.notes .list a{border:1.5px solid;border-radius:3px 8px 4px 7px;padding:32px 26px;box-shadow:3px 4px var(--black);background:repeating-linear-gradient(transparent 0 30px,#9e928a20 30px 31px)}
+.notes .list a{border:1.5px solid;border-radius:3px 8px 4px 7px;padding:32px 26px;box-shadow:3px 4px var(--black)}
+/* The binding sits behind the paper. Leave four windows at the punched holes. */
+.notes .list a:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ --cut:transparent 5px,var(--paper) 6px;
+ background:
+  repeating-linear-gradient(transparent 0 30px,#9e928a20 30px 31px),
+  radial-gradient(circle at 64% 12.5px,var(--cut)) left top/50% 51% no-repeat,
+  radial-gradient(circle at 36% 12.5px,var(--cut)) right top/50% 51% no-repeat,
+  radial-gradient(circle at 64% calc(100% - 12.5px),var(--cut)) left bottom/50% 51% no-repeat,
+  radial-gradient(circle at 36% calc(100% - 12.5px),var(--cut)) right bottom/50% 51% no-repeat
+}
 .notes .list a:after{content:"";position:absolute;top:-11px;left:7%;width:min(82px,20%);height:24px;background:#ffce82a6;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,98% 32%,100% 65%,97% 100%,0 100%,3% 55%)}
 .notes .list a{position:relative;isolation:isolate}
 .notes .list a:nth-child(3n+2):after{left:auto;right:7%;background:#8dc5b9a6;transform:rotate(4deg)}
