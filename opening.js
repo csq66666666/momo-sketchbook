@@ -39,7 +39,6 @@
   draw(0)
   cover.showModal()
   document.body.classList.add('opening')
-  document.querySelector('link[rel="expect"]')?.remove()
   timer=setTimeout(finish,4800)
   const start=performance.now()
   let completed=0,last=start,t=0

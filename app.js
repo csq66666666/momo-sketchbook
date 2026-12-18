@@ -56,8 +56,8 @@ window.addEventListener('pointermove',e=>{
  cursor.style.top=e.clientY+'px'
  const control=e.target.closest('button,a,input')
  cursor.classList.toggle('hover',!!control)
- const hint=control?.matches('#theme')?'下拉':control?.matches('.compare input')?'拖动':
-  control?.matches('.portfolio a,.gallery a,.print a')?'查看':control?.matches('#cat')?'摸摸':null
+ const hint=control?.dataset.cursorLabel??(control?.matches('#theme')?'下拉':control?.matches('.compare input')?'拖动':
+  control?.matches('.portfolio a,.gallery a,.print a')?'查看':control?.matches('#cat')?'摸摸':null)
  if(hint)cursor.dataset.hint=hint
  else delete cursor.dataset.hint
 })
@@ -90,3 +90,133 @@ document.querySelectorAll('.project-cover').forEach(button=>{
   article.append(repo)
  })
 })
+
+// Adapted from the supplied React Bits TargetCursor: only the corners lock on.
+// The site's existing ring, center dot and drag hints stay on the pointer.
+;(() => {
+ const fine=matchMedia('(hover:hover) and (pointer:fine)')
+ const still=matchMedia('(prefers-reduced-motion:reduce)')
+ const labels=[
+  ['.pins a,.album .photo,.project-cover','放大'],
+  ['.entries a,.notes .list a','阅读'],
+  ['.repo-grid a,.tool-grid a','GitHub ↗'],
+  ['.gallery a,.portfolio a,.print a','查看']
+ ]
+ for(const [selector,label] of labels){
+  for(const el of document.querySelectorAll(selector)){
+   el.classList.add('cursor-target')
+   el.dataset.cursorLabel??=label
+  }
+ }
+ // A cover and its repository link have different actions but share one frame.
+ for(const group of document.querySelectorAll('.project,.print')){
+  group.classList.add('cursor-target')
+  group.querySelectorAll('.cursor-target').forEach(el=>el.classList.remove('cursor-target'))
+ }
+ const frame=document.createElement('div')
+ frame.className='target-corners'
+ frame.setAttribute('aria-hidden','true')
+ const corners=[[0,0],[1,0],[1,1],[0,1]].map(([right,bottom],i)=>{
+  const el=document.createElement('i')
+  frame.append(el)
+  el.style.rotate=i*90+'deg'
+  return {el,right,bottom,x:0,y:0,vx:0,vy:0}
+ })
+ document.body.append(frame)
+ let target=null,px=0,py=0,pressed=false,raf=0,last=0,settle=0
+ function step(now){
+  raf=0
+  if(!target)return
+  const r=target.getBoundingClientRect()
+  if(!r.width||!r.height||document.querySelector('dialog[open]'))return clear()
+  // Measure animated children as well as the card; transformed images can protrude.
+  let {left,top,right,bottom}=r
+  for(const item of target.querySelectorAll('.project-cover,img,.caption')){
+   const box=item.getBoundingClientRect()
+   left=Math.min(left,box.left)
+   top=Math.min(top,box.top)
+   right=Math.max(right,box.right)
+   bottom=Math.max(bottom,box.bottom)
+  }
+  if(target.matches('.pins a,.print,.notes .list a,.film+.photo'))top-=14
+  const pad=pressed?5:10
+  const dx=Math.max(-3,Math.min(3,(px-r.left-r.width/2)*.035))
+  const dy=Math.max(-3,Math.min(3,(py-r.top-r.height/2)*.035))
+  const dt=Math.min(.036,Math.max(0,(now-last)/1000))/3
+  last=now
+  let moving=false
+  for(const c of corners){
+   const x=(c.right?right+pad:left-pad)+dx
+   const y=(c.bottom?bottom+pad:top-pad)+dy
+   if(still.matches){
+    c.x=x;c.y=y;c.vx=c.vy=0
+   }else{
+    for(let i=0;i<3;i++){
+     c.vx+=((x-c.x)*950-c.vx*54)*dt
+     c.vy+=((y-c.y)*950-c.vy*54)*dt
+     c.x+=c.vx*dt;c.y+=c.vy*dt
+    }
+   }
+   if(Math.hypot(c.x-x,c.y-y)>.15)moving=true
+   c.el.style.translate=`${c.x}px ${c.y}px`
+  }
+  if(moving||now<settle)raf=requestAnimationFrame(step)
+ }
+ function wake(){
+  if(!target)return
+  settle=performance.now()+650
+  if(!raf){
+   last=performance.now()-16
+   raf=requestAnimationFrame(step)
+  }
+ }
+ function clear(){
+  cancelAnimationFrame(raf)
+  raf=0;target=null;pressed=false
+  frame.classList.remove('locked')
+  if(cursor.hasAttribute('data-target')){
+   delete cursor.dataset.target
+   delete cursor.dataset.hint
+  }
+ }
+ function point(e){
+  if(!fine.matches||e.pointerType!=='mouse')return clear()
+  px=e.clientX;py=e.clientY
+  const next=e.target.closest('.cursor-target')
+  if(!next||next.closest('dialog'))return clear()
+  if(next!==target){
+   if(!target)for(const c of corners){
+    c.x=px+(c.right?18:-18);c.y=py+(c.bottom?18:-18)
+    c.vx=c.vy=0
+   }
+   target=next
+   const radius=parseFloat(getComputedStyle(target).borderTopLeftRadius)||0
+   frame.style.setProperty('--bend',Math.min(12,radius+6)+'px')
+   frame.classList.add('locked')
+  }
+  cursor.dataset.target=''
+  cursor.classList.toggle('hint-left',px>innerWidth-118)
+  cursor.classList.toggle('hint-up',py>innerHeight-62)
+  wake()
+ }
+ window.addEventListener('pointermove',point,{capture:true})
+ window.addEventListener('pointerdown',()=>{pressed=true;wake()})
+ window.addEventListener('pointerup',()=>{pressed=false;wake()})
+ window.addEventListener('scroll',()=>{
+  if(!fine.matches||!root.classList.contains('tracking'))return
+  const hit=document.elementFromPoint(px,py)
+  if(!hit||!hit.closest('.cursor-target'))return clear()
+  point({target:hit,clientX:px,clientY:py,pointerType:'mouse'})
+  if(target){
+   const label=hit.closest('[data-cursor-label]')?.dataset.cursorLabel
+   cursor.classList.toggle('hover',!!label)
+   if(label)cursor.dataset.hint=label
+   else delete cursor.dataset.hint
+  }
+ },{passive:true})
+ for(const event of ['pointercancel','pagehide','resize','blur'])window.addEventListener(event,clear)
+ root.addEventListener('pointerleave',clear)
+ document.addEventListener('click',clear)
+ fine.addEventListener('change',clear)
+ still.addEventListener('change',clear)
+})()

@@ -14,7 +14,7 @@
 | github.svg | 页头的 GitHub 个人主页图标，来自 GitHub Octicons，许可见 octicons-license.txt |
 | hero.png、auroral.png | 原始素材。首页和影像封面用 assets/desk.webp（保留 1536 × 1024 以匹配动画），海边配图用 assets/seaside.webp，点击可看原图 |
 | opening.js、book.css、flower.svg、river.svg | 首次开场、进度显示、小花图标、内页转场、山城线稿及手账样式 |
-| turn.js | 使用浏览器跨文档视图过渡。桌面双页沿中线翻转，窄屏（≤760px）和触屏（≤960px）整页侧翻。主导航页支持横滑。浏览器不支持或取消跨页动画时，改用手绘墨线和轻微平移。系统减少动态效果时直接切换。 |
+| turn.js | 主导航切页采用短墨线与淡入，触屏保留左右滑动。开启减少动态效果时直接切换。 |
 | hills.svg、radio.svg、coffee.svg | 插画成稿。对应的 -line.svg 是由成稿提取的线条版 |
 
 ## 自定义
@@ -32,7 +32,7 @@
 
 提交前建议检查桌面和手机布局、导航链接、拉绳昼夜切换和联系弹窗。
 
-导航在翻页前只打开一次目标文档。保留页面头部的 rel="expect" 和文末的 #book-ready 标记，确保页面结构就绪后才采集翻页画面。book.css 控制翻页透视和光影，turn-in 阻止落页时重新播放开场动画。
+导航只打开一次目标文档。book.css 中的 ink-sweep 和 ink-settle 控制墨线和淡入，turn-in 阻止重复开场。
 
 ## 项目预览和山城夜景
 
@@ -44,4 +44,4 @@
 
 首页「开源项目」旁的 #desk-arm 由 arm.js 绘制，采用三维坐标正交投影和两段连杆逆运动学。这是可交互的装饰模型，项目截图仍在作品页。移动鼠标可转动底座，点击、触摸或按回车切换举起和放下。离开视口或动作结束后停止逐帧绘制。减少动态效果模式下直接切换姿态。
 
-motion.js 和 book.css 为 .pins a 和 .project-cover 提供随鼠标移动的透视及局部反光。触屏只在按下时反馈，保留原有点击和滑动手势。
+app.js 中的四角定位效果参考提供的 React Bits TargetCursor 源码。为卡片添加 cursor-target 类和 data-cursor-label 属性即可启用。封面和仓库链接共用整个项目卡片的定位框。保留原有圆环、圆点和卡片透视，触屏不显示定位角标。

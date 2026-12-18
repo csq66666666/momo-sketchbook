@@ -1,10 +1,9 @@
-// The browser holds the previous document while the real destination paints.
-// No iframe preview and no second navigation at the end of the turn.
+// Stationery-style navigation and touch gestures.
 ;(() => {
  const pages=['index.html','works.html','notes.html','media.html','about.html']
  const key='csq.book.arrival'
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const single=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')
+ const swipeEnabled=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')
  const root=document.documentElement
  // Treat static filenames and their clean-URL redirects as the same document.
  // Keep the origin, directory and query intact for subfolder deployments.
@@ -34,81 +33,18 @@
    arrival={backwards:chapterOf(from)>chapterOf(here)}
   }
  }
- function inkTurn(direction){
-  if(!reduce.matches)root.dataset.ink=direction
- }
  if(arrival){
   document.body.classList.add('turn-in')
-  // Default to CSS before first paint, including browsers without pagereveal.
-  inkTurn(arrival.backwards?'back':'forward')
+  if(!reduce.matches)root.dataset.ink=arrival.backwards?'back':'forward'
  }
-
- // A second plane is needed only for the rotating half of a desktop spread.
- function makeLeaf(){
-  const leaf=document.createElement('div')
-  leaf.className='turn-leaf'
-  leaf.inert=true
-  leaf.setAttribute('aria-hidden','true')
-  const layers=[]
-  const copy=document.createElement('div')
-  copy.className='print-copy'
-  copy.style.width=document.documentElement.clientWidth+'px'
-  copy.style.top=-scrollY+'px'
-  for(const node of document.querySelectorAll('body > header,body > main,body > footer')){
-   const clone=node.cloneNode(true)
-   const originals=node.querySelectorAll('canvas')
-   clone.querySelectorAll('canvas').forEach((canvas,i)=>{
-    layers.push([originals[i],canvas,canvas.getContext('2d')])
-   })
-   // The film poster is enough on a turning page.
-   clone.querySelectorAll('video').forEach(video=>video.removeAttribute('src'))
-   copy.append(clone)
+ addEventListener('pageshow',e=>{
+  if(e.persisted){
+   outgoing=false
+   delete root.dataset.ink
   }
-  leaf.append(copy)
-  document.body.append(leaf)
-  // Keep the particle text, drawing and pull cord in phase until the leaf lands.
-  function sync(){
-   if(!leaf.isConnected)return
-   for(const [source,canvas,ctx] of layers){
-    if(!source.width||!source.height)continue
-    if(canvas.width!==source.width)canvas.width=source.width
-    if(canvas.height!==source.height)canvas.height=source.height
-    ctx.globalCompositeOperation='copy'
-    ctx.drawImage(source,0,0)
-   }
-   if(!outgoing)requestAnimationFrame(sync)
-  }
-  sync()
- }
- function cleanup(){
-  document.querySelector('.turn-leaf')?.remove()
-  delete root.dataset.flip
-  outgoing=false
-  arrival=null
- }
- addEventListener('pageswap',e=>{
-  const vt=e.viewTransition
-  if(!vt){outgoing=false;return}
-  if(!outgoing||reduce.matches){vt.skipTransition();return}
-  if(!single.matches)makeLeaf()
-  vt.finished.finally(cleanup)
  })
- addEventListener('pagereveal',e=>{
-  const vt=e.viewTransition
-  if(!vt)return
-  if(!arrival||reduce.matches||!document.getElementById('book-ready')){vt.skipTransition();return}
-  const direction=arrival.backwards?'back':'forward'
-  const mode=single.matches?'single':'spread'
-  delete root.dataset.ink
-  root.dataset.flip=mode+(arrival.backwards?'-back':'')
-  if(!single.matches)makeLeaf()
-  // A browser can cancel the transition even after both pages opted in.
-  vt.ready.catch(()=>inkTurn(direction))
-  vt.finished.finally(cleanup)
- })
- addEventListener('pageshow',e=>{if(e.persisted){cleanup();delete root.dataset.ink}})
 
- function openBook(dest,backwards){
+ function navigate(dest,backwards){
   try{
    sessionStorage.setItem(key,JSON.stringify({url:dest.href,time:Date.now(),backwards}))
    outgoing=true
@@ -121,7 +57,7 @@
  let touch
  document.addEventListener('touchstart',e=>{
   touch=null
-  if(!single.matches||chapter<0||outgoing||e.touches.length!==1||
+  if(!swipeEnabled.matches||chapter<0||outgoing||e.touches.length!==1||
      document.querySelector('dialog[open]')||window.visualViewport?.scale>1||
      e.target.closest('button:not(.photo),header a,input,textarea,select,video,dialog,pre,.compare,[contenteditable]'))return
   const {clientX:x,clientY:y}=e.touches[0]
@@ -145,7 +81,7 @@
   if(e.cancelable)e.preventDefault()
   const dest=new URL(next,location.href)
   if(reduce.matches)location.assign(dest.href)
-  else openBook(dest,dx>0)
+  else navigate(dest,dx>0)
  },{passive:false})
 
  document.addEventListener('click',e=>{
@@ -157,6 +93,6 @@
   if(index<0||dest.hash||pageURL(dest).pathname===here.pathname||new URL('.',dest).href!==new URL('.',location.href).href)return
   const current=chapter<0?[...document.querySelectorAll('nav a')].findIndex(a=>a.hasAttribute('aria-current')):chapter
   e.preventDefault()
-  openBook(dest,index<current)
+  navigate(dest,index<current)
  })
 })()

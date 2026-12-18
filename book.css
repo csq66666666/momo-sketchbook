@@ -1,54 +1,7 @@
-@view-transition{navigation:auto}
-/* Keep rotated cards and canvas edges from changing the mobile snapshot size. */
 html,body{overflow-x:clip}
 .turn-in .intro .hello,.turn-in .intro p,.turn-in .intro .actions,.turn-in .hero .art,
 .turn-in .particle-title.ready button:after{animation:none}
-.turn-leaf{position:fixed;inset:0;overflow:hidden;view-transition-name:leaf;background:var(--paper);pointer-events:none}
-.print-copy{position:absolute;left:0}
-.print-copy>header,.print-copy>main,.print-copy>footer{width:min(86%,1190px);margin-inline:auto}
-.print-copy *{animation:none!important;transition:none!important}
-@media(max-width:950px){
- .print-copy>header,.print-copy>main,.print-copy>footer{width:90%}
-}
-:root[data-flip]{
- --right:inset(0 0 0 50%);--left:inset(0 50% 0 0);
- --front:var(--right);--back:var(--left);--sign:-1;--hinge:left center
-}
-:root[data-flip$="-back"]{--front:var(--left);--back:var(--right);--sign:1;--hinge:right center}
-:root[data-flip]::view-transition-group(*){animation:none}
-:root[data-flip]::view-transition-group(leaf){
- z-index:2;
- background:linear-gradient(90deg,transparent 42%,#301a0926 49.9%,#301a0926 50.1%,transparent 58%);
- background-position:center;background-repeat:no-repeat;animation:spine-light .76s ease both
-}
-@keyframes spine-light{0%,100%{opacity:1;background-size:0 100%}40%,60%{background-size:100% 100%}}
-:root[data-flip]::view-transition{pointer-events:none}
-:root[data-flip^="spread"]::view-transition-new(root){clip-path:var(--front)}
-:root[data-flip]::view-transition-old(leaf),:root[data-flip]::view-transition-new(leaf){
- mix-blend-mode:normal;backface-visibility:hidden;transform-origin:50% 48%;
- animation:leaf-turn .76s cubic-bezier(.38,.12,.42,.97) both
-}
-:root[data-flip]::view-transition-old(leaf){clip-path:var(--front)}
-:root[data-flip]::view-transition-new(leaf){clip-path:var(--back);animation-name:leaf-land}
-@keyframes leaf-turn{
- from{transform:perspective(150vw) rotateY(0deg)}
- 50%,to{transform:perspective(150vw) rotateY(calc(var(--sign)*90deg));filter:brightness(.76)}
-}
-@keyframes leaf-land{
- from,50%{transform:perspective(150vw) rotateY(calc(var(--sign)*-90deg));filter:brightness(.76)}
- to{transform:perspective(150vw) rotateY(0deg)}
-}
-:root[data-flip^="single"]::view-transition-old(root){
- z-index:2;transform-origin:var(--hinge);backface-visibility:hidden;
- animation:single-turn .53s cubic-bezier(.38,.12,.42,.97) both;
- box-shadow:0 0 24px #29190855
-}
-@keyframes single-turn{
- from{transform:perspective(240vw) rotateY(0deg)}
- to{transform:perspective(240vw) rotateY(calc(var(--sign)*94deg));filter:brightness(.75)}
-}
-
-/* The two pages need no shared snapshot for the small ink transition. */
+/* A quick brush stroke follows the direction of navigation. */
 @media(prefers-reduced-motion:no-preference){
  :root[data-ink]{--entry-x:clamp(16px,3vw,42px);--origin:left}
  :root[data-ink="back"]{--entry-x:clamp(-42px,-3vw,-16px);--origin:right}
@@ -92,9 +45,7 @@ html,body{overflow-x:clip}
 .cover-caption output{font:700 16px monospace}
 #cover.unfold{animation:turn .32s ease-in both}
 @keyframes turn{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 0,0 100%)}}
-@keyframes page{from{opacity:.15;transform:perspective(1500px) rotateY(-14deg);clip-path:polygon(0 0,15% 0,0 100%,0 100%)}to{opacity:1;transform:perspective(1500px) rotateY(0);clip-path:polygon(0 0,120% 0,110% 120%,0 120%)}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.opening):not(.turn-in) main:not(.index){transform-origin:left center;animation:page .46s var(--ease)}
  .opening main *{animation-play-state:paused!important}
 }
 @media(prefers-reduced-motion:reduce){#replay{display:none}}
@@ -313,16 +264,23 @@ dialog:has(.project-print) p{margin:8px 0 16px;line-height:1.65}
  .project-cover .project-print{border-radius:7px;box-shadow:0 2px 0 #56382165}
  .project-cover .caption{transform:translateZ(15px) rotate(-2deg)}
  .pins a:before{transform:translateZ(4px) rotate(-5deg)}
- .pins a:after,.project-cover:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 66px at var(--light-x,50%) var(--light-y,30%),#fffbe92e,transparent 100%);opacity:0;transition:opacity .25s}
- .pins a:after{background:radial-gradient(circle 42px at var(--light-x,50%) var(--light-y,30%),#fffbe92e,transparent)}
  .pins a.lifted,.project-cover.lifted{
   z-index:4;transform:perspective(850px) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(12px);
   box-shadow:var(--cast-x) 12px 18px #26160338,0 3px 0 #ad906c;
   transition:transform .16s ease-out,box-shadow .22s
  }
  .pins a.lifted{transform:perspective(610px) translateY(-6%) rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(24px)}
- .pins a.lifted:after,.project-cover.lifted:after{opacity:1}
 }
 @media(hover:none) and (prefers-reduced-motion:no-preference){
  .pins a:active,.project-cover:active{transform:perspective(700px) rotateX(5deg) scale(.98);transition-duration:.1s}
+}
+
+/* Target corners use the same ink as the stationery, with a paper keyline. */
+.target-corners{position:fixed;inset:0;z-index:94;pointer-events:none;opacity:0;transition:opacity .12s}
+.target-corners i{position:absolute;top:0;left:0;width:15px;height:15px;transform-origin:0 0;border:solid var(--orange);border-width:3px 0 0 3px;border-top-left-radius:var(--bend,6px);filter:drop-shadow(0 1px 0 var(--paper))}
+@media(hover:hover) and (pointer:fine){
+ .tracking .target-corners.locked{opacity:1}
+ #cursor[data-target]{background:transparent}
+ #cursor[data-target].hint-left:after{left:auto;right:90%}
+ #cursor[data-target].hint-up:after{top:auto;bottom:90%}
 }

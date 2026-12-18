@@ -245,7 +245,7 @@ function toggleLight(){
  }).catch(()=>{})
 }
 
-// Use local lighting on prints only while the mouse is over them.
+// Preserve the print tilt and physical shadow without a light overlay.
 all('.pins a,.project-cover').forEach(card=>{
  const reset=()=>card.classList.remove('lifted')
  card.addEventListener('pointermove',e=>{
@@ -256,8 +256,6 @@ all('.pins a,.project-cover').forEach(card=>{
   const angle=card.classList.contains('project-cover')?9:19
   card.style.setProperty('--pitch',(0.5-y)*angle+'deg')
   card.style.setProperty('--yaw',(x-0.5)*angle+'deg')
-  card.style.setProperty('--light-x',100*x+'%')
-  card.style.setProperty('--light-y',100*y+'%')
   card.style.setProperty('--cast-x',(0.5-x)*14+'px')
   card.classList.add('lifted')
  })
