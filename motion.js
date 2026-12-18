@@ -71,7 +71,7 @@ function watchSketchbook(){
     const side=rect.bottom<0?'above':'below'
     if(pending.get(el)!==side)outgoing.push({el,side})
    }else if(rect.bottom>0 && rect.top<height){
-    if(pending.has(el)||(initial&&!document.body.classList.contains('turn-in')&&el.dataset.paper!=='intro')){
+    if(pending.has(el)||(initial&&el.dataset.paper!=='intro'&&(!document.body.classList.contains('turn-in')||el.matches('.notes .list a')))){
      incoming.push({el,rect,side:pending.get(el)||'below'})
     }
    }else if(initial){
@@ -87,10 +87,12 @@ function watchSketchbook(){
    const order=a.rect.top-b.rect.top||a.rect.left-b.rect.left
    return a.side==='above'&&b.side==='above'?-order:order
   })
+  let slip=0
   incoming.forEach(({el,side},i)=>{
    pending.delete(el)
    el.classList.remove('paper-wait')
-   el.style.setProperty('--pause',Math.min(i,3)*60+'ms')
+   const delay=el.matches('.notes .list a')?Math.min(slip++,5)*94:Math.min(i,3)*60
+   el.style.setProperty('--pause',delay+'ms')
    el.dataset.enter=side
   })
  }

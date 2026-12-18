@@ -132,7 +132,7 @@
  [data-paper="card"][data-enter] :is(h3,small,p,figcaption){animation-delay:calc(var(--pause) + .05s)}
  [data-paper="card"][data-enter] small{animation-delay:calc(var(--pause) + .1s)}
  [data-paper="card"][data-enter] p{animation-delay:calc(var(--pause) + .14s)}
- .notes .list a[data-enter]:after,.print[data-enter]:after{
+ .print[data-enter]:after{
   transform-origin:left;animation:stick-tape .32s var(--ease) calc(var(--pause) + .31s) backwards
  }
  [data-paper="picture"][data-enter],.gallery a[data-enter] img{
@@ -143,7 +143,7 @@
  .particle-title[data-enter]{animation:letterpress .54s var(--ease) var(--pause) backwards}
 }
 
-/* Pin the note near its strip of tape and draw a dry-brush underline. */
+/* Unroll the bound notes from their upper edge, then let the cord catch them. */
 .notes .list strong{display:block;width:fit-content;position:relative;font-weight:inherit}
 .notes .list strong:after{
  content:"";position:absolute;inset:auto 0 -.25em;height:.29em;background:var(--orange);
@@ -154,15 +154,25 @@
 .notes .list a:is(:hover,:focus-visible) strong:after{transform:scaleX(1)}
 .notes .list a:is(:hover,:focus-visible) span{color:var(--orange)}
 @media(prefers-reduced-motion:no-preference){
- .notes .list a{--slant:-.32deg;transform-origin:12% 0;transition:transform .42s var(--spring),box-shadow .28s}
- .notes .list a:nth-child(2){--slant:.32deg;transform-origin:74% 0}
+ .notes .list a{transform-origin:50% 0;transition:transform .42s var(--spring),box-shadow .28s}
+ .notes .list a[data-enter]{
+  animation:unroll-note .76s ease-out calc(var(--pause) * 2.6) backwards
+ }
+ @keyframes unroll-note{
+  0%{opacity:0;transform:perspective(1350px) translateY(-26px) rotateX(-76deg);animation-timing-function:cubic-bezier(.38,0,.69,.38)}
+  36%{opacity:1}
+  52%{transform:perspective(1350px) translateY(3px) rotateX(10deg)}
+  74%{transform:perspective(1350px) translateY(-1px) rotateX(-5deg)}
+  90%{transform:perspective(1350px) rotateX(2deg)}
+  100%{transform:perspective(1350px) rotateX(0)}
+ }
  .notes .list strong:after{transition:transform .22s var(--ease)}
  .notes .list a:is(:hover,:focus-visible) strong:after{transition-duration:.45s}
- .notes .list a:focus-visible{transform:translateY(-3px) rotate(var(--slant))}
+ .notes .list a:focus-visible{transform:perspective(4800px) rotateX(4deg)}
  .notes .list a:is(:hover,:focus-visible) span{transform:translateX(3px) rotate(45deg) scale(1.25)}
  @media(hover:hover) and (pointer:fine){
   .notes .list a:hover{
-   transform:perspective(1400px) rotateX(4deg) rotate(var(--slant));
+   transform:perspective(4800px) rotateX(6deg);
    box-shadow:3px 5px var(--black),3px 14px 14px -6px #29170b38
   }
  }
