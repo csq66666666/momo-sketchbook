@@ -133,11 +133,13 @@ def render():
     posts.sort(key=lambda post: post[0], reverse=True)
     pages = {}
     cards = []
+    results = []
     for i, (day, slug, title, summary, body) in enumerate(posts):
         stamp = f'<time datetime="{day}">{day}</time>' if day != date.min else ""
         body, toc, minutes, searchable = reading_guide(body)
         cards.append(f'<a href="{slug}.html" data-text="{searchable}"><div><em>{i+1:02}</em><strong>{title}</strong>'
                      f'<small>{summary}</small>{stamp}</div><span>↗</span></a>')
+        results.append(result("随笔", slug + ".html", title, summary, (str(day) + " " if stamp else "") + searchable))
         next_slug = posts[(i+1) % len(posts)][1]
         more = f'<a class="btn" href="{next_slug}.html">下一篇随笔 →</a>' if len(posts) > 1 else ""
         pages[slug + ".html"] = page(title, summary,
@@ -161,7 +163,92 @@ def render():
         latest.append(f'<a href="{slug}.html"><em>{i:02}</em><div>{title}<small>{summary}</small></div>{stamp}<span>↗</span></a>')
     feed = "\n".join(latest) or "<p>下一篇正在写。</p>"
     pages["index.html"] = home.split(start)[0] + start + "\n" + feed + "\n" + end + home.split(end)[1]
+    for name in ("works.html", "media.html", "about.html"):
+        parser = Catalog(name, results)
+        parser.feed(read(name))
+    filters = "".join(f'<button type="button" aria-pressed="{str(group == "全部").lower()}">{group}</button>'
+                      for group in ("全部", "随笔", "作品", "影像", "关于"))
+    body = ('<section class="catalog"><div class="catalog-top"><h1 class="chapter">全站索引<em>Index</em></h1>'
+            '<button id="shuffle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M12 12h.1M16 16h.1"/></svg>随手翻翻</button></div>'
+            '<label class="catalog-field"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>'
+            '<input type="search" autocomplete="off" aria-label="搜索全站" placeholder="搜随笔、项目、插画或影像" autofocus></label>'
+            '<div class="catalog-tabs" role="group" aria-label="按类型筛选">' + filters + '</div>'
+            '<output aria-live="polite"></output><div class="matches">' + "".join(results) + '</div></section>')
+    pages["search.html"] = page("全站索引", "搜索 CSQ666 的随笔、作品与影像。", body).replace(
+        'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
     return pages
+
+
+def result(kind, href, title, summary, extra=""):
+    return (f'<a href="{escape(href)}" data-kind="{kind}" data-extra="{extra}">'
+            f'<em>{kind}</em><div><strong>{title}</strong><small>{summary}</small></div><span>↗</span></a>')
+
+
+class Catalog(HTMLParser):
+    """Read the public cards without copying their labels to a second source."""
+    def __init__(self, name, results):
+        super().__init__()
+        self.name, self.results = name, results
+        self.active = False
+        self.anchors = set()
+        self.portfolio = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if "portfolio" in classes:
+            self.portfolio = True
+        if not self.active:
+            if self.portfolio and tag == "a":
+                self.kind, self.href = "作品", attrs["href"]
+            elif "project" in classes or "film" in classes or "photo" in classes or attrs.get("id") == "about":
+                self.kind = {"works.html": "作品", "media.html": "影像", "about.html": "关于"}[self.name]
+                if not attrs.get("id"):
+                    raise ValueError(f"Missing search anchor in {self.name}: {classes}")
+                if attrs["id"] in self.anchors:
+                    raise ValueError(f"Duplicate search anchor in {self.name}: {attrs['id']}")
+                self.anchors.add(attrs["id"])
+                self.href = self.name + "#" + attrs["id"]
+            else:
+                return
+            self.active = True
+            self.root, self.depth = tag, 0
+            self.text, self.title, self.summary = [], "", ""
+        if tag == self.root:
+            self.depth += 1
+        self.tag = tag
+        if attrs.get("alt"):
+            self.text.append(attrs["alt"])
+
+    def handle_data(self, text):
+        if not self.active or not text.strip():
+            return
+        self.text.append(text.strip())
+        if self.tag == "h3" or (self.kind == "影像" and self.tag in ("span", "figcaption")):
+            self.title = text.rstrip(" ↗")
+        if self.tag == "small" and not self.summary:
+            self.summary = text.rstrip(" ↗")
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.portfolio = False
+        if not self.active or self.root != tag:
+            return
+        self.depth -= 1
+        if self.depth:
+            return
+        self.active = False
+        if self.kind == "关于":
+            self.title, self.summary = "关于 CSQ666", "个人介绍与技术方向"
+        if not self.title:
+            raise ValueError(f"No search title for {self.href}")
+        if self.portfolio and self.href in read("tools/public.txt").splitlines() and self.href.endswith(".html"):
+            detail = read(self.href)
+            self.text.extend(unescape(re.sub("<[^>]+>", " ", para))
+                             for para in re.findall(r"<p>(.*?)</p>", detail, re.S))
+        self.results.append(result(self.kind, self.href, escape(self.title), escape(self.summary),
+                                   escape(" ".join(self.text))))
 
 
 class Links(HTMLParser):
@@ -225,7 +312,7 @@ def main():
             for name in files:
                 archive.write(ROOT / name, name)
         print("dist/site.zip")
-    print(f"{action} OK: {len(pages)-2} posts, {len(files)} public files")
+    print(f"{action} OK: {len(pages)-3} posts, {len(files)} public files")
 
 
 if __name__ == "__main__":

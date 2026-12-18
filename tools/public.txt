@@ -5,6 +5,7 @@ assets/paper.png
 swing.js
 assets/seaside.webp
 reading.js
+search.js
 app.js
 arm.js
 auroral.png
