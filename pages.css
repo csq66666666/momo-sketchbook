@@ -4,7 +4,7 @@ header a,header button{transition-property:transform,background-color,color,box-
 .github img{width:28px}
 .night .github img{filter:invert(1)}
 .github:hover{transform:rotate(-10deg) translateY(-3px)}
-@media(max-width:390px){header .contact svg{display:none}.github img{width:24px;height:24px}}
+@media(max-width:420px){header .contact svg{display:none}.github img{width:24px;height:24px}}
 #theme{width:48px;height:96px;align-self:flex-start;position:relative;touch-action:none;user-select:none;z-index:6;-webkit-tap-highlight-color:transparent}
 #theme canvas{position:absolute;width:192px;height:220px;left:50%;top:0;transform:translateX(-50%);pointer-events:none}
 #theme:focus-visible{outline:2px dashed var(--orange);border-radius:20px}
@@ -133,4 +133,58 @@ nav .open-index{display:grid;place-items:center;width:44px;min-height:44px;paddi
 @media(prefers-reduced-motion:no-preference){
  #shuffle svg{transition:transform .55s var(--spring)}
  #shuffle:hover svg{transform:rotate(160deg)}
+}
+
+/* Let links breathe, with a dedicated navigation row on compact tablets. */
+@media(min-width:961px){
+ body>header{gap:clamp(20px,2.3vw,32px)}
+ body>header nav:has(.open-index){gap:clamp(28px,3.3vw,52px);margin-right:0}
+ body>header .open-index{margin-left:0}
+}
+@media(min-width:961px) and (max-width:1100px){
+ body>header{gap:19px}
+ body>header nav:has(.open-index){gap:2.8vw}
+}
+@media(min-width:761px) and (max-width:960px){
+ body>header{flex-wrap:wrap;height:auto;gap:0 25px}
+ body>header nav:has(.open-index){order:5;width:100%;justify-content:space-between;gap:0;margin:0;padding:0 3%}
+ body>header #theme{height:76px}
+ body>header #theme canvas{width:148px;height:170px}
+}
+@media(max-width:760px){
+ body>header{row-gap:8px}
+ body>header nav{margin-bottom:8px}
+}
+.guest-invite{padding:36px 0 52px}
+.guest-invite a{display:flex;align-items:center;gap:20px;border-block:1px dashed #967a5f80;padding:20px 2%}
+.guest-invite svg{width:80px;stroke:#30251b;flex:none;transition:transform .36s var(--spring)}
+.guest-invite strong{font-size:23px}
+.guest-invite span{margin-left:auto;font-size:28px}
+.guest-invite a:hover svg{transform:rotate(-9deg) translateY(-4px)}
+.guest-invite a:hover span{color:var(--orange)}
+#desk-tools{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:82}
+#desk-toggle{display:grid;place-items:center;border:1.7px solid;width:46px;height:46px;border-radius:52% 48% 46% 54%;background:var(--paper);box-shadow:2px 3px var(--black)}
+#desk-toggle:hover,#desk-toggle[aria-expanded=true]{transform:rotate(-7deg)}
+#desk-toggle.playing svg{color:var(--orange)}
+#desk-toggle.playing .mute-mark{display:none}
+#desk-panel{position:absolute;right:0;bottom:60px;width:min(282px,90vw);padding:15px 20px;background:var(--paper);border:2px solid;border-radius:12px 6px 15px 9px;box-shadow:4px 5px var(--black);max-height:calc(100dvh - 95px);overflow:auto}
+#desk-panel:not([hidden]){animation:pop .23s var(--spring)}
+#desk-panel a,#desk-panel button,#desk-panel label{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+#desk-panel a{font-weight:bold;padding-bottom:9px;margin-bottom:8px;border-bottom:1px dashed #95775580}
+#desk-panel a:hover,#desk-panel button:hover{color:var(--orange)}
+#desk-panel input{accent-color:var(--orange);width:60%}
+#desk-panel button i{border:1.5px solid var(--black);border-radius:18px;padding:3px;width:35px}
+#desk-panel button i:after{content:"";display:block;width:12px;height:12px;background:var(--black);border-radius:50%;transition:translate .18s}
+#desk-panel button[aria-pressed=true] i{background:var(--orange)}
+#desk-panel button[aria-pressed=true] i:after{translate:14px 0;background:#211b16}
+#desk-panel output{font-size:13px}
+body:has(dialog[open]) #desk-tools{display:none}
+body>footer{padding-right:52px}
+@media(max-width:600px){
+ .guest-invite svg{width:58px}
+ .guest-invite a{gap:12px}
+ .guest-invite small{font-size:13px}
+ body>footer{flex-wrap:wrap;gap:5px 10px}
+ #desk-tools{right:9px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ #desk-toggle{width:44px;height:44px}
 }

@@ -166,6 +166,7 @@ def render():
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)
         parser.feed(read(name))
+    results.append(result("关于", "wall.html", "留言墙", "写便签、画涂鸦、听雨声", "访客 手写 环境音"))
     filters = "".join(f'<button type="button" aria-pressed="{str(group == "全部").lower()}">{group}</button>'
                       for group in ("全部", "随笔", "作品", "影像", "关于"))
     body = ('<section class="catalog"><div class="catalog-top"><h1 class="chapter">全站索引<em>Index</em></h1>'

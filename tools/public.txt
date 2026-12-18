@@ -6,6 +6,10 @@ swing.js
 assets/seaside.webp
 reading.js
 search.js
+sounds.js
+wall.html
+wall.css
+wall.js
 app.js
 arm.js
 auroral.png

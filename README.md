@@ -97,3 +97,48 @@ git diff --check
 - 检查发布目录只含本次清单和生成页，未包含 `.git`、`content/`、`drafts/`、`tools/` 或源码文档。
 - 手机验收覆盖 320px 小屏、常见竖屏和横屏。确认导航、搜索、目录和弹窗关闭按钮容易点按。输入搜索词后旋转屏幕，检查筛选结果是否保留。打开项目预览并滚动到底部，确认仍能直接关闭。
 - 触屏测试主导航横滑翻页、正文竖滑、图片灯箱内横滑换图和双指缩放，检查手势互不干扰。浏览器模拟与实体手机测试分别记录。
+## 留言墙与环境音
+
+首页底部和右下角音符都通往 [留言墙](wall.html)。文字、手绘或两者都能贴上去。手机拖动胶带，键盘聚焦便签后用方向键移动。整理、位置、本机便签和声音设置只保存在浏览器。翻纸声在翻页、查看和贴便签时播放，铅笔声配合输入和涂鸦，雨声可持续播放。三项默认关闭，均由 Web Audio 在本地合成。跨页时浏览器可能需要下一次点击才能恢复声音。
+
+### 共享留言（可选）
+
+双击 HTML 或仅部署静态包时使用本机模式。页面尝试读取同目录下的 `api/wall`，连接成功才提供提交审核功能。已有本机留言不会上传。若请求失败，检查网络和界面的模式提示。
+
+共享服务和数据库不在站点压缩包内。将仓库的 `tools/wall.py` 单独放在非公开目录，使用 Python 3.11+。下面是 Linux 部署示例，路径按实际环境调整。由独立的非特权服务用户运行，数据库目录保留在版本目录之外，权限 700，并定期备份。
+
+```sh
+cd /opt/sketchbook-service
+export WALL_DB=/var/lib/sketchbook/notes.sqlite3
+umask 077
+python3 -m venv .venv
+.venv/bin/pip install gunicorn
+.venv/bin/gunicorn --bind 127.0.0.1:8791 --workers 2 wall:app
+```
+
+由服务器的进程管理器保持运行并传入相同的 WALL_DB。仅本机测试可以改用 `python3 wall.py serve`。反向代理只开放同源的精确接口路径。以下示例用于根域，子目录部署时改外部 location 并保留内部 /api/wall。限速区域在 Nginx http 内声明，location 放在站点 HTTPS server 内。使用 CDN 时让接口绕过缓存，并按已有可信代理配置获取真实访客地址。
+
+```nginx
+limit_req_zone $binary_remote_addr zone=sketchwall:10m rate=12r/m;
+
+location = /api/wall {
+    limit_req zone=sketchwall burst=8 nodelay;
+    limit_req_status 429;
+    client_max_body_size 32k;
+    proxy_pass http://127.0.0.1:8791/api/wall;
+    proxy_cache off;
+}
+```
+
+### 审核
+
+在上述服务目录用同一个 WALL_DB 运行。审核文件含未公开内容，保存在私人目录，不能放进公开根目录、仓库或网站压缩包。用私密方式下载到本地浏览器查看文字和手绘。将示例编号 12 换成要操作的真实编号，确认内容和署名可以公开后才通过。删除不可撤销。
+
+```sh
+umask 077
+python3 wall.py review > "$HOME/sketchbook-review.html"
+python3 wall.py approve 12
+python3 wall.py delete 12
+```
+
+访客只能查看最近 60 条已通过留言，每次最多 72 字、100 笔、3000 个坐标点。待审上限为 200 条。管理员需定期清理垃圾投稿。部署回退时保留数据库，移除 API 代理后刷新即恢复本机模式。

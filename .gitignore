@@ -3,3 +3,6 @@
 __pycache__/
 .env
 .env.*
+
+*.sqlite3*
+sketchbook-review.html
