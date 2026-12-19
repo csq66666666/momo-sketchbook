@@ -6,11 +6,11 @@
  function widgets(){
   if(!loading)loading=new Promise(resolve=>{
    const script=document.createElement('script')
-   script.src='vendor/widgets.js?v=2'
+   script.src='vendor/widgets.js?v=3'
    script.onload=()=>resolve(window.sketchWidgets)
    script.onerror=()=>resolve(null)
    const load=()=>setTimeout(()=>document.head.append(script),0)
-   if(document.readyState==='complete')load()
+   if(document.readyState==='complete'||document.documentElement.dataset.skin==='liquid')load()
    else window.addEventListener('load',load,{once:true})
   })
   return loading

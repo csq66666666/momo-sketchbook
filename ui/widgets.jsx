@@ -1,3 +1,4 @@
+import {mountPanel} from './panels.jsx'
 import {sweepPage,sweepFrom} from '@/components/liquid-glass/glass-sweep'
 import {createRoot} from 'react-dom/client'
 import {createPortal} from 'react-dom'
@@ -118,4 +119,4 @@ function sweepTheme(button,liquid,change){
   colors:liquid?['#394594','#8585fa','#bfe6ff','#f3faff']:['#b24e38','#ff935d','#ffdba6','#fffaf0'],
   tune:{gather:260,snap:210,run:950,release:540}})
 }
-window.sketchWidgets={mountLens,mountSound,mountActions,sweepTheme}
+window.sketchWidgets={mountPanel,mountLens,mountSound,mountActions,sweepTheme}

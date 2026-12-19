@@ -52,12 +52,42 @@ async function run(){
   await page.waitForSelector('.particle-title')
   await switchStyle()
   for(const route of ['works','notes','media','about','garden','search','wall','note-1']){
+   await page.setViewportSize({width:1360,height:920})
    await page.goto(url(route))
+   if(route==='works'){
+    await page.click('.prism-cover[aria-label="查看光影实验室"]')
+    await page.waitForSelector('dialog[open]')
+    await page.keyboard.press('Escape')
+    await page.locator('.prism-tabs [role=radio]').last().click()
+    await page.waitForSelector('.prism-copy a[href="radio.html"]')
+    await switchStyle()
+    await page.waitForSelector('#artwork')
+    await switchStyle()
+    await page.waitForSelector('.prism-copy a[href="radio.html"]')
+   }
+   if(route==='notes'){
+    await page.waitForSelector('.prism-reader')
+    await page.hover('#notes .list a[href="note-1.html"]')
+    await page.waitForSelector('.prism-reader a[href="note-1.html"]')
+    await page.fill('.note-find input','收集星期天')
+    await page.waitForSelector('.prism-reader a[href="note-3.html"]')
+   }
+   if(route==='about'){
+    await page.locator('.prism-fold button').nth(1).click()
+    await page.waitForSelector('.prism-stack a[href*="RL-STACFORCE"]')
+   }
+   if(route==='media'||route==='note-1'){
+    const slider=page.locator('.liquid-kit [role=slider]')
+    await slider.waitFor({state:'attached'})
+    await slider.focus()
+    await page.keyboard.press('ArrowRight')
+    await page.waitForFunction(isPhoto=>document.querySelector('main').style.getPropertyValue(isPhoto?'--columns':'--reading-size')===(isPhoto?'3':'19px'),route==='media')
+   }
    assert.equal(await theme(),'liquid')
    assert(await page.isVisible('#skin-switch'))
    await page.setViewportSize({width:390,height:844})
    const w=await page.evaluate(()=>document.documentElement.scrollWidth)
-   if(w>390)console.log('overflow',route,w)
+   assert(w<=390,route+' overflow '+w)
   }
   assert.deepEqual(errors,[])
   console.log('OK: theme, lamp, reel, reload, navigation and return to ink')

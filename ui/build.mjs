@@ -27,3 +27,8 @@ const notices=['react','react-dom','scheduler','tailwindcss','@hugeicons/react',
  return name+' '+meta.version+'\n\n'+fs.readFileSync(path.join(dir,license),'utf8').trim().replace(/[ \t]+$/gm,'')
 })
 fs.writeFileSync(vendor+'widget-licenses.txt',notices.join('\n\n--------\n\n')+'\n')
+// Scope utility classes to the embedded kit. Never reset the site's native elements.
+const kit='@import "tailwindcss/theme.css";\n@import "tailwindcss/utilities.css" source(none);\n@custom-variant dark (&:where(.night, .night *));\n'+
+ ['glass-carousel','glass-accordion','glass-button','glass-tabs','glass-layer'].map(n=>'@source "'+path.relative('.',path.join(src,'components/liquid-glass',n+'.tsx')).replaceAll('\\','/')+'";').join('\n')
+const utils=execFileSync(process.execPath,['node_modules/@tailwindcss/cli/dist/index.mjs','-i','-','--minify'],{input:kit,encoding:'utf8'})
+fs.writeFileSync(vendor+'panels.css','@scope (.liquid-kit){'+utils.replace(':root,:host',':scope')+'}\n')

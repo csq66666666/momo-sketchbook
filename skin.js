@@ -61,6 +61,52 @@
   })
   stage=document.createElement('div');stage.className='studio-actions';actions.after(stage)
  }
+ const main=document.querySelector('main')
+ const nav=document.querySelector('body>header nav')
+ const active=nav?.querySelector('a.active')
+ function cap(link=active){
+  if(!nav)return
+  nav.querySelector('.cap-target')?.classList.remove('cap-target')
+  if(!isGlass()||!link){delete nav.dataset.cap;return}
+  link.classList.add('cap-target')
+  for(const [key,n] of Object.entries({x:link.offsetLeft,y:link.offsetTop,w:link.offsetWidth,h:link.offsetHeight}))
+   nav.style.setProperty('--cap-'+key,n+'px')
+  nav.dataset.cap=''
+ }
+ for(const a of nav?.querySelectorAll('a')||[]){
+  a.addEventListener('pointerenter',()=>cap(a))
+  a.addEventListener('focus',()=>cap(a))
+  a.addEventListener('blur',()=>cap())
+ }
+ nav?.addEventListener('pointerleave',()=>cap())
+ if(nav&&window.ResizeObserver)new ResizeObserver(()=>cap()).observe(nav)
+ const placement=[['works','#repos','#works'],['about','.tool-grid','.tools'],['media','.album','.media-heading'],['notes','#notes .list','#notes'],['article','.prose','.byline']].find(([,match])=>main.querySelector(match))
+ let panel,unmount,styles
+ function panels(on){
+  if(!placement||!window.CSSScopeRule)return
+  const parent=main.querySelector(placement[2])
+  if(!on){parent.classList.remove('pending-kit');unmount?.();unmount=null;panel?.remove();panel=null;return}
+  if(panel)return
+  if(placement[0]==='works'){
+   parent.classList.add('pending-kit')
+   setTimeout(()=>parent.classList.remove('pending-kit'),1500)
+  }
+  if(!styles)styles=new Promise(resolve=>{
+   const link=document.createElement('link')
+   link.rel='stylesheet';link.href='vendor/panels.css'
+   link.onload=()=>resolve(true);link.onerror=()=>resolve(false)
+   document.head.append(link)
+  })
+  Promise.all([styles,window.loadSketchWidgets()]).then(([ok,api])=>{
+   parent.classList.remove('pending-kit')
+   if(!ok||!api?.mountPanel||!isGlass()||panel)return
+   const [type,,target]=placement
+   panel=document.createElement('div')
+   panel.className='liquid-kit kit-'+type
+   main.querySelector(target).append(panel)
+   unmount=api.mountPanel(panel,main,type)
+  })
+ }
  function render(on){
   if(on)html.dataset.skin='liquid'
   else delete html.dataset.skin
@@ -68,6 +114,8 @@
   control.title=on?'切换为手绘风格':'切换为液态玻璃'
   control.setAttribute('aria-label',control.title)
   control.querySelector('span').textContent=on?'手绘':'玻璃'
+  cap()
+  panels(on)
   if(!reel)return
   if(on){
    if(art.parentNode!==shelf)shelf.append(art,discover)

@@ -145,13 +145,13 @@
    wake()
   })
   el.addEventListener('pointerenter',e=>{
-   if(hand||still.matches||e.pointerType!=='mouse')return
+   if(document.documentElement.dataset.skin==='liquid'||hand||still.matches||e.pointerType!=='mouse')return
    s.v+=clamp(e.movementX*6,90)|| (e.clientX<innerWidth/2?55:-55)
    wake()
   })
   el.addEventListener('pointerdown',e=>{
    blocked=null
-   if(still.matches||!e.isPrimary||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return
+   if(document.documentElement.dataset.skin==='liquid'||still.matches||!e.isPrimary||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey)return
    hand={s,id:e.pointerId,start:e.clientX,top:e.clientY,origin:s.x,active:false}
    el.setPointerCapture(e.pointerId)
   })
