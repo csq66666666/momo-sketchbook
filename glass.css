@@ -118,3 +118,26 @@ dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals)::backdrop{backgroun
 @media(prefers-reduced-motion:reduce){
  #desk-panel button[data-sound] i,#desk-panel button[data-sound] i:after,#desk-panel:not([hidden]),.seal-toast:not([hidden]){transition:none;animation:none}
 }
+
+/* Only the original React controls are styled here. No Tailwind reset on the sketchbook. */
+.original-lens .lens-thumb,.original-lens[data-glass-moving] [data-glass-highlight]{opacity:0}
+.original-lens button{isolation:isolate}
+.original-lens [data-glass-highlight]{position:absolute;inset:0;border-radius:999px;z-index:-1;pointer-events:none;background:#ffcf99;box-shadow:var(--depth),inset 0 0 0 1px #ff85336e}
+.night .original-lens [data-glass-highlight]{background:#814923}
+#desk-panel.sound-enhanced>button[data-sound],#desk-panel.sound-enhanced>label{display:none}
+#desk-panel .sound-switch>div{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;min-height:44px}
+#desk-panel .sound-widgets label{width:auto;min-height:0;display:block;padding:0}
+#desk-panel .sound-widgets button,#desk-panel .sound-widgets [role=switch]{position:relative;min-height:0;display:block;padding:0;margin:0;border-radius:28px;flex:none;touch-action:none;transition:none}
+.sound-widgets canvas{position:absolute;pointer-events:none;max-width:none}
+.sound-widgets .relative{position:relative}
+.sound-widgets .flex{display:flex}
+.sound-widgets .flex-col{flex-direction:column}
+.sound-widgets .justify-between{justify-content:space-between}
+.sound-widgets .items-center{align-items:center}
+.sound-widgets .flex-1{flex:1;touch-action:pan-y}
+.sound-widgets .size-px{width:1px;height:1px;pointer-events:none}
+.sound-widgets .sound-range{padding:10px 0 0}
+#desk-panel .sound-widgets input{width:1px}
+#desk-panel .sample-link{border:0;border-top:1px dashed var(--rim);margin:8px 0 0;padding:8px 0 0;font-size:14px}
+#desk-panel .sample-link span{color:var(--orange)}
+.sound-widgets .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

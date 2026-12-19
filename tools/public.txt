@@ -70,5 +70,10 @@ assets/projects/stm.jpg
 assets/notes/ai-titanium-20261217.webp
 glass.css
 glass.js
-vendor/glass-engine.js
+glass-book.html
+glass-book.css
+vendor/examples.js
+vendor/examples.css
+vendor/widgets.js
 vendor/liquid-glass-license.txt
+vendor/widget-licenses.txt

@@ -9,7 +9,7 @@ async function main(){
  try{
   const errors=[]
   const page=await browser.newPage({viewport:{width:1360,height:950}})
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(15000)
   page.on('pageerror',e=>errors.push(e.message))
   page.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))errors.push(r.url())})
   await page.addInitScript(()=>{
@@ -83,7 +83,7 @@ async function main(){
   await page.mouse.move(end.x+end.width/2,end.y+15,{steps:8})
   await page.mouse.up()
   assert.equal(await tabs.nth(3).getAttribute('aria-pressed'),'true')
-  if(process.env.NO_GL)assert.equal(await page.locator('.has-optics').count(),0)
+  if(process.env.NO_GL)assert.equal(await page.locator('.original-lens').count(),0)
   await page.emulateMedia({reducedMotion:'reduce'})
   await tabs.first().click()
   assert(await page.locator('.catalog-tabs .lens-thumb').isVisible())

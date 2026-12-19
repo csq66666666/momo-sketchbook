@@ -6,3 +6,4 @@ __pycache__/
 
 *.sqlite3*
 sketchbook-review.html
+/ui/node_modules/
