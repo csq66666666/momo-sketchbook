@@ -169,3 +169,9 @@ python3 wall.py delete 12
 右下角音符菜单的「玻璃样本册」打开 `glass-book.html`，独立展示 22 类、56 个上游演示，支持哈希深链接、切换主题和重置。演示数据仅作样例。样本册的 React 和 Tailwind 包仅在这个页面加载。网站筛选使用原版 GlassLens，音量和环境音使用 RangeSlider 与 Switch，原有静态控件保留为回退。
 
 原版来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf)，作者 Bilal Abdullah Gürşen。保留 `vendor/liquid-glass-license.txt` 和 `vendor/widget-licenses.txt`。常规发布只需要构建完毕的静态文件。更新组件时用 Node 24，在相邻的 `../liquid-glass` 放置上述提交，运行 `npm ci --prefix ui --ignore-scripts` 和 `node ui/build.mjs ../liquid-glass`。组件入口为 `ui/widgets.jsx`，演示入口为 `ui/gallery.jsx`。同步提交 vendor 产物。浏览器检查支持设置 `NO_GL=1` 验证回退路径。使用同一套 Chrome 和 playwright-core 依赖运行 `node tools/glass-test.cjs`，检查音量持久化、咖啡杯联动和样本册的分类与示例。
+
+## 手绘与液态玻璃
+
+导航栏的「玻璃 / 手绘」按钮切换整站布局，默认手绘。窄屏用叠层图标。浏览器用 csq-skin 记住选择，猫咪拉灯仍独立控制昼夜。首页玻璃版展示四张光影作品，手绘书桌移到下方。修改选图时同步维护 skin.js 中的 slides 和 lines，确认作品链接能打开 media.html 中对应的原图。
+
+保留 skin.css、skin.js、glass.js 和 vendor/widgets.js。ui/widgets.jsx 使用原版 GlassCard、GlassButton、GlassTabs、GlassCounter 和 sweepPage。缺少 WebGL2 或开启减少动态效果时允许简化过渡。新增页面沿用 templates/notes.html 的主题初始化、按钮和脚本顺序。运行 node tools/skin-test.cjs 检查主题切换、跨页记忆和画廊链接，可加 NO_GL=1 检查兼容模式。

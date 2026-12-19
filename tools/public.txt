@@ -77,3 +77,5 @@ vendor/examples.css
 vendor/widgets.js
 vendor/liquid-glass-license.txt
 vendor/widget-licenses.txt
+skin.css
+skin.js

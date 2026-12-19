@@ -31,3 +31,9 @@
 ## 玻璃样本册
 
 音符菜单中的玻璃样本册是独立静态页面，保留上游示例数据。发布使用现成的 vendor 文件，许可证一并打包。日常更新网站内容无需安装前端依赖。需要更新组件时查看 README 和 ui 目录，并运行浏览器检查。
+
+## 手绘与液态玻璃
+
+导航栏的「玻璃 / 手绘」按钮切换整站布局，默认手绘。窄屏用叠层图标。浏览器用 csq-skin 记住选择，猫咪拉灯仍独立控制昼夜。首页玻璃版展示四张光影作品，手绘书桌移到下方。修改选图时同步维护 skin.js 中的 slides 和 lines，确认作品链接能打开 media.html 中对应的原图。
+
+保留 skin.css、skin.js、glass.js 和 vendor/widgets.js。ui/widgets.jsx 使用原版 GlassCard、GlassButton、GlassTabs、GlassCounter 和 sweepPage。缺少 WebGL2 或开启减少动态效果时允许简化过渡。新增页面沿用 templates/notes.html 的主题初始化、按钮和脚本顺序。运行 node tools/skin-test.cjs 检查主题切换、跨页记忆和画廊链接，可加 NO_GL=1 检查兼容模式。

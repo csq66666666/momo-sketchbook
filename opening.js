@@ -78,5 +78,5 @@
  },{once:true})
  let seen=false
  try{seen=sessionStorage.getItem(sessionKey)==='1'}catch{}
- if(!seen&&!location.hash&&!document.body.classList.contains('turn-in'))openCover()
+ if(document.documentElement.dataset.skin!=='liquid'&&!seen&&!location.hash&&!document.body.classList.contains('turn-in'))openCover()
 })()

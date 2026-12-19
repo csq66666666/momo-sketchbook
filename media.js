@@ -33,9 +33,9 @@
  $('.prev').onclick=()=>display(index-1)
  $('.next').onclick=()=>display(index+1)
  $('.dismiss').onclick=()=>viewer.close()
- let shot=location.hash.match(/^#shot-(\d+)$/)
+ let shot=location.hash==='#photo-seaside'?['','seaside']:location.hash.match(/^#shot-(\d+)$/)
  if(shot){
-  const card=photos.find(el=>el.querySelector('img').dataset.full==='assets/auroral/'+shot[1]+'.webp')
+  const card=shot[1]==='seaside'?$('#photo-seaside'):photos.find(el=>el.querySelector('img').dataset.full==='assets/auroral/'+shot[1]+'.webp')
   if(card){
    card.focus({preventScroll:true})
    card.click()

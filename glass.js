@@ -6,7 +6,7 @@
  function widgets(){
   if(!loading)loading=new Promise(resolve=>{
    const script=document.createElement('script')
-   script.src='vendor/widgets.js'
+   script.src='vendor/widgets.js?v=2'
    script.onload=()=>resolve(window.sketchWidgets)
    script.onerror=()=>resolve(null)
    const load=()=>setTimeout(()=>document.head.append(script),0)
@@ -15,6 +15,7 @@
   })
   return loading
  }
+ window.loadSketchWidgets=widgets
  const panel=document.querySelector('#desk-panel')
  if(panel){
   const watch=new MutationObserver(()=>{
