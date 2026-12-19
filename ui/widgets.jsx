@@ -1,4 +1,4 @@
-import {mountPanel} from './panels.jsx'
+import {Studio} from './panels.jsx'
 import {sweepPage,sweepFrom} from '@/components/liquid-glass/glass-sweep'
 import {createRoot} from 'react-dom/client'
 import {createPortal} from 'react-dom'
@@ -86,14 +86,15 @@ const marks=[
 ]
 const labels=['海边','烟火','赛点','飞鸟']
 const options=labels.map((label,i)=>({label,value:String(i),icon:<svg viewBox="0 0 24 24"><path d={marks[i]}/></svg>}))
-function Exhibition({index,select,href,dock}){
+function Exhibition({index,select,href,dock,slides}){
  return <>
   <GlassButton asChild material="clear" tint={.18} size="lg" className="action-soft">
    <a href={href}>欣赏原作　↗</a>
   </GlassButton>
   <GlassButton asChild material="clear" tint={.08} size="lg" className="action-soft">
-   <a href="media.html">全部影像</a>
+   <a className="all-lights" href="#cinema">进入放映室</a>
   </GlassButton>
+  {createPortal(<Studio slides={slides} index={index} select={select}/>,document.querySelector(".room-ui"))}
   {createPortal(<>
    <GlassCard tint={.12} blur={9} className="carousel-glass" optics={{borderAlpha:.6,borderWidth:1,borderColor:'#fff'}}>
     <GlassTabs aria-label="选择光影作品" value={String(index)} onValueChange={v=>select(Number(v))}
@@ -107,10 +108,10 @@ function Exhibition({index,select,href,dock}){
   </>,dock)}
  </>
 }
-function mountActions(host,dock,select){
+function mountActions(host,dock,select,slides){
  const root=createRoot(host)
  return {
-  update(index,href){root.render(<Exhibition index={index} select={select} href={href} dock={dock}/>)},
+  update(index,href){root.render(<Exhibition slides={slides} index={index} select={select} href={href} dock={dock}/>)},
   dispose(){root.unmount()}
  }
 }
@@ -119,4 +120,4 @@ function sweepTheme(button,liquid,change){
   colors:liquid?['#394594','#8585fa','#bfe6ff','#f3faff']:['#b24e38','#ff935d','#ffdba6','#fffaf0'],
   tune:{gather:260,snap:210,run:950,release:540}})
 }
-window.sketchWidgets={mountPanel,mountLens,mountSound,mountActions,sweepTheme}
+window.sketchWidgets={mountLens,mountSound,mountActions,sweepTheme}

@@ -2,9 +2,34 @@
  const html=document.documentElement,control=document.querySelector('#skin-switch')
  const isGlass=()=>html.dataset.skin==='liquid'
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const reel=document.querySelector('.showreel'),art=document.querySelector('.art')
- const shelf=document.querySelector('.studio-desk'),discover=document.querySelector('.discover')
- const actions=document.querySelector('.hero .intro .actions')
+ const room=document.createElement('main')
+ room.id='light-room'
+ room.className='index'
+ room.innerHTML=`<section class="hero"><div class="intro"><div class="liquid-id">
+ <div class="studio-mark"><i></i>CSQ666　 /　 LIGHT STUDIES</div>
+ <h1 aria-live="polite">海边的光</h1>
+ <div class="frame-line">日落前，海风把光吹成了淡紫色。</div>
+</div>
+<div class="actions"></div></div><div class="showreel" role="region" aria-label="光影作品轮播">
+ <div class="haze" aria-hidden="true"></div>
+ <a class="frame-picture" href="media.html#photo-seaside" aria-label="查看海边的光"><img alt="海边的光"></a>
+ <div class="optical-dock"></div>
+ <div class="frame-bar">
+  <a class="frame-meta" href="media.html#photo-seaside" aria-live="polite"><span>01　/　04</span><strong>海边的光 ↗</strong></a>
+  <button aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+  <button aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+ </div>
+</div>
+</section><div class="room-ui"></div>`
+ document.querySelector('main').after(room)
+ const reel=room.querySelector('.showreel'),actions=room.querySelector('.actions')
+ room.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if(!link||link.matches(".room-samples"))return
+  e.preventDefault()
+  if(!exhibit){location.href=slides[shown][1];return}
+  room.dispatchEvent(new Event(link.matches('.all-lights')?'cinema':'enlarge'))
+ })
  const slides=[
   ['海边的光','auroral.png','photo-seaside','50% 28%','#89b6ec','#ffccdf'],
   ['烟火一瞬','assets/auroral/58.webp','shot-58','50% 36%','#7795e1','#ffa69e'],
@@ -48,7 +73,7 @@
   const [prev,next]=reel.querySelectorAll('button')
   prev.onclick=()=>frame(current-1);next.onclick=()=>frame(current+1)
   reel.addEventListener('keydown',e=>{
-   if(e.target.closest('[role=radiogroup]')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+   if(exhibit||e.target.closest('[role=radiogroup]')||!['ArrowLeft','ArrowRight'].includes(e.key))return
    e.preventDefault();frame(current+(e.key==='ArrowLeft'?-1:1))
   })
   let touch
@@ -61,52 +86,6 @@
   })
   stage=document.createElement('div');stage.className='studio-actions';actions.after(stage)
  }
- const main=document.querySelector('main')
- const nav=document.querySelector('body>header nav')
- const active=nav?.querySelector('a.active')
- function cap(link=active){
-  if(!nav)return
-  nav.querySelector('.cap-target')?.classList.remove('cap-target')
-  if(!isGlass()||!link){delete nav.dataset.cap;return}
-  link.classList.add('cap-target')
-  for(const [key,n] of Object.entries({x:link.offsetLeft,y:link.offsetTop,w:link.offsetWidth,h:link.offsetHeight}))
-   nav.style.setProperty('--cap-'+key,n+'px')
-  nav.dataset.cap=''
- }
- for(const a of nav?.querySelectorAll('a')||[]){
-  a.addEventListener('pointerenter',()=>cap(a))
-  a.addEventListener('focus',()=>cap(a))
-  a.addEventListener('blur',()=>cap())
- }
- nav?.addEventListener('pointerleave',()=>cap())
- if(nav&&window.ResizeObserver)new ResizeObserver(()=>cap()).observe(nav)
- const placement=[['works','#repos','#works'],['about','.tool-grid','.tools'],['media','.album','.media-heading'],['notes','#notes .list','#notes'],['article','.prose','.byline']].find(([,match])=>main.querySelector(match))
- let panel,unmount,styles
- function panels(on){
-  if(!placement||!window.CSSScopeRule)return
-  const parent=main.querySelector(placement[2])
-  if(!on){parent.classList.remove('pending-kit');unmount?.();unmount=null;panel?.remove();panel=null;return}
-  if(panel)return
-  if(placement[0]==='works'){
-   parent.classList.add('pending-kit')
-   setTimeout(()=>parent.classList.remove('pending-kit'),1500)
-  }
-  if(!styles)styles=new Promise(resolve=>{
-   const link=document.createElement('link')
-   link.rel='stylesheet';link.href='vendor/panels.css'
-   link.onload=()=>resolve(true);link.onerror=()=>resolve(false)
-   document.head.append(link)
-  })
-  Promise.all([styles,window.loadSketchWidgets()]).then(([ok,api])=>{
-   parent.classList.remove('pending-kit')
-   if(!ok||!api?.mountPanel||!isGlass()||panel)return
-   const [type,,target]=placement
-   panel=document.createElement('div')
-   panel.className='liquid-kit kit-'+type
-   main.querySelector(target).append(panel)
-   unmount=api.mountPanel(panel,main,type)
-  })
- }
  function render(on){
   if(on)html.dataset.skin='liquid'
   else delete html.dataset.skin
@@ -114,19 +93,17 @@
   control.title=on?'切换为手绘风格':'切换为液态玻璃'
   control.setAttribute('aria-label',control.title)
   control.querySelector('span').textContent=on?'手绘':'玻璃'
-  cap()
-  panels(on)
-  if(!reel)return
   if(on){
-   if(art.parentNode!==shelf)shelf.append(art,discover)
+   if(!document.getElementById('room-css')){const css=document.createElement('link');css.id='room-css';css.rel='stylesheet';css.href='vendor/panels.css?v=2';document.head.append(css)}
    frame(current)
    window.loadSketchWidgets().then(api=>{
-    if(!api?.mountActions||!isGlass()||exhibit)return
-    exhibit=api.mountActions(stage,reel.querySelector('.optical-dock'),frame)
+    if(!isGlass()||exhibit)return
+    if(!api?.mountActions)return
+    exhibit=api.mountActions(stage,reel.querySelector('.optical-dock'),frame,slides)
     controls()
    })
   }else{
-   if(art.parentNode===shelf){reel.after(art);shelf.before(discover)}
+   delete room.dataset.view
    exhibit?.dispose();exhibit=null
   }
  }
@@ -156,7 +133,7 @@
   }
   change()
   if(!reduce.matches){
-   document.querySelector('main').animate([{opacity:.4,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:370,easing:'cubic-bezier(.2,.75,.25,1)'})
+   document.querySelector(on?'#light-room':'main:not(#light-room)').animate([{opacity:.4,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:370,easing:'cubic-bezier(.2,.75,.25,1)'})
   }
  }
  for(const type of ['pointerenter','focus'])control.addEventListener(type,()=>window.loadSketchWidgets(),{once:true})

@@ -6,7 +6,7 @@
  function widgets(){
   if(!loading)loading=new Promise(resolve=>{
    const script=document.createElement('script')
-   script.src='vendor/widgets.js?v=3'
+   script.src='vendor/widgets.js?v=4'
    script.onload=()=>resolve(window.sketchWidgets)
    script.onerror=()=>resolve(null)
    const load=()=>setTimeout(()=>document.head.append(script),0)

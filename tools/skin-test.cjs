@@ -28,20 +28,32 @@ async function run(){
   await page.click('.frame-controls button:last-child')
   await page.waitForSelector('.studio-actions a[href$="shot-58"]')
   await page.click('.studio-actions a:first-child')
-  await page.waitForSelector('#viewer[open]')
+  await page.waitForSelector('.original-light')
   await page.keyboard.press('Escape')
   assert.equal(await theme(),'liquid')
+  await page.click('.all-lights')
+  await page.waitForSelector('.film-frame')
+  await page.locator('.room-tabs [role=radio]').last().click()
+  await page.locator('.grade input[role=slider]').first().press('ArrowRight')
+  const save=await page.locator('.grade div[role=slider]').boundingBox()
+  await page.mouse.move(save.x+22,save.y+save.height/2)
+  await page.mouse.down()
+  await page.mouse.move(save.x+save.width-5,save.y+save.height/2,{steps:12})
+  await page.mouse.up()
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('light-studies'))?.light===101)
   await page.goto(url('index'))
   await page.waitForSelector('.studio-actions a')
   assert.equal(await theme(),'liquid')
   for(const width of [1440,1100,1024,961,820,760,520,390,360,320]){
    await page.setViewportSize({width,height:844})
+   const pos=await page.locator('#skin-switch').boundingBox()
    for(const mode of ['liquid','ink']){
     const problems=await page.evaluate(()=>{
      const els=[...document.querySelectorAll('body>header>*')].map(e=>[e.className||e.id||e.tagName,e.getBoundingClientRect()])
      return els.filter(([name,r])=>r.left<0||r.right>innerWidth+1||els.some(([n,b])=>n!==name&&r.left<b.right-1&&r.right>b.left+1&&r.top<b.bottom-1&&r.bottom>b.top+1)).map(([n])=>n)
     })
-    if(problems.length)console.log(width,mode,problems)
+    assert.deepEqual(await page.locator('#skin-switch').boundingBox(),pos)
+    assert.deepEqual(problems,[],width+" "+mode+" header")
     if(width===390)await snap(mode+'-mobile')
     await switchStyle()
    }
@@ -54,40 +66,11 @@ async function run(){
   for(const route of ['works','notes','media','about','garden','search','wall','note-1']){
    await page.setViewportSize({width:1360,height:920})
    await page.goto(url(route))
-   if(route==='works'){
-    await page.click('.prism-cover[aria-label="查看光影实验室"]')
-    await page.waitForSelector('dialog[open]')
-    await page.keyboard.press('Escape')
-    await page.locator('.prism-tabs [role=radio]').last().click()
-    await page.waitForSelector('.prism-copy a[href="radio.html"]')
-    await switchStyle()
-    await page.waitForSelector('#artwork')
-    await switchStyle()
-    await page.waitForSelector('.prism-copy a[href="radio.html"]')
-   }
-   if(route==='notes'){
-    await page.waitForSelector('.prism-reader')
-    await page.hover('#notes .list a[href="note-1.html"]')
-    await page.waitForSelector('.prism-reader a[href="note-1.html"]')
-    await page.fill('.note-find input','收集星期天')
-    await page.waitForSelector('.prism-reader a[href="note-3.html"]')
-   }
-   if(route==='about'){
-    await page.locator('.prism-fold button').nth(1).click()
-    await page.waitForSelector('.prism-stack a[href*="RL-STACFORCE"]')
-   }
-   if(route==='media'||route==='note-1'){
-    const slider=page.locator('.liquid-kit [role=slider]')
-    await slider.waitFor({state:'attached'})
-    await slider.focus()
-    await page.keyboard.press('ArrowRight')
-    await page.waitForFunction(isPhoto=>document.querySelector('main').style.getPropertyValue(isPhoto?'--columns':'--reading-size')===(isPhoto?'3':'19px'),route==='media')
-   }
-   assert.equal(await theme(),'liquid')
-   assert(await page.isVisible('#skin-switch'))
-   await page.setViewportSize({width:390,height:844})
-   const w=await page.evaluate(()=>document.documentElement.scrollWidth)
-   assert(w<=390,route+' overflow '+w)
+   await page.waitForSelector('.room-tabs')
+   assert(!await page.isVisible('main:not(#light-room)'))
+   await switchStyle()
+   assert(await page.isVisible('main:not(#light-room)'))
+   await switchStyle()
   }
   assert.deepEqual(errors,[])
   console.log('OK: theme, lamp, reel, reload, navigation and return to ink')

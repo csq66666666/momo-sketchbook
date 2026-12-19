@@ -52,7 +52,7 @@ function Gallery(){
  const index=entries.indexOf(item),[name,hint]=families[item.family],Demo=demos[item.id]
  const jump=delta=>'#'+entries[(index+delta+entries.length)%entries.length].id
  return <div className="showcase">
-  <header><a href="index.html">← 回到速写簿</a><span>CSQ666　/　Material studies</span><button onClick={()=>setDark(!dark)}>{dark?'☀ 日间':'☾ 夜间'}</button></header>
+  <header><a href="index.html">← 回到首页</a><span>CSQ666　/　Material studies</span><button onClick={()=>setDark(!dark)}>{dark?'☀ 日间':'☾ 夜间'}</button></header>
   <aside><h1>玻璃样本册<span>.</span></h1><p>{groups.length} 类组件　·　{entries.length} 个示例</p>
    <nav>{groups.map((g,i)=><a key={g} href={'#'+entries.find(x=>x.family===g).id} aria-current={g===item.family?'page':undefined}><span>{number(i+1)}</span>{families[g][0]}<small>{entries.filter(x=>x.family===g).length}</small></a>)}</nav>
   </aside>

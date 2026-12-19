@@ -34,12 +34,9 @@
 
 ## 手绘与液态玻璃
 
-导航栏的「玻璃 / 手绘」按钮切换整站布局，默认手绘。窄屏用叠层图标。浏览器用 csq-skin 记住选择，猫咪拉灯仍独立控制昼夜。首页玻璃版展示四张光影作品，手绘书桌移到下方。修改选图时同步维护 skin.js 中的 slides 和 lines，确认作品链接能打开 media.html 中对应的原图。
+默认手绘。导航栏右侧的叠层按钮用全屏波纹切换，浏览器通过 csq-skin 记忆风格。玻璃模式在各内容页显示相同的独立光影空间，切回手绘即可阅读原页面。更新随笔、项目和留言时只需维护原有内容。请勿将手绘页面的栏目接在玻璃封面下方。
 
-保留 skin.css、skin.js、glass.js 和 vendor/widgets.js。ui/widgets.jsx 使用原版 GlassCard、GlassButton、GlassTabs、GlassCounter 和 sweepPage。缺少 WebGL2 或开启减少动态效果时允许简化过渡。新增页面沿用 templates/notes.html 的主题初始化、按钮和脚本顺序。运行 node tools/skin-test.cjs 检查主题切换、跨页记忆和画廊链接，可加 NO_GL=1 检查兼容模式。
-
-### 玻璃版内页
-
-作品展廊、随笔预读、正文与影像滑杆、关于页工具箱由 ui/panels.jsx 生成。内容沿用原有的项目卡片、随笔数据和工具链接，保持 .project、.portfolio、.list a[data-text]、.tool-grid 的结构即可。随笔预读配图按列表顺序循环取自光影练习。正文字号用 csq-reading-size 在浏览器保存。窄屏隐藏双栏预读和缩略图滑杆。
-
-改组件后运行 node ui/build.mjs，同时提交 vendor/widgets.js 和 vendor/panels.css。发布按 tools/public.txt 打包，确保静态资源同源可读。直接用 file 协议打开时展廊边缘采用渐隐，HTTP 服务下可用 WebGL2 显示弧面折射。检查展廊请在浏览器打开 works.html 并切换到玻璃主题，测试左右拖动、分类、原图及 GitHub 链接。
+- 封面选图和文案放在 skin.js 的 slides 和 lines。当前四幅图的图标、标签和计数位于 ui/widgets.jsx。
+- 放映室和调光台由 ui/panels.jsx 提供，放映顺序由 order 管理。滑动保存后亮度、饱和度、间隔和轮播开关写入本机 light-studies。调光台可打开独立样本册。
+- 修改组件后执行 node ui/build.mjs，并提交 vendor 产物。发布使用 tools/public.txt。直接打开 HTML 时放映室采用边缘渐隐，HTTP 下可使用 WebGL2 弧面折射。浏览器不支持波纹时回退到简单切换。
+- 用 node tools/skin-test.cjs 检查按钮位置、原图、展廊、滑动保存和跨页切换。可加 NO_GL=1 测试兼容模式。
