@@ -161,3 +161,9 @@ python3 wall.py delete 12
 ## 可选的浏览器回归检查
 
 本机装有 Google Chrome、Node.js 和可解析的 `playwright-core` 时，构建后从仓库根目录执行 `node tools/smoke.cjs`。需要时可在仓库外安装该依赖，并将 `NODE_PATH` 指向对应的 `node_modules`。测试使用临时浏览器环境，覆盖印章、双击小猫、推荐跳转、搜索、主题和天气。设置环境变量 `SCREENSHOTS=1` 可在 `dist/` 保存检查截图，截图不会打入发布包。
+
+## 液态玻璃控件
+
+影像、花园、索引、小猫向导和天气选择器支持点击、拖动与左右键。`glass.js` 负责原生页面适配，`glass.css` 提供磨砂弹窗、控件样式和无 WebGL2 时的选中态。减少动态效果时直接显示选中项。引擎只在需要透镜时加载。作品卡片和纸张保持手绘样式。
+
+`vendor/glass-engine.js` 来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf) 的 `src/components/liquid-glass/engine.ts`，作者 Bilal Abdullah Gürşen。发布时保留 `vendor/liquid-glass-license.txt`。生成的脚本已提交，常规构建和部署不需要 Node 或上游仓库。更新引擎时用 Node 24 运行 `node tools/glass-engine.cjs ../liquid-glass`，检查版本和许可后重新测试。浏览器检查支持设置 `NO_GL=1` 测试降级路径。
