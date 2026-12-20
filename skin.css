@@ -1,19 +1,14 @@
 .liquid-id,.showreel,.studio-desk,.studio-actions{display:none}
-#skin-switch{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:24px;border:1.5px solid currentColor;font-size:14px;font-weight:700;white-space:nowrap;flex:none}
-#skin-switch svg{width:19px}
-#skin-switch:hover{color:var(--orange);transform:translateY(-2px)}
 @media(min-width:961px){
  body>header:has(#skin-switch){gap:clamp(10px,1.45vw,22px)}
  body>header:has(#skin-switch) nav:has(.open-index){gap:clamp(16px,2.1vw,36px)}
 }
 @media(max-width:560px){
  body>header:has(#skin-switch){column-gap:6px}
- #skin-switch{padding:8px;font-size:12px;gap:4px}
  body>header:has(#skin-switch) .logo{font-size:26px;gap:2px}
  body>header:has(#skin-switch) .logo svg{width:32px;margin-right:3px}
  body>header:has(#skin-switch) .contact{padding:7px 9px;font-size:13px}
 }
-@media(max-width:399px){#skin-switch span{display:none}#skin-switch{width:34px;height:34px}body>header:has(#skin-switch) .contact svg{display:none}}
 @media(max-width:360px){body>header:has(#skin-switch) .logo svg{display:none}}
 [data-skin=liquid] .hero :is(.hello,.particle-title,.river-lights,.skyline),[data-skin=liquid] .hero .intro>p,[data-skin=liquid] .index .hero:before,[data-skin=liquid] .index .hero:after{display:none}
 [data-skin=liquid] body:has(.index)>header{z-index:5}
@@ -74,16 +69,13 @@
  box-shadow:inset 0 1px 1px #fffc,inset 1px 0 1px #fff6,inset 0 -1px 2px #fff7,0 6px 18px #17264a2a
 }
 #light-room{display:none}
-body>header #skin-switch{position:absolute;top:33px;right:0;width:88px;height:44px;transform:none;z-index:8}
-body>header #skin-switch:hover{transform:none}
-body>header:has(#skin-switch)>.contact{margin-right:104px}
 html[data-skin=liquid] body{background:#192138;color:white;--orange:#b8d9ff}
-html[data-skin=liquid] body>:is(main:not(#light-room),footer,#desk-tools),html[data-skin=liquid] body>header>:not(.logo,#skin-switch,#theme,#gemini-switch),html[data-skin=liquid] body:after{display:none!important}
+html[data-skin=liquid] body>:is(main:not(#light-room),footer,#desk-tools),html[data-skin=liquid] body>header>:not(.logo,#skin-picker,#theme),html[data-skin=liquid] body:after{display:none!important}
 [data-skin=liquid] body>header{height:110px;min-height:0;padding:0;position:relative;pointer-events:none}
 [data-skin=liquid] body>header .logo{font:700 24px Arial;letter-spacing:-1px;color:white;transform:none}
 [data-skin=liquid] body>header .logo svg{display:none}
 [data-skin=liquid] body>header .logo span{color:#c5dcff}
-[data-skin=liquid] body>header :is(#skin-switch,#theme),.room-tabs,.grade,.film-frame span,.original-light button{
+[data-skin=liquid] body>header #theme,.room-tabs,.grade,.film-frame span,.original-light button{
  background:linear-gradient(135deg,#fff2,#fff1),#10193240;border:1px solid #fffa;border-radius:40px;color:white;backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 2px #fffa,0 6px 22px #16264922;pointer-events:auto
 }
 [data-skin=liquid] body>header #theme{position:absolute;right:102px;top:33px;width:44px;height:44px;font-size:24px}
@@ -115,11 +107,8 @@ body:has(.original-light)>header{visibility:hidden}
  @keyframes room-in{from{opacity:0;scale:.975}}
 }
 @media(max-width:1100px){
- body>header #skin-switch{width:76px;padding:6px}
- body>header:has(#skin-switch)>.contact{margin-right:86px}
 }
 @media(max-width:960px){
- body>header #skin-switch{top:17px}
  [data-skin=liquid] body>header #theme{top:17px;right:86px}
  [data-skin=liquid] body>header{height:76px}
  .room-tabs{top:84px}
@@ -145,9 +134,6 @@ body:has(.original-light)>header{visibility:hidden}
  .grade{padding:20px;gap:15px}
 }
 @media(max-width:560px){
- body>header #skin-switch{width:38px;height:38px;top:18px}
- body>header #skin-switch span{display:none}
- body>header:has(#skin-switch)>.contact{margin-right:44px}
  [data-skin=liquid] body>header #theme{right:49px;top:18px;width:38px;height:38px}
 }
 
@@ -168,70 +154,92 @@ html{scrollbar-gutter:stable}
  html:not([data-skin]) body>header:has(#skin-switch) .contact{padding-inline:5px}
 }
 
-/* Gemini Liquid Glass mode & independent switch button */
+/* Gemini Liquid Glass mode */
 #gemini-root{display:none}
-#gemini-switch{
- display:inline-flex;align-items:center;justify-content:center;gap:6px;
- border-radius:24px;border:1.5px solid currentColor;padding:0 13px;
- font:700 14px/1 "Microsoft YaHei","Segoe UI",sans-serif;
- background:var(--paper);color:var(--black);white-space:nowrap;cursor:pointer;
- transition:color .2s,border-color .2s,box-shadow .2s,transform .2s
-}
-#gemini-switch svg{width:15px;height:15px;fill:currentColor;stroke:none;color:#0071e3;flex:none;transition:transform .35s ease}
-#gemini-switch:hover{color:#0071e3;border-color:#0071e3;box-shadow:0 4px 16px #0071e326}
-#gemini-switch:hover svg{transform:rotate(90deg) scale(1.08)}
-.night #gemini-switch svg{color:#60a5fa}
-.night #gemini-switch:hover{color:#93c5fd;border-color:#60a5fa}
-[data-skin=liquid] #gemini-switch{
- background:linear-gradient(135deg,#fff2,#fff1),#10193240;border:1px solid #fffa;border-radius:40px;
- color:white;backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 2px #fffa,0 6px 22px #16264922
-}
-[data-skin=liquid] #gemini-switch svg{color:#c4b5fd}
-[data-skin=liquid] #gemini-switch:hover{border-color:#fff;box-shadow:inset 0 1px 2px #fff,0 6px 24px #7c3aed55}
-body>header #gemini-switch{
- position:absolute;top:33px;right:97px;height:44px;width:104px;z-index:9;pointer-events:auto
-}
-#gemini-switch svg{width:19px;height:19px;color:#6574eb;filter:drop-shadow(0 1px 4px #8b68ff55)}
-#gemini-switch:active{scale:.95}
-#gemini-switch:focus-visible{outline:3px solid #718aff;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){
- #gemini-switch[aria-busy=true] svg{animation:gemini-pulse .85s ease-in-out infinite alternate}
- @keyframes gemini-pulse{to{rotate:90deg;scale:.68;opacity:.65}}
-}
-body>header:has(#gemini-switch)>.contact{margin-right:214px}
-[data-skin=liquid] body>header #theme{right:211px}
-@media(max-width:1219px){
- body>header #gemini-switch{width:44px;padding:0}
- #gemini-switch span{display:none}
- body>header:has(#gemini-switch)>.contact{margin-right:151px}
- [data-skin=liquid] body>header #theme{right:150px}
-}
-@media(max-width:1100px){
- body>header #gemini-switch{right:84px}
- body>header:has(#gemini-switch)>.contact{margin-right:137px}
- [data-skin=liquid] body>header #theme{right:136px}
-}
-@media(max-width:960px){
- body>header #gemini-switch{top:17px}
-}
-@media(max-width:560px){
- body>header #gemini-switch{top:18px;right:44px;height:38px;width:38px}
- body>header:has(#gemini-switch)>.contact{margin-right:88px}
- [data-skin=liquid] body>header #theme{right:88px}
-}
-@media(max-width:440px){
- html:not([data-skin]) body>header:has(#gemini-switch) .contact{font-size:0;gap:0;padding:0;width:34px;min-width:34px;justify-content:center}
- html:not([data-skin]) body>header:has(#gemini-switch) .contact svg{display:block;width:18px}
- html:not([data-skin]) body>header:has(#gemini-switch) .logo svg{display:none}
-}
 html[data-skin=gemini]{background:#fbfbfc}
 html[data-skin=gemini][data-theme=dark]{background:#08090c}
 html[data-skin=gemini] body{width:100%;max-width:none;margin:0}
 html[data-skin=gemini] #gemini-root{display:block;width:100%;min-height:100svh}
 html[data-skin=gemini] body>:is(header,main:not(#gemini-root),footer,dialog#cover,#desk-tools,#cursor,#light-room,#gemini-switch,.skyscape,.reading-progress),
 html[data-skin=gemini] body:after{display:none!important}
-@media(max-width:360px){
- html:not([data-skin]) body>header:has(#gemini-switch) .logo{font-size:17px}
- html:not([data-skin]) body>header:has(#gemini-switch) :is(.github,#theme){min-width:30px;width:32px}
- html:not([data-skin]) body>header:has(#gemini-switch) .contact{min-width:30px;width:30px}
+
+body>header>#skin-switch{display:none}
+/* One segmented control travels with the active header. */
+:root{--picker-width:214px;--picker-height:44px;--picker-top:33px;--picker-gap:14px;--picker-edge:max(7%,calc(50% - 595px))}
+#skin-picker{
+ --cap:#fff;--active:#172643;--track:#17223c57;--rim:#ffffff80;
+ position:absolute;top:var(--picker-top);right:0;z-index:41;pointer-events:auto;
+ box-sizing:border-box;width:var(--picker-width);height:var(--picker-height);
+ display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;
+ padding:4px;border-radius:50px;border:1px solid var(--rim);
+ color:#fff;background:linear-gradient(145deg,#fff2,transparent),var(--track);
+ backdrop-filter:blur(22px) saturate(155%);box-shadow:inset 0 1px 1px #fffa,0 5px 18px #11264318;
+ isolation:isolate
+}
+#skin-picker:before{
+ content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);
+ transform:translateX(calc(var(--slot)*100%));border-radius:inherit;background:var(--cap);
+ box-shadow:0 2px 7px #12213b21,inset 0 1px 1px #fff6;z-index:-1
+}
+#skin-picker button{
+ position:relative;display:flex;justify-content:center;align-items:center;min-width:0;
+ border:0;background:none;color:inherit;padding:0;opacity:.88;border-radius:30px;
+ font:600 13px/1 "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap
+}
+#skin-picker button[aria-pressed=true]{color:var(--active);opacity:1}
+#skin-picker button[aria-pressed=false]:hover{background:#ffffff26;opacity:1}
+#skin-picker button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#skin-picker svg{display:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+#skin-picker #gemini-switch svg{fill:currentColor;stroke-width:1}
+html:not([data-skin]) #skin-picker{color:var(--black);--track:var(--paper);--rim:var(--black);--cap:var(--black);--active:var(--paper);border-width:1.6px;background:var(--track);box-shadow:none}
+html:not([data-skin]) #skin-picker button[aria-pressed=false]:hover{color:var(--orange)}
+body>header:has(#skin-picker)>.contact{margin-right:calc(var(--picker-width) + var(--picker-gap))}
+[data-skin=liquid] body>header #theme{right:calc(var(--picker-width) + var(--picker-gap))}
+[data-skin=gemini] #skin-picker{position:fixed;right:var(--picker-edge)}
+html #gemini-root #g-top header>div:nth-child(2){width:min(86%,1190px);height:110px;padding-inline:0}
+#gemini-root .gemini-tools{margin-right:calc(var(--picker-width) + var(--picker-gap))}
+[data-skin=gemini] body:has(header.border-rail) #skin-picker{--track:var(--surface);--rim:var(--border-strong);color:var(--foreground);--cap:var(--foreground);--active:var(--background)}
+body:has([aria-modal=true]:not([hidden])) #skin-picker{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #skin-picker:before{transition:transform .42s cubic-bezier(.2,.86,.23,1.12)}
+ #skin-picker button{transition:color .25s,opacity .2s,scale .2s,background .2s}
+ #skin-picker button:active{scale:.9}
+ #skin-picker button[aria-busy=true]{animation:picker-pulse .7s ease-in-out infinite alternate}
+ @keyframes picker-pulse{to{opacity:.45}}
+}
+@media(max-width:1219px){
+ :root{--picker-width:124px;--picker-gap:10px}
+ #skin-picker button span{display:none}
+ #skin-picker svg{display:block}
+ #gemini-root header nav button{padding-inline:10px}
+}
+@media(max-width:960px){
+ :root{--picker-top:17px}
+ html #gemini-root #g-top header>div:nth-child(2){height:78px}
+ #gemini-root header nav button{padding-inline:7px}
+}
+@media(max-width:950px){
+ :root{--picker-edge:5%}
+ html #gemini-root #g-top header>div:nth-child(2){width:90%}
+}
+@media(max-width:560px){
+ :root{--picker-height:38px;--picker-width:108px;--picker-top:18px;--picker-gap:6px}
+ html #gemini-root #g-top header>div:nth-child(2){height:74px}
+ html #gemini-root #g-top header>div:nth-child(2)>button>span:first-child{font-size:17px}
+ html:not([data-skin]) body>header:has(#skin-picker) .contact{font-size:0;gap:0;padding:0;min-width:30px;width:34px;justify-content:center}
+ html:not([data-skin]) body>header:has(#skin-picker) .contact svg{display:block;width:18px}
+ html:not([data-skin]) body>header:has(#skin-picker) .logo svg{display:none}
+}
+@media(max-width:420px){
+ html:not([data-skin]) body>header:has(#skin-picker){column-gap:2px}
+ html:not([data-skin]) body>header:has(#skin-picker) .logo{font-size:18px}
+ html:not([data-skin]) body>header:has(#skin-picker) :is(.github,#theme){min-width:30px;width:32px}
+}
+
+@media(min-width:961px) and (max-width:1120px){
+ html:not([data-skin]) body>header:has(#skin-picker){gap:9px}
+ html:not([data-skin]) body>header nav:has(.open-index){gap:14px;margin-right:0}
+ html:not([data-skin]) body>header :is(.contact,nav a){white-space:nowrap;font-size:15px}
+ html:not([data-skin]) body>header .contact{padding-inline:15px}
+ html:not([data-skin]) body>header .logo{font-size:28px}
 }

@@ -181,4 +181,4 @@ python3 wall.py delete 12
 
 ### Gemini 版
 
-顶部星形按钮打开独立的 Gemini 版，窄屏只显示图标。可用 ?skin=gemini、?skin=liquid 或 ?skin=ink 直接预览。Gemini 版展示的项目、画廊和随笔摘录由 ui/gemini.jsx 单独维护，更新内容时需要同步检查。调整样式编辑 ui/gemini-theme.css，再执行 node ui/build.mjs。发布时同时更新 vendor/gemini.js 和 vendor/gemini.css。
+三种主题共用顶部的手绘、光影、Gemini 切换条。窄屏按同一顺序显示画笔、图层和星芒图标。可用 ?skin=gemini、?skin=liquid 或 ?skin=ink 直接预览。Gemini 版展示的项目、画廊和随笔摘录由 ui/gemini.jsx 单独维护，更新内容时需要同步检查。调整样式编辑 ui/gemini-theme.css，再执行 node ui/build.mjs。发布时同时更新 vendor/gemini.js 和 vendor/gemini.css。

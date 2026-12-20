@@ -568,47 +568,7 @@ function SiteHeader({ theme, onToggleTheme, onJump, onExitSkin }) {
         </div>
 
         {/* Right Utility Bar */}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <div
-            role="group"
-            aria-label="切换网站风格"
-            className={cx(
-              'flex shrink-0 items-center rounded-full border p-0.5 text-caption whitespace-nowrap backdrop-blur-xl transition-colors duration-300',
-              overHero ? 'border-white/25 bg-black/25' : 'border-border bg-surface/80',
-            )}
-          >
-            <button
-              type="button"
-              onClick={(e) => onExitSkin('ink', e.currentTarget)}
-              className={cx(
-                'press shrink-0 rounded-full px-2.5 py-1 font-medium',
-                overHero ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-              )}
-              title="切换至手绘速写簿"
-            >
-              手绘
-            </button>
-            <button
-              type="button"
-              onClick={(e) => onExitSkin('liquid', e.currentTarget)}
-              className={cx(
-                'press hidden shrink-0 rounded-full px-2.5 py-1 font-medium sm:inline-flex',
-                overHero ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-              )}
-              title="切换至光影展厅"
-            >
-              光影
-            </button>
-            <span
-              className={cx(
-                'inline-flex shrink-0 items-center rounded-full px-2.5 py-1 font-medium',
-                overHero ? 'bg-white text-neutral-950' : 'bg-foreground text-background',
-              )}
-            >
-              Gemini
-            </span>
-          </div>
-
+        <div className="gemini-tools ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <a
             href="https://github.com/csq66666666"
             target="_blank"
@@ -674,28 +634,6 @@ function SiteHeader({ theme, onToggleTheme, onJump, onExitSkin }) {
               ))}
             </div>
             <div className="mt-1 flex items-center justify-between border-t border-border pt-3">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    setMobileOpen(false)
-                    onExitSkin('ink', e.currentTarget)
-                  }}
-                  className="press rounded-full border border-border px-3 py-1 text-caption"
-                >
-                  切回手绘风
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    setMobileOpen(false)
-                    onExitSkin('liquid', e.currentTarget)
-                  }}
-                  className="press rounded-full border border-border px-3 py-1 text-caption"
-                >
-                  原光影展厅
-                </button>
-              </div>
               <a
                 href="https://github.com/csq66666666"
                 target="_blank"
@@ -1307,6 +1245,7 @@ function GeminiSite({ onRequestSkinChange }) {
               <GlassCarousel
                 key={`${showPhoto}-${showVector}-${intervalSec}-${autoLoop}`}
                 aria-label="CSQ666 光影画廊"
+                dragFree={window.matchMedia("(prefers-reduced-motion: reduce)").matches}
                 interval={Number(intervalSec) * 1000}
                 defaultPage={Math.min(2,filteredGallery.length)||1}
                 slideSize="min(76cqw, 360px)"

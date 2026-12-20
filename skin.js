@@ -36,14 +36,28 @@
  geminiRoot.id='gemini-root'
  room.after(geminiRoot)
 
- const geminiBtn=document.createElement('button')
- geminiBtn.id='gemini-switch'
- geminiBtn.type='button'
- geminiBtn.title='切换为 Gemini 液态玻璃风格'
- geminiBtn.setAttribute('aria-label','切换为 Gemini 液态玻璃风格')
- geminiBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12.7 7.4 16.6 11.3 22.5 12C16.6 12.7 12.7 16.6 12 22.5C11.3 16.6 7.4 12.7 1.5 12C7.4 11.3 11.3 7.4 12 1.5Z"/></svg><span>Gemini</span>'
- control.before(geminiBtn)
-
+ const picker=document.createElement('div')
+ picker.id='skin-picker'
+ picker.setAttribute('role','group')
+ picker.setAttribute('aria-label','切换网站风格')
+ const styles=[
+  ['ink','手绘','M14 6l4 4M4 20l5-1L21 7a2.83 2.83 0 0 0-4-4L5 15zM5 15l4 4'],
+  ['liquid','光影','M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5'],
+  ['gemini','Gemini','M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z']
+ ]
+ for(const [mode,name,path] of styles){
+  const button=document.createElement('button')
+  button.type='button'
+  button.id={ink:'ink-switch',liquid:'skin-switch',gemini:'gemini-switch'}[mode]
+  button.dataset.mode=mode
+  button.title=name
+  button.setAttribute('aria-label',name)
+  button.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg><span>${name}</span>`
+  button.onclick=()=>switchToMode(mode,button)
+  picker.append(button)
+ }
+ control.replaceWith(picker)
+ const geminiBtn=picker.lastElementChild
  const reel=room.querySelector('.showreel'),actions=room.querySelector('.actions')
  room.addEventListener('click',e=>{
   const link=e.target.closest('a')
@@ -146,7 +160,7 @@
    const jsReady=new Promise(resolve=>{
     if(window.geminiGlass)return resolve(window.geminiGlass)
     const s=document.createElement('script')
-    s.src='vendor/gemini.js?v=5'
+    s.src='vendor/gemini.js?v=6'
     s.onload=()=>resolve(window.geminiGlass||null)
     s.onerror=()=>resolve(null)
     document.head.append(s)
@@ -172,6 +186,15 @@
   geminiBtn.focus()
  }
  function renderMode(mode){
+  for(const button of picker.children)button.setAttribute('aria-pressed',String(mode===button.dataset.mode))
+  picker.style.setProperty('--slot',styles.findIndex(([key])=>mode===key))
+  const parent=mode==='gemini'?document.body:document.querySelector('body>header')
+  if(picker.parentElement!==parent){
+   const focus=picker.contains(document.activeElement)
+   parent.append(picker)
+   if(focus)picker.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
+
   if(mode==='gemini'){
    const cover=document.querySelector('#cover')
    if(cover?.open)cover.close()
@@ -179,7 +202,6 @@
    delete room.dataset.view
    exhibit?.dispose();exhibit=null
    html.dataset.skin='gemini'
-   geminiBtn.setAttribute('aria-pressed','true')
    const css=ensureGeminiCss(true)
    css.media='all'
    setInkStylesDisabled(true)
@@ -200,15 +222,11 @@
   const gCss=document.getElementById('gemini-css')
   if(gCss)gCss.media='not all'
   setInkStylesDisabled(false)
-  geminiBtn.setAttribute('aria-pressed','false')
+
 
   const on=mode==='liquid'
   if(on)html.dataset.skin='liquid'
   else delete html.dataset.skin
-  control.setAttribute('aria-pressed',String(on))
-  control.title=on?'切换为手绘风格':'切换为液态玻璃'
-  control.setAttribute('aria-label',control.title)
-  control.querySelector('span').textContent=on?'手绘':'玻璃'
   if(on){
    if(!document.getElementById('room-css')){const css=document.createElement('link');css.id='room-css';css.rel='stylesheet';css.href='vendor/panels.css?v=2';document.head.append(css)}
    frame(current)
@@ -225,39 +243,6 @@
  }
 
  let switching=false
- async function switchStyle(){
-  if(currentSkin()==='gemini'){
-   return switchToMode('ink',control)
-  }
-  if(switching)return
-  switching=true
-  const on=!isGlass()
-  const nextMode=on?'liquid':'ink'
-  const top=window.scrollY<100?0:window.scrollY
-  let applied=false
-  function change(){
-   if(applied)return
-   applied=true
-   switching=false
-   remember(nextMode)
-   renderMode(nextMode)
-   window.scrollTo({top,behavior:'instant'})
-  }
-  if(!reduce.matches&&document.startViewTransition){
-   const api=await Promise.race([window.loadSketchWidgets(),new Promise(resolve=>setTimeout(resolve,160))])
-   try{
-    if(api?.sweepTheme?.(control,on,change)){
-     setTimeout(change,1600)
-     return
-    }
-   }catch{}
-  }
-  change()
-  if(!reduce.matches){
-   document.querySelector(on?'#light-room':'main:not(#light-room):not(#gemini-root)').animate([{opacity:.4,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:370,easing:'cubic-bezier(.2,.75,.25,1)'})
-  }
- }
-
  async function switchToMode(targetMode,triggerEl=geminiBtn){
   if(switching||currentSkin()===targetMode)return
   switching=true
@@ -282,9 +267,10 @@
    window.scrollTo({top:0,behavior:'instant'})
   }
   if(!reduce.matches&&document.startViewTransition){
-   const api=await loadGemini(false)
+   const useGemini=currentSkin()==='gemini'||targetMode==='gemini'
+   const api=await (useGemini?loadGemini(false):window.loadSketchWidgets())
    try{
-    if(api?.sweepToSkin?.(triggerEl,targetMode,Promise.resolve(),change)){
+    if(useGemini?api?.sweepToSkin?.(triggerEl,targetMode,Promise.resolve(),change):api?.sweepTheme?.(triggerEl,targetMode==='liquid',change)){
      setTimeout(change,1800)
      return
     }
@@ -299,11 +285,10 @@
  }
 
  for(const type of ['pointerenter','focus']){
-  control.addEventListener(type,()=>window.loadSketchWidgets(),{once:true})
+  picker.addEventListener(type,()=>window.loadSketchWidgets(),{once:true})
   geminiBtn.addEventListener(type,()=>loadGemini(false),{once:true})
  }
- control.onclick=switchStyle
- geminiBtn.onclick=()=>switchToMode('gemini',geminiBtn)
+
  renderMode(currentSkin())
 
  function sync(){
