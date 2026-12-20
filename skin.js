@@ -126,7 +126,7 @@
    css.id='gemini-css'
    css.rel='stylesheet'
    css.media=activeNow?'all':'not all'
-   css.href='vendor/gemini.css?v=4'
+   css.href='vendor/gemini.css?v=5'
    document.head.append(css)
   }else if(activeNow){
    css.media='all'
@@ -146,7 +146,7 @@
    const jsReady=new Promise(resolve=>{
     if(window.geminiGlass)return resolve(window.geminiGlass)
     const s=document.createElement('script')
-    s.src='vendor/gemini.js?v=4'
+    s.src='vendor/gemini.js?v=5'
     s.onload=()=>resolve(window.geminiGlass||null)
     s.onerror=()=>resolve(null)
     document.head.append(s)

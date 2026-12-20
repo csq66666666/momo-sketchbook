@@ -986,6 +986,7 @@ function GeminiSite({ onRequestSkinChange }) {
       <main>
         {/* ── 1. Full-Bleed 100svh Immersive Wallpaper Hero ── */}
         <section className="gemini-hero relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-neutral-950 text-white">
+          <div className="ambient-print" style={{backgroundImage:`url("${activeWall.src}")`}} />
           {/* Edge-to-edge crossfading high-res wallpapers */}
           {heroWallpapers.map((wall) => (
             <img
@@ -1008,35 +1009,15 @@ function GeminiSite({ onRequestSkinChange }) {
           />
 
           {/* Floating Editorial Content & Real WebGL2 Glass Controls over Live Wallpaper */}
-          <div className="relative z-10 mx-auto flex h-full w-[calc(100%-2rem)] max-w-[1320px] flex-col justify-end px-2 pt-24 pb-8 sm:w-[calc(100%-3rem)] sm:px-6 sm:pb-12">
+          <div className="cover-grid relative z-10 mx-auto flex h-full w-[calc(100%-2rem)] max-w-[1320px] flex-col justify-end px-2 pt-24 pb-8 sm:w-[calc(100%-3rem)] sm:px-6 sm:pb-12">
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
               {/* Left: Editorial Title + Slide-to-Confirm refracting real wallpaper */}
               <div className="max-w-xl">
-                <div className="gemini-place editorial-enter mb-4 flex items-center gap-3" style={{ '--d': '0.1s' }}>
-                  <span className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-black/35 py-1 text-xs text-white backdrop-blur-xl">
-                    <i aria-hidden="true" className="size-1.5 rounded-full bg-sky-300"/>重庆
-                  </span>
-                  <span className="font-mono text-caption tracking-wider text-white/80 uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.4)]">
-                    {activeWall.index} / {activeWall.title}
-                  </span>
-                </div>
-
-                <h1
-                  className="editorial-enter font-display text-[38px] leading-[1.06] font-semibold tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:text-[clamp(46px,5.2vw,72px)]"
-                  style={{ '--d': '0.2s' }}
-                >
-                  让机器动起来，
-                  <br />
-                  也把光留下来。
-                </h1>
-
-                <p
-                  className="editorial-enter mt-4 max-w-[42ch] text-lead leading-relaxed text-white/88 drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
-                  style={{ '--d': '0.32s', '--rise': '12px' }}
-                >
-                  我是陈世权，在重庆做机器人运动控制与强化学习，也用图像记录光影。
+                <div className="editorial-enter edition-line"><i/> CHONGQING　/　重庆</div>
+                <h1 className="editorial-enter signature" style={{ '--d': '0.12s' }}>CSQ<em>666</em></h1>
+                <p className="editorial-enter intro-line" style={{ '--d': '0.25s' }}>
+                  我是陈世权，在重庆研究机器人运动控制。<br/>工作之外，用图像记录光与影。
                 </p>
-
                 <div ref={heroSlideRef} className="editorial-enter mt-7 flex w-full max-w-sm" style={{ '--d': '0.44s', '--rise': '10px' }}>
                   <div data-sweep-keep="" className="-mx-12 -mt-6 -mb-16 box-content w-full rounded-[72px] px-12 pt-6 pb-16">
                     <GlassSlideToConfirm
@@ -1054,46 +1035,26 @@ function GeminiSite({ onRequestSkinChange }) {
 
               {/* Right: Live Wallpaper Switcher GlassTabs + Caption GlassCard */}
               <div className="wall-picker editorial-enter flex flex-col items-start gap-3 lg:items-end" style={{ '--d': '0.52s', '--rise': '12px' }}>
-                <GlassCard className="hidden max-w-xs p-4 text-white sm:block">
-                  <p className="font-mono text-micro tracking-wider text-white/75 uppercase">{activeWall.meta}</p>
-                  <p className="mt-1 text-body-sm leading-relaxed text-white/95">{activeWall.caption}</p>
-                </GlassCard>
-
-                <div className="flex max-w-full flex-wrap items-center gap-2.5">
-                  <div className="max-w-full overflow-x-auto pb-0.5">
-                    <GlassTabs
-                      aria-label="切换全屏壁纸"
-                      value={heroWallId}
-                      onValueChange={setHeroWallId}
-                      options={heroWallpapers.map((w) => ({
-                        value: w.id,
-                        label: w.title.slice(0, 2),
-                      }))}
-                    />
-                  </div>
-                  <GlassButton size="md" onClick={() => setPreviewArt(activeWall)}>
-                    原图 ↗
-                  </GlassButton>
+                <div className="print-label" key={activeWall.id}>
+                  <span>{activeWall.index} / {String(heroWallpapers.length).padStart(2,'0')}</span>
+                  <strong>{activeWall.title}</strong>
+                  <GlassButton size="sm" aria-label="查看原图" onClick={()=>setPreviewArt(activeWall)}>↗</GlassButton>
                 </div>
+                <GlassTabs aria-label="切换全屏壁纸" value={heroWallId} onValueChange={setHeroWallId}
+                  options={heroWallpapers.map(w=>({value:w.id,label:<img draggable="false" src={w.src} alt={w.title}/>}))}/>
               </div>
             </div>
           </div>
         </section>
 
         {/* ── 2. Quiet Full-Site Search (GlassSearch) ── */}
-        <FrameSection inner="px-5 py-16 sm:px-10 sm:py-22">
-          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-            <p className="font-mono text-caption tracking-wider text-faint uppercase">INDEX</p>
-            <h2 className="mt-2 font-display text-[26px] leading-tight font-semibold tracking-[-0.02em] text-foreground sm:text-[34px]">
-              全站检索
-            </h2>
-            <p className="mt-2 text-body-sm text-muted-foreground">
-              直接搜开源项目、随笔文章、光影作品，或执行快捷操作。
-            </p>
-            <div className="mt-8 w-full max-w-md">
+        <FrameSection id="g-find" inner="px-5 sm:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="index-line">作品集 <span> / </span> Portfolio</p>
+            <div className="w-full max-w-md">
               <GlassSearch
                 label="搜索全站内容"
-                placeholder="搜机械臂、不倒翁、Gemini、海边…"
+                placeholder="搜索项目、影像和随笔"
                 layers={searchLayers}
                 limit={4}
                 className="w-full"
@@ -1109,7 +1070,7 @@ function GeminiSite({ onRequestSkinChange }) {
             <div>
               <p className="font-mono text-caption tracking-wider text-faint uppercase">01 / SELECTED WORKS</p>
               <h2 className="mt-2 font-display text-[30px] leading-[1.08] font-semibold tracking-[-0.025em] text-foreground sm:text-[42px]">
-                开源工程与研究
+                开源项目
               </h2>
             </div>
 
@@ -1247,7 +1208,7 @@ function GeminiSite({ onRequestSkinChange }) {
                 光影画廊与插画
               </h2>
               <p className="mt-2 max-w-[48ch] text-body-sm text-muted-foreground">
-                横向拖动浏览摄影习作与矢量海报，点开右侧工具可实时调节画面明暗，或打开书桌环境音边听边看。
+                拖动浏览光影习作与海报，点开图片查看原作。
               </p>
             </div>
 
@@ -1347,7 +1308,7 @@ function GeminiSite({ onRequestSkinChange }) {
                 key={`${showPhoto}-${showVector}-${intervalSec}-${autoLoop}`}
                 aria-label="CSQ666 光影画廊"
                 interval={Number(intervalSec) * 1000}
-                defaultPage={1}
+                defaultPage={Math.min(2,filteredGallery.length)||1}
                 slideSize="min(76cqw, 360px)"
               >
                 <GlassCarouselSlides bend={!isLocalFile} fade={isLocalFile}>
@@ -1467,7 +1428,7 @@ function GeminiSite({ onRequestSkinChange }) {
           <div className="mb-10">
             <p className="font-mono text-caption tracking-wider text-faint uppercase">05 / CONTACT</p>
             <h2 className="mt-2 font-display text-[30px] leading-[1.08] font-semibold tracking-[-0.025em] text-foreground sm:text-[42px]">
-              写信或约个时间聊聊
+              保持联系
             </h2>
           </div>
 
@@ -1477,7 +1438,7 @@ function GeminiSite({ onRequestSkinChange }) {
               <div className="flex flex-col gap-5">
                 <div className="max-w-md">
                   <GlassSelect
-                    label="交流主题"
+                    className="topic-choice" label="交流主题"
                     placeholder="请选择主题"
                     options={topicOptions}
                     value={topic}
