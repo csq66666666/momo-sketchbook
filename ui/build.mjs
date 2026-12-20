@@ -19,6 +19,10 @@ const demos=ids.map((id,i)=>JSON.stringify(id)+':Ex'+i).join(',')
 const code=imports+'\nconst demos={'+demos+'};\n'+fs.readFileSync('gallery.jsx','utf8')
 await build({...shared,stdin:{contents:code,loader:'jsx',resolveDir:process.cwd()},outfile:vendor+'examples.js'})
 if(fs.existsSync('widgets.jsx'))await build({...shared,entryPoints:['widgets.jsx'],outfile:vendor+'widgets.js'})
+if(fs.existsSync('gemini.jsx')){
+ await build({...shared,entryPoints:['gemini.jsx'],outfile:vendor+'gemini.js'})
+ execFileSync(process.execPath,['node_modules/@tailwindcss/cli/dist/index.mjs','-i','gemini-theme.css','-o',vendor+'gemini.css','--minify'])
+}
 console.log('Bundled '+ids.length+' upstream demos')
 const notices=['react','react-dom','scheduler','tailwindcss','@hugeicons/react','@hugeicons/core-free-icons','@ui-sdk/core','@ui-sdk/react'].map(name=>{
  const dir=path.join('node_modules',name)

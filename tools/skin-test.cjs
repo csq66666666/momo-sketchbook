@@ -72,6 +72,16 @@ async function run(){
    assert(await page.isVisible('main:not(#light-room)'))
    await switchStyle()
   }
+  await page.click('#gemini-switch')
+  await page.waitForSelector('#gemini-root .gemini-hero')
+  await page.locator('.wall-picker [role=radio]').nth(1).click()
+  await page.waitForFunction(()=>document.querySelectorAll('.wall-picker [role=radio]')[1]?.getAttribute('aria-checked')==='true')
+  await page.click('#gemini-root header [title="切换至光影展厅"]')
+  await page.waitForSelector('.room-tabs')
+  await page.click('#gemini-switch')
+  await page.click('#gemini-root header [title="切换至手绘速写簿"]')
+  await page.waitForSelector('#skin-switch')
+  assert.equal(await theme(),null)
   assert.deepEqual(errors,[])
   console.log('OK: theme, lamp, reel, reload, navigation and return to ink')
  }finally{await b.close()}

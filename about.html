@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="explore.css?v=3">
 <link rel="stylesheet" href="weather.css">
 <link rel="stylesheet" href="glass.css?v=2">
-<link rel="stylesheet" href="skin.css?v=3">
-<script>try{if(localStorage.getItem("csq-skin")==="liquid")document.documentElement.dataset.skin="liquid"}catch{}</script>
+<link rel="stylesheet" href="skin.css?v=5">
+<script>try{const q=new URLSearchParams(location.search).get("skin");const s=q||localStorage.getItem("csq-skin");if(s==="liquid"||s==="gemini")document.documentElement.dataset.skin=s;else if(q==="ink")delete document.documentElement.dataset.skin}catch{}</script>
 <body id="home">
 <script src="weather.js?v=2"></script>
 <script src="turn.js?v=7"></script>
@@ -28,7 +28,7 @@
 <button id="skin-switch" type="button" aria-label="切换网站风格" title="切换网站风格"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>玻璃</span></button>
 <a class="github" href="https://github.com/csq66666666" target="_blank" rel="noopener noreferrer" aria-label="GitHub 个人主页（新窗口）" title="GitHub · csq66666666"><img src="github.svg" alt="" width="28" height="28"></a>
 <button id="theme" aria-label="下拉或点击切换夜间模式" title="拉一下，切换昼夜" aria-pressed="false"><canvas aria-hidden="true"></canvas></button>
-<button class="btn contact"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
+<button class="btn contact" aria-label="联系我"><svg viewBox="0 0 24 24"><use href="#mail"/></svg>联系我</button>
 </header>
 <main class="about"><section id="about"><div>
 <h1 class="chapter">关于我<em>About me</em></h1>
@@ -51,5 +51,5 @@
 <script src="sounds.js"></script>
 <script src="explore.js?v=3"></script>
 <script src="glass.js?v=5"></script>
-<script src="skin.js?v=3"></script>
+<script src="skin.js?v=5"></script>
 </body></html>

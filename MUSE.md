@@ -40,3 +40,7 @@
 - 放映室和调光台由 ui/panels.jsx 提供，放映顺序由 order 管理。滑动保存后亮度、饱和度、间隔和轮播开关写入本机 light-studies。调光台可打开独立样本册。
 - 修改组件后执行 node ui/build.mjs，并提交 vendor 产物。发布使用 tools/public.txt。直接打开 HTML 时放映室采用边缘渐隐，HTTP 下可使用 WebGL2 弧面折射。浏览器不支持波纹时回退到简单切换。
 - 用 node tools/skin-test.cjs 检查按钮位置、原图、展廊、滑动保存和跨页切换。可加 NO_GL=1 测试兼容模式。
+
+### Gemini 版
+
+顶部星形按钮打开独立的 Gemini 版，窄屏只显示图标。可用 ?skin=gemini、?skin=liquid 或 ?skin=ink 直接预览。Gemini 版展示的项目、画廊和随笔摘录由 ui/gemini.jsx 单独维护，更新内容时需要同步检查。调整样式编辑 ui/gemini-theme.css，再执行 node ui/build.mjs。发布时同时更新 vendor/gemini.js 和 vendor/gemini.css。

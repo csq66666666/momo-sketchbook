@@ -80,3 +80,5 @@ vendor/widget-licenses.txt
 skin.css
 skin.js
 vendor/panels.css
+vendor/gemini.css
+vendor/gemini.js
