@@ -1,13 +1,22 @@
 ;(() => {
  const gallery=$('.album'),viewer=$('#viewer')
+ viewer.classList.add('sketch-viewer')
  const pauseFilms=()=>all('.film video').forEach(video=>video.pause())
- const photos=[...all('.photo')]
+ const prints=$('#prints')
+ const groups=[prints,gallery].map(group=>[...group.querySelectorAll('.photo')])
+ let photos=groups[1]
  let index=0,touch=null
  for(const filter of all('.filters button')){
-  filter.onclick=()=>{
+  filter.onclick=e=>{
    const kind=filter.dataset.kind
    if(gallery.dataset.filter===kind)return
-   if(kind==='photo')pauseFilms()
+   if(e.isTrusted){
+    const hash={all:'',prints:'#prints',photo:'#pictures',film:'#film'}[kind]
+    try{history.replaceState(null,'',location.pathname+location.search+hash)}catch{}
+   }
+   if(kind==='photo'||kind==='prints')pauseFilms()
+   prints.hidden=kind!=='all'&&kind!=='prints'
+   gallery.hidden=kind==='prints'
    gallery.dataset.filter=kind
    for(const b of all('.filters button'))b.setAttribute('aria-pressed',String(b===filter))
    for(const item of gallery.children){
@@ -23,24 +32,37 @@
   picture.alt=source.alt
   const output=viewer.querySelector('output')
   const title=photos[index].querySelector('span').firstChild.textContent || source.alt
-  if(viewer.classList.contains('sketch-viewer')){
+  {
    const number=document.createElement('b')
    number.textContent=String(index+1).padStart(2,'0')
    const total=document.createElement('small')
    total.textContent=' / '+photos.length
    output.replaceChildren(title+' ',number,total)
-  }else output.textContent=title+' · '+(index+1)+' / '+photos.length
+  }
   if(!reduced.matches)picture.animate([{opacity:.45,scale:.97},{opacity:1,scale:1}],220)
  }
- photos.forEach((card,i)=>card.onclick=()=>{
+ groups.forEach(group=>group.forEach((card,i)=>card.onclick=()=>{
+  photos=group
   pauseFilms()
   display(i)
   viewer.append(cursor)
   viewer.showModal()
- })
+ }))
  $('.prev').onclick=()=>display(index-1)
  $('.next').onclick=()=>display(index+1)
  $('.dismiss').onclick=()=>viewer.close()
+ function revealSection(){
+  const id=location.hash.slice(1)
+  const item=id==='pictures'?gallery:document.getElementById(id)
+  if(!item)return
+  const kind=prints.contains(item)?'prints':gallery.contains(item)?(item.matches('.film')?'film':'photo'):null
+  if(!kind)return
+  document.querySelector('.filters [data-kind="'+kind+'"]').click()
+  if(kind==='prints'&&item!==prints)item.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})
+  if(item===prints)window.scrollTo({top:0,behavior:'instant'})
+ }
+ window.addEventListener('hashchange',revealSection)
+ revealSection()
  let shot=location.hash==='#photo-seaside'?['','seaside']:location.hash.match(/^#shot-(\d+)$/)
  if(shot){
   const card=shot[1]==='seaside'?$('#photo-seaside'):photos.find(el=>el.querySelector('img').dataset.full==='assets/auroral/'+shot[1]+'.webp')

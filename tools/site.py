@@ -184,7 +184,7 @@ def render():
     pages["garden.html"] = page("数字花园", "按成长阶段浏览文章与近况", garden).replace(
         'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
     results.append(result("关于", "garden.html", "数字花园", "文章的成长阶段与近况", now))
-    media = read("media.html")
+    media = read("templates/media.html")
     cards = []
     for index, row in enumerate(read("content/gallery.tsv").splitlines(), 1):
         number, title, alt = row.split("\t")
@@ -196,16 +196,18 @@ def render():
                      f'<span>{escape(title)}<small>{index:02} ↗</small></span></button>')
     if not cards:
         raise ValueError("No photos found for gallery")
-    gallery = media[:media.index('<main class="media">')].replace('<!doctype html>', '<!doctype html>\n'+MARK)
-    gallery = gallery.replace('影像 · CSQ666', '画廊 · CSQ666').replace('CSQ666 的影像集，收录手绘短片、光影练习和日常插画。', 'CSQ666 的挂画墙，浏览光影习作和手绘插画。')
-    gallery = gallery.replace('class="active" aria-current="page" href="media.html"', 'href="media.html"').replace('href="gallery.html"', 'class="active" aria-current="page" href="gallery.html"')
-    gallery = gallery.replace("glass.css?v=10", "glass.css?v=21")
-    gallery += read("templates/gallery.html").replace("{{cards}}", "\n".join(cards))
-    pages["gallery.html"] = gallery + media[media.index("<footer>"):].replace("media.js?v=2","media.js?v=3").replace("</body>", '<script src="gallery.js?v=12"></script></body>')
-    results.append(result("影像", "gallery.html", "画廊", "一面挂满光影习作和插画的墙", "挂画墙 展览"))
+    gallery = read("templates/gallery.html").replace("{{cards}}", "\n".join(cards))
+    pages["media.html"] = media.replace("{{gallery}}", gallery)
+    pages["gallery.html"] = f"""<!doctype html>
+{MARK}
+<html lang="zh-CN"><meta charset="utf-8"><title>画廊 · CSQ666</title>
+<script>location.replace('media.html'+location.search+(location.hash||'#prints'))</script>
+<a href="media.html#prints">前往影像画廊</a></html>
+"""
+    results.append(result("影像", "media.html#prints", "画廊", "一面挂满光影习作和插画的墙", "挂画墙 展览"))
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)
-        parser.feed(read(name))
+        parser.feed(pages[name] if name in pages else read(name))
     results.append(result("关于", "wall.html", "留言墙", "写便签、画涂鸦、听雨声", "访客 手写 环境音"))
     filters = "".join(f'<button type="button" aria-pressed="{str(group == "全部").lower()}">{group}</button>'
                       for group in ("全部", "随笔", "作品", "影像", "关于"))

@@ -1,6 +1,6 @@
 // Stationery-style navigation and touch gestures.
 ;(() => {
- const pages=['index.html','works.html','notes.html','media.html','gallery.html','about.html']
+ const pages=['index.html','works.html','notes.html','media.html','about.html']
  const key='csq.book.arrival'
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const swipeEnabled=matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 960px)')

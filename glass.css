@@ -278,3 +278,8 @@ html:has(#viewer.immersive[open]){overflow:hidden}
 .exhibit .chapter{font-family:"Microsoft YaHei",sans-serif;font-weight:800}
 body .note-find label,body .catalog-field{background:transparent;box-shadow:none;backdrop-filter:none;border:1.5px solid var(--black);border-radius:10px 15px 9px 12px}
 .notes .list a:active{box-shadow:0 1px 3px #58493030}
+
+.media .exhibit{margin-bottom:clamp(40px,6vw,84px);scroll-margin-top:420px}
+.media :is(.exhibit,.album)[hidden]{display:none}
+.media .exhibit:has(+.album[hidden]){margin-bottom:0}
+.media .album:not([data-filter=film]):not([data-filter=photo]){padding-top:42px;border-top:1px dashed #99866880}

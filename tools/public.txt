@@ -32,7 +32,6 @@ hills.svg
 idle.js
 latin.ttf
 media.css
-media.html
 media.js
 motion.css
 motion.js

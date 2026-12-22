@@ -136,7 +136,6 @@
   }
  },true)
  const viewer=document.querySelector('#viewer')
- viewer.classList.add('sketch-viewer')
  for(const button of viewer.querySelectorAll('.viewer-controls button')){
   button.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 24"><path d="M4 12Q19 10 35 12M25 4Q29 9 36 12Q31 14 25 20"/></svg>'
  }
@@ -163,7 +162,7 @@
   fullscreenOwned=false
   viewer.classList.remove('immersive','quiet')
  })
- rack.addEventListener('click',e=>{
+ document.querySelector('main.media').addEventListener('click',e=>{
   const card=e.target.closest('.photo')
   if(!card||e.defaultPrevented)return
   if(e.button!==0||!(e.ctrlKey||e.metaKey))return
@@ -184,7 +183,7 @@
   rack.scrollLeft=limit()*index/Math.max(1,cards.length-1)
  }
  document.addEventListener('keydown',e=>{
-  if(spread||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
+  if(spread||!rack.offsetWidth||rack.getBoundingClientRect().bottom<0||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
   e.preventDefault()
   const index=Math.max(0,Math.min(cards.length-1,Math.round(rack.scrollLeft/Math.max(1,limit())*(cards.length-1))+(e.key==='ArrowRight'?1:-1)))

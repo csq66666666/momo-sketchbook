@@ -37,7 +37,7 @@ window.sketchCatalog = [
   },
   {
     "kind": "影像",
-    "href": "gallery.html",
+    "href": "media.html#prints",
     "title": "画廊",
     "summary": "一面挂满光影习作和插画的墙",
     "extra": "挂画墙 展览"
@@ -90,6 +90,153 @@ window.sketchCatalog = [
     "title": "慢半拍咖啡",
     "summary": "品牌插画",
     "extra": "03 慢半拍咖啡 品牌插画 给一间想象中的街角咖啡店画的招牌。 查看作品 ↗ 给一间想象中的街角咖啡店画的招牌。杯子长了脚，正慢悠悠地走去上班。"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-230",
+    "title": "星轨列车",
+    "summary": "01",
+    "extra": "车窗上映出旅客的侧脸和发光的星球 星轨列车 01 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-232",
+    "title": "蓝色轨道",
+    "summary": "02",
+    "extra": "宇航员漂浮在地球上空 蓝色轨道 02 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-233",
+    "title": "云上花伞",
+    "summary": "03",
+    "extra": "白裙女子撑着蕾丝伞走过花丛 云上花伞 03 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-239",
+    "title": "红花山谷",
+    "summary": "04",
+    "extra": "少女坐在山谷的红色花海中 红花山谷 04 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-240",
+    "title": "沿海列车",
+    "summary": "05",
+    "extra": "夕阳映照海岸和车窗边的少女 沿海列车 05 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-253",
+    "title": "树下的夏天",
+    "summary": "06",
+    "extra": "女子在雏菊和树荫间眺望群山 树下的夏天 06 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-254",
+    "title": "麦浪",
+    "summary": "07",
+    "extra": "手持草帽的少女站在金色麦田 麦浪 07 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-257",
+    "title": "晒晴",
+    "summary": "08",
+    "extra": "风吹起晾衣绳上的白布 晒晴 08 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-258",
+    "title": "花篮单车",
+    "summary": "09",
+    "extra": "少女骑着装满鲜花的单车穿过山野 花篮单车 09 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-260",
+    "title": "薰衣草来信",
+    "summary": "10",
+    "extra": "女子指尖拂过紫色薰衣草 薰衣草来信 10 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-270",
+    "title": "花枝入梦",
+    "summary": "11",
+    "extra": "白花环绕着闭眼的女子 花枝入梦 11 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-285",
+    "title": "蓝裙与向日葵",
+    "summary": "12",
+    "extra": "深蓝裙摆铺在向日葵和雏菊之间 蓝裙与向日葵 12 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-215",
+    "title": "赤色公路",
+    "summary": "13",
+    "extra": "白发旅人系着红围巾倚在蓝色敞篷车旁 赤色公路 13 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-218",
+    "title": "枫下剑影",
+    "summary": "14",
+    "extra": "剑客站在火红的枫树下 枫下剑影 14 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-220",
+    "title": "云海天台",
+    "summary": "15",
+    "extra": "白裙少女在天台迎着海风与群鸟 云海天台 15 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-221",
+    "title": "深夜洗衣店",
+    "summary": "16",
+    "extra": "穿黄外套的旅客在洗衣机旁听歌 深夜洗衣店 16 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-222",
+    "title": "人潮之间",
+    "summary": "17",
+    "extra": "红发女子捧着花站在站台人群中 人潮之间 17 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-223",
+    "title": "失重",
+    "summary": "18",
+    "extra": "身穿机械装甲的女子漂浮在地球与空间站之间 失重 18 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-224",
+    "title": "眼底星河",
+    "summary": "19",
+    "extra": "宇航头盔上映出旋涡星系 眼底星河 19 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-225",
+    "title": "月球售货机",
+    "summary": "20",
+    "extra": "宇航员坐在月面上的红色售货机旁 月球售货机 20 ↗"
+  },
+  {
+    "kind": "影像",
+    "href": "media.html#photo-227",
+    "title": "来自地球的照片",
+    "summary": "21",
+    "extra": "女子在太空舱里端详一张照片 来自地球的照片 21 ↗"
   },
   {
     "kind": "影像",

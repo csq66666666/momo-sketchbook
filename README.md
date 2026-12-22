@@ -84,7 +84,7 @@ git diff --check
 | 任务 | 编辑入口 |
 | --- | --- |
 | 作品和开源项目 | 在 `works.html` 复制同类卡片，首页精选在 `index.html` 单独维护。新插画页可复制 `coffee.html`，同步调整标题、摘要、插图和上一层目录、下一件链接。 |
-| 图片与短片 | 在 `media.html` 的 `.album` 内复制 `button.photo` 或 `figure.film`，更新 src、alt、说明、视频封面与时长。竖图可沿用 portrait 卡片，src 指向缩略图，data-full 指向大图，两份文件都要登记。检查图片和视频筛选。 |
+| 图片与短片 | 在 `templates/media.html` 的 `.album` 内复制 `button.photo` 或 `figure.film`，更新 src、alt、说明、视频封面与时长。竖图可沿用 portrait 卡片，src 指向缩略图，data-full 指向大图，两份文件都要登记。检查图片和视频筛选。 |
 | 个人介绍和联系方式 | `about.html` 维护介绍，`app.js` 内 email 当前为 `csq666@muse.ai`。GitHub 主页为 https://github.com/csq66666666 。 |
 | 导航和动画 | 随笔共用 `templates/notes.html`，其余页独立维护导航。改顺序时同步 `turn.js`。动画、字体、插画坐标和许可证见 [DESIGN.md](DESIGN.md)。 |
 
@@ -172,4 +172,4 @@ python3 wall.py delete 12
 
 ## 手绘画廊
 
-按展出顺序编辑 content/gallery.tsv，每行用制表符分隔数字编号、标题、图片描述。在 assets/gallery/ 放入 编号-small.webp 和 编号.webp 两个尺寸，并登记到 tools/public.txt。运行 python tools/site.py build 生成 gallery.html。影像页独立维护。
+按展出顺序编辑 content/gallery.tsv，每行用制表符分隔数字编号、标题、图片描述。在 assets/gallery/ 放入 编号-small.webp 和 编号.webp 两个尺寸，并登记到 tools/public.txt。运行 python tools/site.py build 生成 media.html。画廊与图片、视频共用影像页，旧 gallery.html 自动转到画廊。
