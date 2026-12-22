@@ -36,6 +36,13 @@ window.sketchCatalog = [
     "extra": "最近给书桌添了光影和天气。点开首页的小钟，可以看看黄昏的江面，也可以等一场雨。"
   },
   {
+    "kind": "影像",
+    "href": "gallery.html",
+    "title": "画廊",
+    "summary": "一面挂满光影习作和插画的墙",
+    "extra": "挂画墙 展览"
+  },
+  {
     "kind": "作品",
     "href": "works.html#arm-simulation",
     "title": "六轴机械臂仿真",

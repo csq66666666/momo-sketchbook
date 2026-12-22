@@ -33,7 +33,7 @@ body .lens-track button[aria-pressed=true]:after{display:none}
 #sky-settings .lens-track legend{position:absolute;bottom:100%;left:0;margin-bottom:6px}
 #sky-settings .lens-track button,.guide-choices.lens-track button{padding-inline:13px}
 #desk-toggle,#desk-panel,.seal-toast:not([hidden]),#viewer .viewer-controls button,
-#viewer .dismiss,.open-index,#shuffle,.catalog #shuffle,.note-find label,.catalog-field{
+#viewer .dismiss,#shuffle,.catalog #shuffle,.note-find label,.catalog-field{
  background:var(--wash-glass),var(--frost);border:1px solid var(--rim);box-shadow:var(--depth);
  backdrop-filter:blur(16px) saturate(145%)
 }
@@ -67,19 +67,15 @@ body .lens-track button[aria-pressed=true]:after{display:none}
 #viewer .dismiss{top:6px;right:7px}
 .note-find label,.catalog-field{padding:10px 18px;border-radius:25px}
 .note-find label:focus-within,.catalog-field:focus-within{border-color:var(--orange)}
-dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals){
+dialog:has(#sky-settings,#guide,.mail-actions,.seals){
  background:transparent;border:1px solid var(--rim);border-radius:26px;isolation:isolate;
  box-shadow:var(--depth),0 20px 60px #23140430
 }
 /* Filters on the dialog itself would change the fixed cursor's origin. */
-dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals)::before{
+dialog:has(#sky-settings,#guide,.mail-actions,.seals)::before{
  content:"";position:absolute;inset:0;z-index:-1;background:var(--wash-glass),var(--frost);pointer-events:none
 }
-dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals)::backdrop{background:#211b1640;backdrop-filter:blur(9px) saturate(125%)}
-#quick label{padding:4px 0 14px;border-bottom:1px solid var(--rim)}
-#quick-list [role=option]{border-radius:17px}
-#quick-list [aria-selected=true]{background:var(--lens);box-shadow:var(--depth)}
-#quick-list [aria-selected=true]:after{color:inherit}
+dialog:has(#sky-settings,#guide,.mail-actions,.seals)::backdrop{background:#211b1640;backdrop-filter:blur(9px) saturate(125%)}
 .guide-paper,.cat-says strong{background-color:var(--paper)}
 .seal-toast:not([hidden]){border-radius:32px;padding:11px 20px}
 @media(prefers-reduced-motion:no-preference){
@@ -89,7 +85,7 @@ dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals)::backdrop{backgroun
  .btn:active,.viewer-controls button:active,.open-index:active,#desk-toggle:active{scale:.94}
  #desk-panel:not([hidden]){animation:glass-unfold .38s var(--elastic)}
  .seal-toast:not([hidden]){animation:glass-rise .44s var(--elastic)}
- dialog[open]:has(#quick,#sky-settings,#guide,.mail-actions,.seals){animation:glass-rise .35s var(--elastic)}
+ dialog[open]:has(#sky-settings,#guide,.mail-actions,.seals){animation:glass-rise .35s var(--elastic)}
  @keyframes glass-unfold{from{opacity:0;scale:.67 .48;border-radius:56px;translate:0 24px}}
  @keyframes glass-rise{from{opacity:0;scale:.94;transform:translateY(18px)}}
 }
@@ -141,3 +137,56 @@ dialog:has(#quick,#sky-settings,#guide,.mail-actions,.seals)::backdrop{backgroun
 #desk-panel .sample-link{border:0;border-top:1px dashed var(--rim);margin:8px 0 0;padding:8px 0 0;font-size:14px}
 #desk-panel .sample-link span{color:var(--orange)}
 .sound-widgets .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Sketchbook search */
+body header nav .open-index{background:none;box-shadow:none;border:0;backdrop-filter:none}
+nav .open-index svg{width:26px;height:26px;stroke-width:2.35;transform:rotate(-7deg)}
+dialog:has(#quick){background:var(--paper);border:2px solid var(--black);box-shadow:4px 5px var(--black)}
+dialog:has(#quick)::backdrop{background:#211d174a}
+.search-cat{display:flex;align-items:center;gap:14px;margin-bottom:12px;font:26px ink,sans-serif}
+.search-cat .cat-guide{width:68px;height:54px}
+#quick label{margin:0;padding:6px 12px;border:2px solid var(--black);border-radius:14px 8px 12px 9px}
+#quick-list{scrollbar-width:thin;scrollbar-color:#b9ad99 transparent}
+#quick-list [aria-selected=true]{background:#ff81242a;border-radius:8px 18px 9px 14px;box-shadow:inset 3px 0 var(--orange)}
+#quick-list [role=option]{margin-right:4px}
+@media(min-width:961px){
+ body>header:has(nav .open-index){gap:clamp(9px,1.55vw,24px)}
+ body>header nav:has(.open-index){gap:clamp(12px,2vw,32px);white-space:nowrap}
+ body>header .contact{white-space:nowrap}
+}
+@media(max-width:1100px){
+ body>header nav:has(.open-index){gap:10px;font-size:15px}
+}
+@media(max-width:960px){
+ body>header nav:has(.open-index){gap:0;padding:0;white-space:nowrap}
+}
+@media(max-width:440px){
+ body>header nav:has(.open-index) a{min-width:0;font-size:14px}
+}
+.exhibit .chapter{justify-content:center;margin-bottom:10px}
+.hanging{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;position:relative;align-items:start;padding:44px 2% 32px;touch-action:pan-y}
+.hanging>svg{position:absolute;top:0;width:100%;height:60px;stroke:#8ca79c;stroke-width:2}
+.hanging .photo{position:relative;padding:10px 10px 0;background:#fffaf0;color:#302821;border:1.6px solid;border-radius:4px 6px 3px 7px;box-shadow:3px 5px #58452b30;transform-origin:50% 0}
+.hanging .photo:before{content:"";position:absolute;left:48%;top:-18px;width:14px;height:32px;border:1.5px solid #534731;background:linear-gradient(#f5c87c 42%,#8d6443 43% 52%,#e2b076 53%);border-radius:3px;rotate:7deg}
+.hanging [data-place=left]{grid-area:1/1;rotate:-4deg;margin-top:-17px}
+.hanging [data-place=center]{grid-area:1/2;rotate:1deg}
+.hanging [data-place=right]{grid-area:1/3;rotate:4deg;margin-top:-17px}
+.hanging img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block}
+.hanging span,.art-turn{display:flex;align-items:center;justify-content:space-between;font-weight:bold;padding:14px 4px}
+.hanging small{font-size:13px;margin:0}
+.art-turn{justify-content:center;gap:22px}
+.art-turn button{width:48px;height:44px;border:2px solid;border-radius:48% 53% 45% 56%;font-size:23px}
+.art-turn button:hover{color:var(--orange);rotate:-6deg}
+@media(prefers-reduced-motion:no-preference){
+ .hanging .photo:hover{translate:0 -4px;rotate:0deg}
+ .hanging .photo:not([hidden]){animation:peg-swing .52s ease-out}
+ @keyframes peg-swing{from{transform:rotate(4deg)}55%{transform:rotate(-2deg)}}
+}
+@media(max-width:760px){
+ .hanging{grid-template-columns:1fr;padding-inline:8%;max-width:430px;margin:auto}
+ .hanging .photo:not([data-place=center]){display:none}
+ .hanging [data-place=center]{grid-area:1/1}
+}
+.exhibit .chapter{font-family:"Microsoft YaHei",sans-serif;font-weight:800}
+.hanging .photo:is(#photo-hills,#photo-radio,#photo-coffee) img{aspect-ratio:3/2}
+body .note-find label,body .catalog-field{background:transparent;box-shadow:none;backdrop-filter:none;border:1.5px solid var(--black);border-radius:10px 15px 9px 12px}
+.notes .list a:active{box-shadow:0 1px 3px #58493030}

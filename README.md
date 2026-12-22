@@ -169,3 +169,7 @@ python3 wall.py delete 12
 右下角音符菜单的「玻璃样本册」打开 `glass-book.html`，独立展示 22 类、56 个上游演示，支持哈希深链接、切换主题和重置。演示数据仅作样例。样本册的 React 和 Tailwind 包仅在这个页面加载。网站筛选使用原版 GlassLens，音量和环境音使用 RangeSlider 与 Switch，原有静态控件保留为回退。
 
 原版来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf)，作者 Bilal Abdullah Gürşen。保留 `vendor/liquid-glass-license.txt` 和 `vendor/widget-licenses.txt`。常规发布只需要构建完毕的静态文件。更新组件时用 Node 24，在相邻的 `../liquid-glass` 放置上述提交，运行 `npm ci --prefix ui --ignore-scripts` 和 `node ui/build.mjs ../liquid-glass`。组件入口为 `ui/widgets.jsx`，演示入口为 `ui/gallery.jsx`。同步提交 vendor 产物。浏览器检查支持设置 `NO_GL=1` 验证回退路径。使用同一套 Chrome 和 playwright-core 依赖运行 `node tools/glass-test.cjs`，检查音量持久化、咖啡杯联动和样本册的分类与示例。
+
+## 手绘画廊
+
+在 media.html 维护影像页的图片按钮，保留 photo- 开头的 id 和 photo 类。运行 python tools/site.py build 生成 gallery.html，短片只在影像页展示。画廊模板位于 templates/gallery.html，翻看交互在 gallery.js。

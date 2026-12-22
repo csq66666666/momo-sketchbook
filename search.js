@@ -7,7 +7,7 @@
  link.title='搜索和快捷操作 · Ctrl / ⌘ + K'
  link.setAttribute('aria-label','搜索和快捷操作')
  link.setAttribute('aria-keyshortcuts','Control+k Meta+k')
- link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10Q17 18 10 17.6Q2 17 2.5 10Q3 2 10 2.6Q17 3 17 10ZM15 15L22 22"/></svg>'
+ link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10Q17 18 10 17.6Q2 17 2.5 10Q3 2 10 2.6Q17 3 17 10ZM15 15L22 22M6 9Q6 6 10 6"/></svg>'
  nav.append(link)
  const field=page?.querySelector('input')
  const normalize=value=>value.normalize('NFKC').toLowerCase().trim()
@@ -74,7 +74,7 @@
  })
  function quick(){
   if(!data.length){location.href='search.html';return}
-  show('搜索和快捷操作','',`<section id="quick">
+  show('搜索和快捷操作','',`<section id="quick"><div class="search-cat">${catArt}<strong>找点什么？</strong></div>
    <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
    <input type="search" placeholder="搜作品、随笔，或试试「下雨」" aria-label="搜索和快捷操作" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="quick-list"></label>
    <div id="quick-list" role="listbox"></div>
