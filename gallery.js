@@ -25,8 +25,11 @@
   lifted=null
  }
  function tilt(e){
-  if(!canTilt.matches||pulled||drag||e.buttons||e.pointerType!=='mouse')return
-  const card=e.currentTarget
+  if(drag||e.buttons)return
+  tiltCard(e.currentTarget,e)
+ }
+ function tiltCard(card,e){
+  if(!canTilt.matches||e.pointerType!=='mouse')return
   if(lifted!==card){
    settle()
    lifted=card
@@ -35,7 +38,7 @@
   const bounds=rack.getBoundingClientRect()
   const axis=n=>Math.max(-1,Math.min(1,2*n-1))
   const x=axis((e.clientX-bounds.left+rack.scrollLeft-card.offsetLeft)/card.offsetWidth)
-  const y=axis((e.clientY-bounds.top+rack.scrollTop-card.offsetTop)/card.offsetHeight)
+  const y=axis((e.clientY-bounds.top+rack.scrollTop-card.offsetTop-(card===pulled?drop:0))/card.offsetHeight)
   const strength=Math.min(1,510/card.offsetWidth)
   const set=(name,value,unit='deg')=>card.style.setProperty('--'+name,value.toFixed(2)+unit)
   set('pitch',(spread?-y*14:-5-y*6)*strength)
@@ -62,11 +65,12 @@
   if(!pulled)return
   pulled.classList.remove('pulled')
   pulled.style.removeProperty('--pull')
+  pulled.style.removeProperty('--recoil')
   pulled=null
   line.classList.remove('taut')
   cord.removeAttribute('d')
  }
- function bend(distance){
+ function bend(distance,kick=0){
   drop=distance
   const w=rack.clientWidth
   const x=pulled.offsetLeft+pulled.offsetWidth/2-rack.scrollLeft
@@ -77,6 +81,9 @@
   cord.setAttribute('d','M0 '+y+' H'+left+' Q'+(left+x)/2+' '+(y+distance*.7)+' '+x+' '+dip+
    ' Q'+(right+x)/2+' '+(y+distance*.7)+' '+right+' '+y+' H'+w)
   pulled.style.setProperty('--pull',distance+'px')
+  // Keep spring rotation independent of the pointer-driven transform.
+  const angle=(-distance*.12+kick)*Math.min(1,640/pulled.offsetWidth)
+  pulled.style.setProperty('--recoil',angle+'deg')
  }
  function release(){
   if(drag?.mode==='pull'&&pulled){
@@ -84,7 +91,8 @@
    function spring(now){
     const t=(now-start)/1000
     if(t>.85||!canTilt.matches)return resetLine()
-    bend(from*Math.exp(-7*t)*(Math.cos(19*t)+7/19*Math.sin(19*t)))
+    const envelope=from*Math.exp(-7*t)
+    bend(envelope*(Math.cos(19*t)+7/19*Math.sin(19*t)),envelope*.23*Math.sin(19*t))
     frame=requestAnimationFrame(spring)
    }
    frame=requestAnimationFrame(spring)
@@ -113,7 +121,10 @@
     line.classList.add('taut')
    }
   }
-  if(drag.mode==='pull')bend(80*Math.tanh(Math.max(0,dy)/96))
+  if(drag.mode==='pull'){
+   bend(80*Math.tanh(Math.max(0,dy)/96))
+   tiltCard(pulled,e)
+  }
   else rack.scrollLeft=drag.left-dx
  })
  for(const event of ['pointerup','pointercancel','lostpointercapture'])rack.addEventListener(event,release)
