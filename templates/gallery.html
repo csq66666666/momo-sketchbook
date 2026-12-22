@@ -1,9 +1,12 @@
 <main class="exhibit">
 <section>
 <h1 class="chapter">画廊 <em>Gallery</em></h1>
-<div class="hanging">
-<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 60"><path d="M0 3 Q500 87 1000 3"/></svg>
+<div class="hanging" role="region" aria-label="横向挂画墙">
 {{cards}}
 </div>
-<div class="art-turn"><button aria-label="上一幅">←</button><output aria-live="polite"></output><button aria-label="下一幅">→</button></div>
+<div class="art-turn">
+<span>左右移动鼠标浏览</span>
+<input type="range" min="1" max="21" value="1" aria-label="选择画作">
+<output></output>
+</div>
 </section></main>

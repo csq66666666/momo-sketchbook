@@ -172,4 +172,4 @@ python3 wall.py delete 12
 
 ## 手绘画廊
 
-在 media.html 维护影像页的图片按钮，保留 photo- 开头的 id 和 photo 类。运行 python tools/site.py build 生成 gallery.html，短片只在影像页展示。画廊模板位于 templates/gallery.html，翻看交互在 gallery.js。
+按展出顺序编辑 content/gallery.tsv，每行用制表符分隔数字编号、标题、图片描述。在 assets/gallery/ 放入 编号-small.webp 和 编号.webp 两个尺寸，并登记到 tools/public.txt。运行 python tools/site.py build 生成 gallery.html。影像页独立维护。

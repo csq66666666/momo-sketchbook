@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="media.css?v=2">
 <link rel="stylesheet" href="explore.css?v=3">
 <link rel="stylesheet" href="weather.css">
-<link rel="stylesheet" href="glass.css?v=10">
+<link rel="stylesheet" href="glass.css?v=11">
 <body id="home">
 <script src="weather.js?v=2"></script>
 <script src="turn.js?v=10"></script>
@@ -32,21 +32,34 @@
 <main class="exhibit">
 <section>
 <h1 class="chapter">画廊 <em>Gallery</em></h1>
-<div class="hanging">
-<svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 60"><path d="M0 3 Q500 87 1000 3"/></svg>
-<button id="photo-seaside" class="photo" aria-label="放大查看海边的光"><img src="assets/seaside.webp" data-full="auroral.png" alt="海边的光"><span>海边的光<small>光影练习 ↗</small></span></button>
-<button id="photo-afternoon" class="photo portrait quartet" aria-label="放大查看午后的咖啡"><img loading="lazy" decoding="async" src="assets/auroral/61-small.webp" data-full="assets/auroral/61.webp" alt="午后窗光下托腮的少女与咖啡杯"><span>午后的咖啡<small>光影练习 ↗</small></span></button>
-<button id="photo-shoulder" class="photo portrait quartet" aria-label="放大查看光落在肩上"><img loading="lazy" decoding="async" src="assets/auroral/60-small.webp" data-full="assets/auroral/60.webp" alt="窗前的少女，肩头落着细碎阳光"><span>光落在肩上<small>光影练习 ↗</small></span></button>
-<button id="photo-rain" class="photo portrait quartet" aria-label="放大查看雨窗"><img loading="lazy" decoding="async" src="assets/auroral/59-small.webp" data-full="assets/auroral/59.webp" alt="雨滴沿着窗玻璃滑落，映出少女的侧脸"><span>雨窗<small>光影练习 ↗</small></span></button>
-<button id="photo-fireworks" class="photo portrait quartet" aria-label="放大查看烟火一瞬"><img loading="lazy" decoding="async" src="assets/auroral/58-small.webp" data-full="assets/auroral/58.webp" alt="夜空中烟花绽放，少女回头望向镜头"><span>烟火一瞬<small>光影练习 ↗</small></span></button>
-<button id="photo-street" class="photo portrait trio" aria-label="放大查看街角小食"><img loading="lazy" decoding="async" src="assets/auroral/48-small.webp" data-full="assets/auroral/48.webp" alt="街边小店里，少女一边读报一边吃点心"><span>街角小食<small>光影练习 ↗</small></span></button>
-<button id="photo-blue" class="photo portrait trio" aria-label="放大查看赛点"><img loading="lazy" decoding="async" src="assets/auroral/32-small.webp" data-full="assets/auroral/32.webp" alt="网球场上的白发少女与斜照的阳光"><span>赛点<small>光影练习 ↗</small></span></button>
-<button id="photo-breeze" class="photo portrait trio tall" aria-label="放大查看飞鸟与影"><img loading="lazy" decoding="async" src="assets/auroral/26-small.webp" data-full="assets/auroral/26.webp" alt="红发少女站在高窗下，飞鸟与树影掠过墙面"><span>飞鸟与影<small>光影练习 ↗</small></span></button>
-<button id="photo-hills" class="photo" aria-label="放大查看去山里吹风"><img src="hills.svg" alt="去山里吹风"><span>去山里吹风<small>旅行海报 ↗</small></span></button>
-<button id="photo-radio" class="photo" aria-label="放大查看小猫电台"><img src="radio.svg" alt="小猫电台"><span>小猫电台<small>角色插画 ↗</small></span></button>
-<button id="photo-coffee" class="photo" aria-label="放大查看慢半拍咖啡"><img src="coffee.svg" alt="慢半拍咖啡"><span>慢半拍咖啡<small>品牌插画 ↗</small></span></button>
+<div class="hanging" role="region" aria-label="横向挂画墙">
+<button id="photo-230" class="photo" aria-label="放大查看星轨列车"><img loading="lazy" decoding="async" src="assets/gallery/230-small.webp" data-full="assets/gallery/230.webp" alt="车窗上映出旅客的侧脸和发光的星球"><span>星轨列车<small>01 ↗</small></span></button>
+<button id="photo-232" class="photo" aria-label="放大查看蓝色轨道"><img loading="lazy" decoding="async" src="assets/gallery/232-small.webp" data-full="assets/gallery/232.webp" alt="宇航员漂浮在地球上空"><span>蓝色轨道<small>02 ↗</small></span></button>
+<button id="photo-233" class="photo" aria-label="放大查看云上花伞"><img loading="lazy" decoding="async" src="assets/gallery/233-small.webp" data-full="assets/gallery/233.webp" alt="白裙女子撑着蕾丝伞走过花丛"><span>云上花伞<small>03 ↗</small></span></button>
+<button id="photo-239" class="photo" aria-label="放大查看红花山谷"><img loading="lazy" decoding="async" src="assets/gallery/239-small.webp" data-full="assets/gallery/239.webp" alt="少女坐在山谷的红色花海中"><span>红花山谷<small>04 ↗</small></span></button>
+<button id="photo-240" class="photo" aria-label="放大查看沿海列车"><img loading="lazy" decoding="async" src="assets/gallery/240-small.webp" data-full="assets/gallery/240.webp" alt="夕阳映照海岸和车窗边的少女"><span>沿海列车<small>05 ↗</small></span></button>
+<button id="photo-253" class="photo" aria-label="放大查看树下的夏天"><img loading="lazy" decoding="async" src="assets/gallery/253-small.webp" data-full="assets/gallery/253.webp" alt="女子在雏菊和树荫间眺望群山"><span>树下的夏天<small>06 ↗</small></span></button>
+<button id="photo-254" class="photo" aria-label="放大查看麦浪"><img loading="lazy" decoding="async" src="assets/gallery/254-small.webp" data-full="assets/gallery/254.webp" alt="手持草帽的少女站在金色麦田"><span>麦浪<small>07 ↗</small></span></button>
+<button id="photo-257" class="photo" aria-label="放大查看晒晴"><img loading="lazy" decoding="async" src="assets/gallery/257-small.webp" data-full="assets/gallery/257.webp" alt="风吹起晾衣绳上的白布"><span>晒晴<small>08 ↗</small></span></button>
+<button id="photo-258" class="photo" aria-label="放大查看花篮单车"><img loading="lazy" decoding="async" src="assets/gallery/258-small.webp" data-full="assets/gallery/258.webp" alt="少女骑着装满鲜花的单车穿过山野"><span>花篮单车<small>09 ↗</small></span></button>
+<button id="photo-260" class="photo" aria-label="放大查看薰衣草来信"><img loading="lazy" decoding="async" src="assets/gallery/260-small.webp" data-full="assets/gallery/260.webp" alt="女子指尖拂过紫色薰衣草"><span>薰衣草来信<small>10 ↗</small></span></button>
+<button id="photo-270" class="photo" aria-label="放大查看花枝入梦"><img loading="lazy" decoding="async" src="assets/gallery/270-small.webp" data-full="assets/gallery/270.webp" alt="白花环绕着闭眼的女子"><span>花枝入梦<small>11 ↗</small></span></button>
+<button id="photo-285" class="photo" aria-label="放大查看蓝裙与向日葵"><img loading="lazy" decoding="async" src="assets/gallery/285-small.webp" data-full="assets/gallery/285.webp" alt="深蓝裙摆铺在向日葵和雏菊之间"><span>蓝裙与向日葵<small>12 ↗</small></span></button>
+<button id="photo-215" class="photo" aria-label="放大查看赤色公路"><img loading="lazy" decoding="async" src="assets/gallery/215-small.webp" data-full="assets/gallery/215.webp" alt="白发旅人系着红围巾倚在蓝色敞篷车旁"><span>赤色公路<small>13 ↗</small></span></button>
+<button id="photo-218" class="photo" aria-label="放大查看枫下剑影"><img loading="lazy" decoding="async" src="assets/gallery/218-small.webp" data-full="assets/gallery/218.webp" alt="剑客站在火红的枫树下"><span>枫下剑影<small>14 ↗</small></span></button>
+<button id="photo-220" class="photo" aria-label="放大查看云海天台"><img loading="lazy" decoding="async" src="assets/gallery/220-small.webp" data-full="assets/gallery/220.webp" alt="白裙少女在天台迎着海风与群鸟"><span>云海天台<small>15 ↗</small></span></button>
+<button id="photo-221" class="photo" aria-label="放大查看深夜洗衣店"><img loading="lazy" decoding="async" src="assets/gallery/221-small.webp" data-full="assets/gallery/221.webp" alt="穿黄外套的旅客在洗衣机旁听歌"><span>深夜洗衣店<small>16 ↗</small></span></button>
+<button id="photo-222" class="photo" aria-label="放大查看人潮之间"><img loading="lazy" decoding="async" src="assets/gallery/222-small.webp" data-full="assets/gallery/222.webp" alt="红发女子捧着花站在站台人群中"><span>人潮之间<small>17 ↗</small></span></button>
+<button id="photo-223" class="photo" aria-label="放大查看失重"><img loading="lazy" decoding="async" src="assets/gallery/223-small.webp" data-full="assets/gallery/223.webp" alt="身穿机械装甲的女子漂浮在地球与空间站之间"><span>失重<small>18 ↗</small></span></button>
+<button id="photo-224" class="photo" aria-label="放大查看眼底星河"><img loading="lazy" decoding="async" src="assets/gallery/224-small.webp" data-full="assets/gallery/224.webp" alt="宇航头盔上映出旋涡星系"><span>眼底星河<small>19 ↗</small></span></button>
+<button id="photo-225" class="photo" aria-label="放大查看月球售货机"><img loading="lazy" decoding="async" src="assets/gallery/225-small.webp" data-full="assets/gallery/225.webp" alt="宇航员坐在月面上的红色售货机旁"><span>月球售货机<small>20 ↗</small></span></button>
+<button id="photo-227" class="photo" aria-label="放大查看来自地球的照片"><img loading="lazy" decoding="async" src="assets/gallery/227-small.webp" data-full="assets/gallery/227.webp" alt="女子在太空舱里端详一张照片"><span>来自地球的照片<small>21 ↗</small></span></button>
 </div>
-<div class="art-turn"><button aria-label="上一幅">←</button><output aria-live="polite"></output><button aria-label="下一幅">→</button></div>
+<div class="art-turn">
+<span>左右移动鼠标浏览</span>
+<input type="range" min="1" max="21" value="1" aria-label="选择画作">
+<output></output>
+</div>
 </section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
@@ -61,4 +74,4 @@
 <script src="sounds.js"></script>
 <script src="explore.js?v=3"></script>
 <script src="glass.js?v=6"></script>
-<script src="gallery.js"></script></body></html>
+<script src="gallery.js?v=2"></script></body></html>

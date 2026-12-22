@@ -184,16 +184,24 @@ def render():
     pages["garden.html"] = page("数字花园", "按成长阶段浏览文章与近况", garden).replace(
         'class="active" aria-current="page" href="notes.html"', 'href="notes.html"')
     results.append(result("关于", "garden.html", "数字花园", "文章的成长阶段与近况", now))
-    # Build the exhibition from the same photos as the media page.
     media = read("media.html")
-    cards = re.findall(r'<button id="photo-[^"]+"[^>]*>.*?</button>', media, re.S)
+    cards = []
+    for index, row in enumerate(read("content/gallery.tsv").splitlines(), 1):
+        number, title, alt = row.split("\t")
+        if not re.fullmatch(r"[0-9]+", number):
+            raise ValueError(f"Invalid gallery number {number}")
+        src = f"assets/gallery/{number}"
+        cards.append(f'<button id="photo-{number}" class="photo" aria-label="放大查看{escape(title)}">'
+                     f'<img loading="lazy" decoding="async" src="{src}-small.webp" data-full="{src}.webp" alt="{escape(alt)}">'
+                     f'<span>{escape(title)}<small>{index:02} ↗</small></span></button>')
     if not cards:
         raise ValueError("No photos found for gallery")
     gallery = media[:media.index('<main class="media">')].replace('<!doctype html>', '<!doctype html>\n'+MARK)
     gallery = gallery.replace('影像 · CSQ666', '画廊 · CSQ666').replace('CSQ666 的影像集，收录手绘短片、光影练习和日常插画。', 'CSQ666 的挂画墙，浏览光影习作和手绘插画。')
     gallery = gallery.replace('class="active" aria-current="page" href="media.html"', 'href="media.html"').replace('href="gallery.html"', 'class="active" aria-current="page" href="gallery.html"')
+    gallery = gallery.replace("glass.css?v=10", "glass.css?v=11")
     gallery += read("templates/gallery.html").replace("{{cards}}", "\n".join(cards))
-    pages["gallery.html"] = gallery + media[media.index("<footer>"):].replace("</body>", '<script src="gallery.js"></script></body>')
+    pages["gallery.html"] = gallery + media[media.index("<footer>"):].replace("</body>", '<script src="gallery.js?v=2"></script></body>')
     results.append(result("影像", "gallery.html", "画廊", "一面挂满光影习作和插画的墙", "挂画墙 展览"))
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)
