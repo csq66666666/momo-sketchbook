@@ -1,12 +1,12 @@
 <main class="exhibit">
 <section>
 <h1 class="chapter">画廊 <em>Gallery</em></h1>
-<div class="hanging" role="region" aria-label="横向挂画墙">
+<div class="art-views" role="group" aria-label="展示方式">
+<button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8v8M22 8v8M5 5h14v14H5Z"/></svg>挂画墙</button>
+<button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v6H3ZM14 4h7v6h-7ZM3 14h7v6H3ZM14 14h7v6h-7Z"/></svg>铺开看</button>
+</div>
+<div class="hanging" role="region" aria-label="画作">
 {{cards}}
 </div>
-<div class="art-turn">
-<span>按住鼠标左键左右拖动</span>
-<input type="range" min="1" max="21" value="1" aria-label="选择画作">
-<output></output>
-</div>
+<p class="art-hint">按住左键左右拖动 · 单击放大</p>
 </section></main>

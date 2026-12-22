@@ -1,23 +1,24 @@
 ;(()=>{
  const rack=document.querySelector('.hanging')
  const cards=[...rack.querySelectorAll('.photo')]
- const slider=document.querySelector('.art-turn input')
- const count=document.querySelector('.art-turn output')
+ const views=[...document.querySelectorAll('.art-views button')]
  const limit=()=>rack.scrollWidth-rack.clientWidth
- slider.max=cards.length
- function update(){
-  const i=Math.round(rack.scrollLeft/Math.max(1,limit())*(cards.length-1))
-  slider.value=i+1
-  count.textContent=String(i+1).padStart(2,'0')+' / '+cards.length
- }
- rack.addEventListener('scroll',update)
- update()
-
+ let spread=false,position=0
+ views.forEach((button,i)=>button.onclick=()=>{
+  if(spread===Boolean(i))return
+  if(!spread)position=rack.scrollLeft/Math.max(1,limit())
+  spread=Boolean(i)
+  drag=null
+  moved=false
+  rack.classList.toggle('spread',spread)
+  views.forEach(view=>view.setAttribute('aria-pressed',String(view===button)))
+  if(!spread)rack.scrollLeft=position*limit()
+ })
  let drag=null, moved=false
  rack.addEventListener('dragstart',e=>e.preventDefault())
  rack.addEventListener('pointerdown',e=>{
   moved=false
-  if(e.pointerType!=='mouse'||e.button!==0)return
+  if(spread||e.pointerType!=='mouse'||e.button!==0)return
   drag={id:e.pointerId,x:e.clientX,left:rack.scrollLeft}
   e.target.setPointerCapture(e.pointerId)
  })
@@ -41,12 +42,11 @@
  function seek(index){
   rack.scrollLeft=limit()*index/Math.max(1,cards.length-1)
  }
- slider.oninput=()=>seek(slider.value-1)
  document.addEventListener('keydown',e=>{
-  if(e.target===slider||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
+  if(spread||document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
   e.preventDefault()
-  const index=Math.max(0,Math.min(cards.length-1,Number(slider.value)-1+(e.key==='ArrowRight'?1:-1)))
+  const index=Math.max(0,Math.min(cards.length-1,Math.round(rack.scrollLeft/Math.max(1,limit())*(cards.length-1))+(e.key==='ArrowRight'?1:-1)))
   seek(index)
   if(rack.contains(e.target))cards[index].focus({preventScroll:true})
  })

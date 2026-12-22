@@ -171,11 +171,25 @@ dialog:has(#quick)::backdrop{background:#211d174a}
 .hanging .photo{position:relative;padding:10px 10px 0;background:#fffaf0;color:#302821;border:1.6px solid;border-radius:4px 6px 3px 7px;box-shadow:3px 5px #58452b30;transform-origin:50% 0}
 .hanging .photo:before{content:"";position:absolute;left:48%;top:-18px;width:14px;height:32px;border:1.5px solid #534731;background:linear-gradient(#f5c87c 42%,#8d6443 43% 52%,#e2b076 53%);border-radius:3px;rotate:7deg}
 .hanging img{width:100%;aspect-ratio:1936/1088;object-fit:contain;display:block}
-.hanging span,.art-turn{display:flex;align-items:center;justify-content:space-between;font-weight:bold;padding:14px 4px}
+.hanging span{display:flex;align-items:center;justify-content:space-between;font-weight:bold;padding:14px 4px}
 .hanging small{font-size:13px;margin:0}
-.art-turn{gap:20px;max-width:680px;margin:auto;font-size:14px}
-.art-turn input{flex:1;min-width:0;accent-color:var(--orange);height:32px}
-.art-turn output{font-variant-numeric:tabular-nums}
+.art-views,.art-views button{display:flex;align-items:center;justify-content:center;gap:8px}
+.art-views{margin:16px auto 4px}
+.art-views button{font-size:15px;font-weight:700;padding:7px 15px;border:1.5px solid transparent;border-radius:23px 19px 24px 17px}
+.art-views svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.art-views button[aria-pressed=true]{background:#ffad6329;border-color:currentColor;rotate:-1deg}
+.art-views button:hover{color:var(--orange)}
+.art-hint{text-align:center;font-size:14px;opacity:.68}
+.hanging.spread{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,3vw,48px) 2.5%;background:none;overflow:visible;padding:34px 0}
+.hanging.spread .photo{grid-column:span 2;margin:0;rotate:0deg;padding:6px 6px 0}
+.hanging.spread .photo:nth-child(5n+4),.hanging.spread .photo:nth-child(5n){grid-column:span 3}
+.hanging.spread .photo:last-child:nth-child(5n+1){grid-column:1/-1}
+.hanging.spread .photo:before,.spread+.art-hint{display:none}
+.hanging.spread span{padding:10px 5px;font-size:15px}
+@media(max-width:760px){
+ .hanging.spread{grid-template-columns:1fr}
+ .hanging.spread .photo:nth-child(n){grid-column:1}
+}
 @media(prefers-reduced-motion:no-preference){
  .hanging .photo{transition:rotate .35s,translate .35s}
  .hanging .photo:hover{translate:0 -4px;rotate:0deg}
@@ -186,7 +200,7 @@ dialog:has(#quick)::backdrop{background:#211d174a}
 @media(hover:none){
  .hanging{scroll-snap-type:x mandatory}
  .hanging .photo{scroll-snap-align:center}
- .art-turn span{display:none}
+ .art-hint{display:none}
 }
 .exhibit .chapter{font-family:"Microsoft YaHei",sans-serif;font-weight:800}
 body .note-find label,body .catalog-field{background:transparent;box-shadow:none;backdrop-filter:none;border:1.5px solid var(--black);border-radius:10px 15px 9px 12px}
