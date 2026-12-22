@@ -73,6 +73,47 @@
    e.stopPropagation()
   }
  },true)
+ const viewer=document.querySelector('#viewer')
+ const wave=document.createElement('div')
+ wave.className='art-wave'
+ wave.setAttribute('aria-hidden','true')
+ viewer.append(wave)
+ let idle
+ function wake(){
+  if(!viewer.classList.contains('immersive'))return
+  viewer.classList.remove('quiet')
+  clearTimeout(idle)
+  idle=setTimeout(()=>viewer.classList.add('quiet'),1900)
+ }
+ viewer.addEventListener('pointermove',wake)
+ viewer.addEventListener('keydown',wake)
+ viewer.addEventListener('close',()=>{
+  clearTimeout(idle)
+  viewer.classList.remove('immersive','quiet')
+  for(const el of [viewer,wave])el.getAnimations().forEach(animation=>animation.cancel())
+ })
+ rack.addEventListener('click',e=>{
+  if(e.defaultPrevented||!e.target.closest('.photo'))return
+  const focus=e.button===0&&(e.ctrlKey||e.metaKey)
+  viewer.classList.toggle('immersive',focus)
+  if(!focus)return
+  settle()
+  wake()
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
+  const x=e.detail?e.clientX:innerWidth/2
+  const y=e.detail?e.clientY:innerHeight/2
+  const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))
+  // The normal photo handler opens the dialog before this microtask runs.
+  queueMicrotask(()=>{
+   if(!viewer.open)return
+   const timing={duration:780,easing:'cubic-bezier(.18,.62,.24,1)'}
+   viewer.animate([0,radius].map(r=>({clipPath:'circle('+r+'px at '+x+'px '+y+'px)'})),timing)
+   wave.style.left=x+'px'
+   wave.style.top=y+'px'
+   wave.style.width=wave.style.height=2*radius+'px'
+   wave.animate([{transform:'scale(.01)',opacity:.85},{transform:'scale(1)',opacity:0}],timing)
+  })
+ })
  function seek(index){
   rack.scrollLeft=limit()*index/Math.max(1,cards.length-1)
  }
