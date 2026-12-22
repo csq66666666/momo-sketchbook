@@ -163,7 +163,7 @@ dialog:has(#quick)::backdrop{background:#211d174a}
  body>header nav:has(.open-index) a{min-width:0;font-size:14px}
 }
 .exhibit .chapter{justify-content:center;margin-bottom:10px}
-.hanging{--frame:min(62%,73vh);display:flex;gap:4%;position:relative;overflow-x:auto;scrollbar-width:none;padding:46px 0 32px;background:linear-gradient(#99afa5,#99afa5) 0 45px/100% 2px no-repeat}
+.hanging{user-select:none;scroll-behavior:auto;--frame:min(62%,73vh);display:flex;gap:4%;position:relative;overflow-x:auto;scrollbar-width:none;padding:46px 0 32px;background:linear-gradient(#99afa5,#99afa5) 0 45px/100% 2px no-repeat}
 .hanging .photo{flex:0 0 var(--frame);min-width:0;rotate:-1deg}
 .hanging .photo:nth-child(even){rotate:1deg}
 .hanging .photo:first-child{margin-left:calc((100% - var(--frame))/2)}
