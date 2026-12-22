@@ -31,16 +31,3 @@
 ## 玻璃样本册
 
 音符菜单中的玻璃样本册是独立静态页面，保留上游示例数据。发布使用现成的 vendor 文件，许可证一并打包。日常更新网站内容无需安装前端依赖。需要更新组件时查看 README 和 ui 目录，并运行浏览器检查。
-
-## 手绘与液态玻璃
-
-默认手绘。导航栏右侧的叠层按钮用全屏波纹切换，浏览器通过 csq-skin 记忆风格。玻璃模式在各内容页显示相同的独立光影空间，切回手绘即可阅读原页面。更新随笔、项目和留言时只需维护原有内容。请勿将手绘页面的栏目接在玻璃封面下方。
-
-- 封面选图和文案放在 skin.js 的 slides 和 lines。当前四幅图的图标、标签和计数位于 ui/widgets.jsx。
-- 放映室和调光台由 ui/panels.jsx 提供，放映顺序由 order 管理。滑动保存后亮度、饱和度、间隔和轮播开关写入本机 light-studies。调光台可打开独立样本册。
-- 修改组件后执行 node ui/build.mjs，并提交 vendor 产物。发布使用 tools/public.txt。直接打开 HTML 时放映室采用边缘渐隐，HTTP 下可使用 WebGL2 弧面折射。浏览器不支持波纹时回退到简单切换。
-- 用 node tools/skin-test.cjs 检查按钮位置、原图、展廊、滑动保存和跨页切换。可加 NO_GL=1 测试兼容模式。
-
-### Gemini 版
-
-三种主题共用顶部的手绘、光影、Gemini 切换条。窄屏按同一顺序显示画笔、图层和星芒图标。可用 ?skin=gemini、?skin=liquid 或 ?skin=ink 直接预览。Gemini 版展示的项目、画廊和随笔摘录由 ui/gemini.jsx 单独维护，更新内容时需要同步检查。调整样式编辑 ui/gemini-theme.css，再执行 node ui/build.mjs。发布时同时更新 vendor/gemini.js 和 vendor/gemini.css。

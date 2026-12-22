@@ -169,16 +169,3 @@ python3 wall.py delete 12
 右下角音符菜单的「玻璃样本册」打开 `glass-book.html`，独立展示 22 类、56 个上游演示，支持哈希深链接、切换主题和重置。演示数据仅作样例。样本册的 React 和 Tailwind 包仅在这个页面加载。网站筛选使用原版 GlassLens，音量和环境音使用 RangeSlider 与 Switch，原有静态控件保留为回退。
 
 原版来自 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass/tree/eb79ea775ff7f099145a2731c4468dc756337fbf)，作者 Bilal Abdullah Gürşen。保留 `vendor/liquid-glass-license.txt` 和 `vendor/widget-licenses.txt`。常规发布只需要构建完毕的静态文件。更新组件时用 Node 24，在相邻的 `../liquid-glass` 放置上述提交，运行 `npm ci --prefix ui --ignore-scripts` 和 `node ui/build.mjs ../liquid-glass`。组件入口为 `ui/widgets.jsx`，演示入口为 `ui/gallery.jsx`。同步提交 vendor 产物。浏览器检查支持设置 `NO_GL=1` 验证回退路径。使用同一套 Chrome 和 playwright-core 依赖运行 `node tools/glass-test.cjs`，检查音量持久化、咖啡杯联动和样本册的分类与示例。
-
-## 手绘与液态玻璃
-
-默认手绘。导航栏右侧的叠层按钮用全屏波纹切换，浏览器通过 csq-skin 记忆风格。玻璃模式在各内容页显示相同的独立光影空间，切回手绘即可阅读原页面。更新随笔、项目和留言时只需维护原有内容。请勿将手绘页面的栏目接在玻璃封面下方。
-
-- 封面选图和文案放在 skin.js 的 slides 和 lines。当前四幅图的图标、标签和计数位于 ui/widgets.jsx。
-- 放映室和调光台由 ui/panels.jsx 提供，放映顺序由 order 管理。滑动保存后亮度、饱和度、间隔和轮播开关写入本机 light-studies。调光台可打开独立样本册。
-- 修改组件后执行 node ui/build.mjs，并提交 vendor 产物。发布使用 tools/public.txt。直接打开 HTML 时放映室采用边缘渐隐，HTTP 下可使用 WebGL2 弧面折射。浏览器不支持波纹时回退到简单切换。
-- 用 node tools/skin-test.cjs 检查按钮位置、原图、展廊、滑动保存和跨页切换。可加 NO_GL=1 测试兼容模式。
-
-### Gemini 版
-
-三种主题共用顶部的手绘、光影、Gemini 切换条。窄屏按同一顺序显示画笔、图层和星芒图标。可用 ?skin=gemini、?skin=liquid 或 ?skin=ink 直接预览。Gemini 版展示的项目、画廊和随笔摘录由 ui/gemini.jsx 单独维护，更新内容时需要同步检查。调整样式编辑 ui/gemini-theme.css，再执行 node ui/build.mjs。发布时同时更新 vendor/gemini.js 和 vendor/gemini.css。
