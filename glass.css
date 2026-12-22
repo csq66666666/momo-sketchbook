@@ -163,6 +163,12 @@ dialog:has(#quick)::backdrop{background:#211d174a}
  body>header nav:has(.open-index) a{min-width:0;font-size:14px}
 }
 .exhibit .chapter{justify-content:center;margin-bottom:10px}
+.art-line{position:relative}
+.art-line>svg{position:absolute;top:0;width:100%;height:140px;pointer-events:none;fill:none;stroke:#99afa5;stroke-width:2;stroke-linejoin:round}
+.art-line.taut .hanging{background:none}
+.art-line.taut .photo.pulled{transition:none;transform:none;rotate:0deg;translate:0 var(--pull);box-shadow:3px 7px 10px #58452b38}
+.art-line .hanging:not(.spread){padding-bottom:110px;margin-bottom:-36px;overflow-y:hidden}
+.art-line .hanging .photo:before{left:calc(50% - 8px)}
 .hanging{user-select:none;scroll-behavior:auto;--frame:min(62%,73vh);display:flex;gap:4%;position:relative;overflow-x:auto;scrollbar-width:none;padding:46px 0 32px;background:linear-gradient(#99afa5,#99afa5) 0 45px/100% 2px no-repeat}
 .hanging .photo{flex:0 0 var(--frame);min-width:0;rotate:-1deg}
 .hanging .photo:nth-child(even){rotate:1deg}
@@ -211,20 +217,20 @@ html:has(#viewer.immersive[open]){overflow:hidden}
 .art-hint svg{width:18px;color:var(--orange)}
 .art-hint kbd{font:20px/1 pen,cursive;padding:3px 7px;border:1.5px solid;border-radius:6px 4px 7px 3px;box-shadow:1px 2px}
 .art-hint span{border-bottom:2px solid var(--orange);border-radius:30%;padding:2px}
-.art-drag{text-align:center;font-size:13px;opacity:.62}
+.art-drag{text-align:center;font-size:13px;opacity:.62;transition:opacity .15s}
+.art-line.taut+.art-drag{opacity:0}
 @media(max-width:800px){.art-hint{position:static;justify-content:center;margin-top:14px}}
 .hanging.spread{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,3vw,48px) 2.5%;background:none;overflow:visible;padding:34px 0}
 .hanging.spread .photo{grid-column:span 2;margin:0;rotate:0deg;padding:6px 6px 0}
 .hanging.spread .photo:nth-child(5n+4),.hanging.spread .photo:nth-child(5n){grid-column:span 3}
 .hanging.spread .photo:last-child:nth-child(5n+1){grid-column:1/-1}
-.hanging.spread .photo:before,.spread+.art-drag{display:none}
+.hanging.spread .photo:before,.art-line:has(.spread)+.art-drag{display:none}
 .hanging.spread span{padding:10px 5px;font-size:15px}
 @media(max-width:760px){
  .hanging.spread{grid-template-columns:1fr}
  .hanging.spread .photo:nth-child(n){grid-column:1}
 }
 @media(prefers-reduced-motion:no-preference){
- .hanging:not(.spread){padding-bottom:68px;margin-bottom:-36px}
  .hanging .photo{
   transform-style:preserve-3d;
   transition:transform .72s cubic-bezier(.2,.9,.3,1.4),rotate .32s,box-shadow .36s;

@@ -7,6 +7,7 @@
  views.forEach((button,i)=>button.onclick=()=>{
   if(spread===Boolean(i))return
   settle()
+  resetLine()
   if(!spread)position=rack.scrollLeft/Math.max(1,limit())
   spread=Boolean(i)
   drag=null
@@ -24,7 +25,7 @@
   lifted=null
  }
  function tilt(e){
-  if(!canTilt.matches||drag||e.buttons||e.pointerType!=='mouse')return
+  if(!canTilt.matches||pulled||drag||e.buttons||e.pointerType!=='mouse')return
   const card=e.currentTarget
   if(lifted!==card){
    settle()
@@ -53,22 +54,68 @@
  window.addEventListener('blur',settle)
  rack.addEventListener('scroll',settle)
  rack.addEventListener('pointerdown',settle)
+ const line=rack.parentElement
+ const cord=line.querySelector('svg path')
+ let pulled=null,frame=0,drop=0
+ function resetLine(){
+  cancelAnimationFrame(frame)
+  if(!pulled)return
+  pulled.classList.remove('pulled')
+  pulled.style.removeProperty('--pull')
+  pulled=null
+  line.classList.remove('taut')
+  cord.removeAttribute('d')
+ }
+ function bend(distance){
+  drop=distance
+  const w=rack.clientWidth
+  const x=pulled.offsetLeft+pulled.offsetWidth/2-rack.scrollLeft
+  const y=pulled.offsetTop
+  const span=cards[1]?cards[1].offsetLeft-cards[0].offsetLeft:w
+  const left=Math.min(x,Math.max(0,x-span)),right=Math.max(x,Math.min(w,x+span))
+  const dip=y+distance
+  cord.setAttribute('d','M0 '+y+' H'+left+' Q'+(left+x)/2+' '+(y+distance*.7)+' '+x+' '+dip+
+   ' Q'+(right+x)/2+' '+(y+distance*.7)+' '+right+' '+y+' H'+w)
+  pulled.style.setProperty('--pull',distance+'px')
+ }
+ function release(){
+  if(drag?.mode==='pull'&&pulled){
+   const from=drop,start=performance.now()
+   function spring(now){
+    const t=(now-start)/1000
+    if(t>.85||!canTilt.matches)return resetLine()
+    bend(from*Math.exp(-7*t)*(Math.cos(19*t)+7/19*Math.sin(19*t)))
+    frame=requestAnimationFrame(spring)
+   }
+   frame=requestAnimationFrame(spring)
+  }
+  drag=null
+ }
  rack.addEventListener('dragstart',e=>e.preventDefault())
  rack.addEventListener('pointerdown',e=>{
   moved=false
   if(spread||e.pointerType!=='mouse'||e.button!==0)return
-  drag={id:e.pointerId,x:e.clientX,left:rack.scrollLeft}
+  resetLine()
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rack.scrollLeft,card:e.target.closest('.photo')}
   e.target.setPointerCapture(e.pointerId)
  })
  rack.addEventListener('pointermove',e=>{
   if(!drag||drag.id!==e.pointerId)return
-  if(!(e.buttons&1)){drag=null;return}
-  const dx=e.clientX-drag.x
-  if(!moved&&Math.abs(dx)<5)return
-  moved=true
-  rack.scrollLeft=drag.left-dx
+  if(!(e.buttons&1))return release()
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!drag.mode){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return
+   moved=true
+   drag.mode=drag.card&&dy>Math.abs(dx)?'pull':'scroll'
+   if(drag.mode==='pull'){
+    pulled=drag.card
+    pulled.classList.add('pulled')
+    line.classList.add('taut')
+   }
+  }
+  if(drag.mode==='pull')bend(80*Math.tanh(Math.max(0,dy)/96))
+  else rack.scrollLeft=drag.left-dx
  })
- function release(){drag=null}
  for(const event of ['pointerup','pointercancel','lostpointercapture'])rack.addEventListener(event,release)
  window.addEventListener('blur',release)
  rack.addEventListener('click',e=>{
