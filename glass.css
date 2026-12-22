@@ -220,7 +220,9 @@ html:has(#viewer.immersive[open]){overflow:hidden}
   box-shadow:0 2px #f4e5c9,0 4px #ad9675,0 5px #695640,var(--shade-x) var(--shade-y) 24px #30200e47;
   transition:transform .16s ease-out,rotate .22s,box-shadow .18s;
  }
- .hanging .photo :is(img,span,small),.hanging .photo:before{transition:transform .32s cubic-bezier(.2,.9,.3,1.6)}
+ /* Depth must not overshoot behind the paper when the card settles. */
+ .hanging .photo :is(img,span,small),.hanging .photo:before{transition:transform .32s ease-out}
+ .hanging .photo.lifted :is(img,span,small),.hanging .photo.lifted:before{transition-timing-function:cubic-bezier(.2,.9,.3,1.6)}
  .hanging .photo.lifted:before{transform:translateZ(9px) rotate(-12deg)}
  .hanging .photo.lifted img{transform:translateZ(8px)}
  .hanging .photo.lifted span{transform:translateZ(16px)}
