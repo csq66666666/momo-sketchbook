@@ -195,10 +195,6 @@ html:has(#viewer.immersive[open]){overflow:hidden}
 #viewer.immersive .dismiss{top:14px;right:16px;border-radius:50%}
 #viewer.immersive .viewer-controls button{background:none;color:inherit;border:0;box-shadow:none}
 #viewer.immersive.quiet :is(.viewer-controls,.dismiss,#cursor){opacity:0}
-#viewer.immersive .art-wave{
- position:absolute;pointer-events:none;translate:-50% -50%;border-radius:50%;opacity:0;
- background:radial-gradient(circle closest-side,transparent 75%,#ffddb52e 82%,transparent 84%,#ffefe052 94%,#fff7eeb0 95%,transparent 96%);
-}
 .art-hint{text-align:center;font-size:14px;opacity:.68}
 .hanging.spread{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,3vw,48px) 2.5%;background:none;overflow:visible;padding:34px 0}
 .hanging.spread .photo{grid-column:span 2;margin:0;rotate:0deg;padding:6px 6px 0}

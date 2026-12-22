@@ -74,10 +74,7 @@
   }
  },true)
  const viewer=document.querySelector('#viewer')
- const wave=document.createElement('div')
- wave.className='art-wave'
- wave.setAttribute('aria-hidden','true')
- viewer.append(wave)
+ let pending=false
  let idle
  function wake(){
   if(!viewer.classList.contains('immersive'))return
@@ -90,30 +87,55 @@
  viewer.addEventListener('close',()=>{
   clearTimeout(idle)
   viewer.classList.remove('immersive','quiet')
-  for(const el of [viewer,wave])el.getAnimations().forEach(animation=>animation.cancel())
  })
  rack.addEventListener('click',e=>{
-  if(e.defaultPrevented||!e.target.closest('.photo'))return
-  const focus=e.button===0&&(e.ctrlKey||e.metaKey)
-  viewer.classList.toggle('immersive',focus)
-  if(!focus)return
+  const card=e.target.closest('.photo')
+  if(!card||e.defaultPrevented)return
+  if(pending){e.stopPropagation();return}
+  if(e.button!==0||!(e.ctrlKey||e.metaKey))return
+  e.stopPropagation()
   settle()
-  wake()
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
-  const x=e.detail?e.clientX:innerWidth/2
-  const y=e.detail?e.clientY:innerHeight/2
-  const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))
-  // The normal photo handler opens the dialog before this microtask runs.
-  queueMicrotask(()=>{
-   if(!viewer.open)return
-   const timing={duration:780,easing:'cubic-bezier(.18,.62,.24,1)'}
-   viewer.animate([0,radius].map(r=>({clipPath:'circle('+r+'px at '+x+'px '+y+'px)'})),timing)
-   wave.style.left=x+'px'
-   wave.style.top=y+'px'
-   wave.style.width=wave.style.height=2*radius+'px'
-   wave.animate([{transform:'scale(.01)',opacity:.85},{transform:'scale(1)',opacity:0}],timing)
+  pending=true
+  const image=new Image()
+  image.src=card.querySelector('img').dataset.full
+  const ready=image.decode().catch(()=>{})
+  let done=false
+  function open(){
+   if(done)return
+   done=true
+   clearTimeout(timer)
+   pending=false
+   if(document.querySelector('dialog[open]'))return
+   viewer.classList.add('immersive')
+   card.click()
+   viewer.querySelector('img').getAnimations().forEach(a=>a.cancel())
+   wake()
+  }
+  let timer
+  const at=e.detail?{x:e.clientX,y:e.clientY}:{x:innerWidth/2,y:innerHeight/2}
+  function start(){
+   if(done)return
+   clearTimeout(timer)
+   timer=setTimeout(open,3500)
+   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){
+    ready.then(open)
+    return
+   }
+   try{
+    if(window.gallerySweep?.(at,ready,open))return
+   }catch(error){console.warn('Gallery sweep unavailable',error)}
+   ready.then(open)
+  }
+  const band=document.querySelector('body > [data-sweep-band]')
+  if(!band)return start()
+  const observer=new MutationObserver(()=>{
+   if(band.isConnected)return
+   observer.disconnect()
+   requestAnimationFrame(start)
   })
- })
+  observer.observe(document.body,{childList:true})
+  timer=setTimeout(()=>{observer.disconnect();open()},4500)
+ },true)
  function seek(index){
   rack.scrollLeft=limit()*index/Math.max(1,cards.length-1)
  }
