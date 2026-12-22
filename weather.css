@@ -55,13 +55,12 @@ dialog:has(#sky-settings) article p{display:none}
  .skyscape .skyline{width:122%;left:-11%;bottom:10px;max-width:none}
 }
 
-/* Shared paper sky for the landscape and weather picker. */
-.sky-detail{position:absolute;right:5%;top:3%;width:clamp(90px,14%,166px)}
-.sky-detail .weather-sketch,#sky-settings output .weather-sketch{
+/* Weather picker preview. */
+#sky-settings output .weather-sketch{
  width:100%;display:block;overflow:visible;color:#dc762e;stroke-width:2.3
 }
 #sky-settings output .weather-sketch{position:absolute;right:3%;top:3%;width:min(26%,108px);z-index:1}
-.night :is(.sky-detail,#sky-settings output) .weather-sketch{color:#ffdb86}
+.night #sky-settings output .weather-sketch{color:#ffdb86}
 .sky-bank{fill:#f5f7fa;stroke:#728ba1}
 .night .sky-bank{fill:#404b63;stroke:#aec0d5}
 [data-sky=rain] .sky-bank{fill:#a1b7c9;stroke:#526d89}
@@ -72,7 +71,6 @@ dialog:has(#sky-settings) article p{display:none}
 .fork{stroke:#bf721e}
 [data-sky=storm] .fog{fill:#71859d}
 [data-sky=cloud] .orb{opacity:.52}
-[data-sky=clear] .sky-detail{display:none}
 [data-sky=clear] .hero:before{--shade:#ffcc6330}
 .night[data-sky=clear] .hero:before{--shade:#617cbe30}
 @media(prefers-reduced-motion:no-preference){
@@ -87,4 +85,3 @@ dialog:has(#sky-settings) article p{display:none}
  @keyframes sky-drip{from{transform:translate(2px,-4px);opacity:.9}to{transform:translate(-3px,8px);opacity:.12}}
  @keyframes sky-glint{to{opacity:.55}}
 }
-@media(max-width:600px){.sky-detail{top:0;right:0;width:72px}}

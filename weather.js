@@ -63,7 +63,6 @@
    for(const b of settings.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.value===(b.dataset.setting==='light'?light:sky)))
   }
   if(previous!==period+weather){
-   if(scene)scene.querySelector('.sky-detail').innerHTML=vignette(weather,night)
    previous=period+weather
    redraw?.()
   }
@@ -120,7 +119,7 @@
    </g>
    <g class="fog"><path d="M548 51q1-12 19-11 5-26 31-9 17-6 20 9 21-2 24 10Z M568 58h32m6 0h10"/>
    <path d="M842 26q3-10 16-8 15-20 29 1 12 0 14 8l-59-1Z"/></g>
-   </svg><div class="sky-detail"></div><canvas></canvas>`
+   </svg><canvas></canvas>`
    clock.closest('.hero').append(scene)
    animateSky(scene.querySelector('canvas'))
   }
@@ -130,6 +129,86 @@
   const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
   const drops=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()])
   let frame=0,visible=true,w=0,h=0,bolt=0,next=0,lastSky
+  const puff=new Path2D('M3 33C-4 21 6 14 19 16C25-5 55-4 61 13Q78 7 84 22Q105 21 105 34Q56 37 3 33ZM21 42h42m7 0h10')
+  let strike,side=1
+  // Subdivide each channel once per strike so the branches stay still as the light fades.
+  function makeStrike(){
+   const paths=[new Path2D(),new Path2D(),new Path2D()]
+   const length=h*(.56+Math.random()*.26)
+   const start=w*(side ? .87+Math.random()*.055 : .37+Math.random()*.13)
+   function channel(x,y,len,angle,level){
+    const path=paths[level]
+    const end=Math.max(.055*w,Math.min(.945*w,x+len*Math.sin(angle)))
+    const points=[[x,y]]
+    function split(ax,ay,bx,by,n){
+     if(!n){points.push([bx,by]);return}
+     const dx=bx-ax,dy=by-ay
+     const rough=(Math.random()-.5)*.53
+     const mx=(ax+bx)/2+dy*rough,my=(ay+by)/2-dx*rough
+     split(ax,ay,mx,my,n-1)
+     split(mx,my,bx,by,n-1)
+    }
+    split(x,y,end,y+len*Math.cos(angle),7-level)
+    path.moveTo(x,y)
+    for(const point of points)path.lineTo(...point)
+    if(level===2||len<25)return
+    const count=level===0?9:3
+    for(let i=0;i<count;i++){
+     const fraction=.08+.8*(i+Math.random())/count
+     const [px,py]=points[Math.floor(fraction*(points.length-1))]
+     const turn=(i%2?1:-1)*(.4+Math.random()*.82)
+     channel(px,py,len*(.12+.32*Math.random())*(1-.52*fraction),angle*.5+turn,level+1)
+    }
+   }
+   channel(start,-3,length,(side?1:-1)*(.04+Math.random()*.15),0)
+   return paths
+  }
+  function lightning(now,night){
+   if(now>=next){
+    bolt=now
+    next=now+3900+Math.random()*2700
+    side=1-side
+    strike=makeStrike()
+   }
+   const phase=(now-bolt)/1150
+   if(phase>=1||!strike)return
+   ctx.save()
+   ctx.lineJoin='round'
+   const energy=Math.min(1,phase*22)*(1-phase)**1.65
+   for(let level=2;level>=0;level--){
+    const width=[2.1,1.15,.65][level]
+    const power=energy*[1,.83,.55][level]
+    for(const [size,alpha,color] of [
+     [10,.08,night?'#799dff':'#4758a2'],[4,.2,night?'#a6caff':'#526bac'],
+     [1.9,.86,night?'#a4caff':'#697ca8'],[1,1,'#fff']
+    ]){
+     ctx.lineWidth=width*size
+     ctx.globalAlpha=power*alpha
+     ctx.strokeStyle=color
+     ctx.stroke(strike[level])
+    }
+   }
+   ctx.restore()
+  }
+  function clouds(t,night){
+   ctx.strokeStyle=night?'#bcd6ed':'#678699'
+   ctx.fillStyle=night?'#647798':'#c1d9eb'
+   for(let i=0;i<7;i++){
+    const [u,v,z]=drops[i]
+    const x=((i*.38+t*(.012+.009*z))%1)*(w+220)-160
+    const y=h*(.03+(i%4)*.19+.04*Math.sin(t*.4+v*6))
+    ctx.save()
+    ctx.translate(x,y)
+    const scale=(.65+u)*Math.min(1.2,w/750)
+    ctx.scale(scale,scale)
+    ctx.globalAlpha=.2
+    ctx.fill(puff)
+    ctx.globalAlpha=.48
+    ctx.lineWidth=1.6
+    ctx.stroke(puff)
+    ctx.restore()
+   }
+  }
   function draw(now){
    frame=0
    ctx.clearRect(0,0,w,h)
@@ -148,23 +227,39 @@
      ctx.lineWidth=.8+z
      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(storm?8+z*7:1.5),y+(storm?18+z*17:5+z*6));ctx.stroke()
     }
-    if(storm&&!reduce.matches){
-     if(now>next){bolt=now;next=now+4200+Math.random()*3400}
-     if(now-bolt<900){
-      ctx.save();ctx.translate(w*.91,h*.04);ctx.scale(h/600,h/600)
-      ctx.strokeStyle=night?'#ffe5ac':'#e79837';ctx.shadowColor='#ffbe57';ctx.shadowBlur=14
-      ctx.globalAlpha=.9*(1-(now-bolt)/900);ctx.lineWidth=2.4
-      ctx.beginPath();for(const p of [[0,0],[-22,42],[-12,38],[-46,86],[-28,78],[-55,135]])ctx.lineTo(...p)
-      ctx.moveTo(-36,72);ctx.lineTo(-55,77);ctx.lineTo(-61,93);ctx.stroke();ctx.restore()
-     }
-    }
+    if(storm&&!reduce.matches)lightning(now,night)
+   }else if(body.dataset.sky==='cloud'){
+    clouds(t,night)
    }else{
-    if(body.dataset.sky==='cloud')return
+    if(!night){
+     ctx.save()
+     ctx.globalAlpha=.17+.04*Math.sin(t*.7)
+     const glow=body.dataset.period==='sunset'?'#ff9d48':'#ffda70'
+     ctx.transform(1,0,-.31*w/h,1,0,0)
+     for(let i=0;i<4;i++){
+      const x=w*(.33+i*.26+.035*Math.sin(t*.28+i))
+      const radius=w*(.04+.035*(i%2))
+      const beam=ctx.createLinearGradient(x-radius,0,x+radius,0)
+      beam.addColorStop(0,glow+'00')
+      beam.addColorStop(.5,glow)
+      beam.addColorStop(1,glow+'00')
+      ctx.fillStyle=beam
+      ctx.fillRect(x-radius,0,2*radius,h)
+     }
+     ctx.restore()
+    }
     ctx.fillStyle=night?'#ffdc87':'#ec9a37'
     for(let i=0;i<26;i++){
      const [u,v,z]=drops[i]
      ctx.globalAlpha=(night ? .54 : .36)+.32*Math.sin(6*v+t*(.7+z))
-     ctx.beginPath();ctx.arc(u*w+9*Math.sin(t+u*40),h*(.12+.8*v)+6*Math.cos(z*40+t),1+1.4*z,0,Math.PI*2);ctx.fill()
+     const x=u*w+14*Math.sin(t*.65+u*40),y=h*(.09+.83*v)+10*Math.cos(z*40+t*.7)
+     ctx.beginPath()
+     if(i%4===0){
+      const r=4+4*z
+      ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r)
+      ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r)
+     }else ctx.arc(x,y,1+1.4*z,0,Math.PI*2)
+     ctx.fill()
     }
    }
    if(!reduce.matches)frame=requestAnimationFrame(draw)
@@ -172,7 +267,7 @@
   redraw=()=>{cancelAnimationFrame(frame);draw(performance.now())}
   new ResizeObserver(()=>{
    const scale=Math.min(devicePixelRatio,2)
-   w=canvas.clientWidth;h=canvas.clientHeight
+   w=canvas.clientWidth;h=canvas.clientHeight;next=0
    canvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);redraw()
   }).observe(canvas)
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;redraw()}).observe(canvas)
