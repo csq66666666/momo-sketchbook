@@ -14,7 +14,6 @@ const css='@import "tailwindcss" source(none);\n@custom-variant dark (&:where(.d
 execFileSync(process.execPath,['node_modules/@tailwindcss/cli/dist/index.mjs','-i','-','-o',vendor+'examples.css','--minify'],{input:css})
 const shared={absWorkingDir:process.cwd(),bundle:true,minify:true,charset:'utf8',jsx:'automatic',target:'es2022',format:'iife',legalComments:'inline',
  nodePaths:[path.resolve('node_modules')],alias:{'@':src},define:{'process.env.NODE_ENV':'"production"'}}
-await build({...shared,entryPoints:['sweep.js'],outfile:vendor+'sweep.js'})
 const imports=ids.map((id,i)=>'import Ex'+i+' from "@/docs/demos/'+id+'";').join('\n')
 const demos=ids.map((id,i)=>JSON.stringify(id)+':Ex'+i).join(',')
 const code=imports+'\nconst demos={'+demos+'};\n'+fs.readFileSync('gallery.jsx','utf8')

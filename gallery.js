@@ -74,7 +74,6 @@
   }
  },true)
  const viewer=document.querySelector('#viewer')
- let pending=false
  let idle
  function wake(){
   if(!viewer.classList.contains('immersive'))return
@@ -91,50 +90,10 @@
  rack.addEventListener('click',e=>{
   const card=e.target.closest('.photo')
   if(!card||e.defaultPrevented)return
-  if(pending){e.stopPropagation();return}
   if(e.button!==0||!(e.ctrlKey||e.metaKey))return
-  e.stopPropagation()
   settle()
-  pending=true
-  const image=new Image()
-  image.src=card.querySelector('img').dataset.full
-  const ready=image.decode().catch(()=>{})
-  let done=false
-  function open(){
-   if(done)return
-   done=true
-   clearTimeout(timer)
-   pending=false
-   if(document.querySelector('dialog[open]'))return
-   viewer.classList.add('immersive')
-   card.click()
-   viewer.querySelector('img').getAnimations().forEach(a=>a.cancel())
-   wake()
-  }
-  let timer
-  const at=e.detail?{x:e.clientX,y:e.clientY}:{x:innerWidth/2,y:innerHeight/2}
-  function start(){
-   if(done)return
-   clearTimeout(timer)
-   timer=setTimeout(open,3500)
-   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches){
-    ready.then(open)
-    return
-   }
-   try{
-    if(window.gallerySweep?.(at,ready,open))return
-   }catch(error){console.warn('Gallery sweep unavailable',error)}
-   ready.then(open)
-  }
-  const band=document.querySelector('body > [data-sweep-band]')
-  if(!band)return start()
-  const observer=new MutationObserver(()=>{
-   if(band.isConnected)return
-   observer.disconnect()
-   requestAnimationFrame(start)
-  })
-  observer.observe(document.body,{childList:true})
-  timer=setTimeout(()=>{observer.disconnect();open()},4500)
+  viewer.classList.add('immersive')
+  wake()
  },true)
  function seek(index){
   rack.scrollLeft=limit()*index/Math.max(1,cards.length-1)
