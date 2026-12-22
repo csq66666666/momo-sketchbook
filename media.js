@@ -21,7 +21,15 @@
   const source=photos[index].querySelector('img'),picture=viewer.querySelector('img')
   picture.src=source.dataset.full || source.src
   picture.alt=source.alt
-  viewer.querySelector('output').textContent=(photos[index].querySelector('span').firstChild.textContent || source.alt)+' · '+(index+1)+' / '+photos.length
+  const output=viewer.querySelector('output')
+  const title=photos[index].querySelector('span').firstChild.textContent || source.alt
+  if(viewer.classList.contains('sketch-viewer')){
+   const number=document.createElement('b')
+   number.textContent=String(index+1).padStart(2,'0')
+   const total=document.createElement('small')
+   total.textContent=' / '+photos.length
+   output.replaceChildren(title+' ',number,total)
+  }else output.textContent=title+' · '+(index+1)+' / '+photos.length
   if(!reduced.matches)picture.animate([{opacity:.45,scale:.97},{opacity:1,scale:1}],220)
  }
  photos.forEach((card,i)=>card.onclick=()=>{

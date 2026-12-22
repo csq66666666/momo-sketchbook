@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="media.css?v=2">
 <link rel="stylesheet" href="explore.css?v=3">
 <link rel="stylesheet" href="weather.css">
-<link rel="stylesheet" href="glass.css?v=18">
+<link rel="stylesheet" href="glass.css?v=19">
 <body id="home">
 <script src="weather.js?v=2"></script>
 <script src="turn.js?v=10"></script>
@@ -32,9 +32,12 @@
 <main class="exhibit">
 <section>
 <h1 class="chapter">画廊 <em>Gallery</em></h1>
+<div class="art-toolbar">
 <div class="art-views" role="group" aria-label="展示方式">
 <button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8v8M22 8v8M5 5h14v14H5Z"/></svg>挂画墙</button>
 <button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v6H3ZM14 4h7v6h-7ZM3 14h7v6H3ZM14 14h7v6h-7Z"/></svg>铺开看</button>
+</div>
+<p class="art-hint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4l6-1m6 0 6 1v5M3 15v6l6-1m6 1 6-1v-5"/></svg><kbd>Ctrl</kbd> + 单击<span>全屏赏画</span></p>
 </div>
 <div class="hanging" role="region" aria-label="画作">
 <button id="photo-230" class="photo" aria-label="放大查看星轨列车"><img loading="lazy" decoding="async" src="assets/gallery/230-small.webp" data-full="assets/gallery/230.webp" alt="车窗上映出旅客的侧脸和发光的星球"><span>星轨列车<small>01 ↗</small></span></button>
@@ -59,7 +62,7 @@
 <button id="photo-225" class="photo" aria-label="放大查看月球售货机"><img loading="lazy" decoding="async" src="assets/gallery/225-small.webp" data-full="assets/gallery/225.webp" alt="宇航员坐在月面上的红色售货机旁"><span>月球售货机<small>20 ↗</small></span></button>
 <button id="photo-227" class="photo" aria-label="放大查看来自地球的照片"><img loading="lazy" decoding="async" src="assets/gallery/227-small.webp" data-full="assets/gallery/227.webp" alt="女子在太空舱里端详一张照片"><span>来自地球的照片<small>21 ↗</small></span></button>
 </div>
-<p class="art-hint"><span>按住左键拖动 · </span>单击放大 · Ctrl + 单击专注欣赏</p>
+<p class="art-drag">← 按住左键拖动 · 单击放大 →</p>
 </section></main>
 <footer>© 2026 CSQ666<a href="#home">回到顶部 ↑</a></footer>
 <dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
@@ -68,10 +71,10 @@
 <script src="app.js?v=8"></script>
 <script src="motion.js?v=9"></script>
 <script src="cord.js?v=2"></script>
-<script src="media.js?v=2"></script>
+<script src="media.js?v=3"></script>
 <script src="catalog.js?v=10"></script>
 <script src="search.js?v=10"></script>
 <script src="sounds.js"></script>
 <script src="explore.js?v=3"></script>
 <script src="glass.js?v=6"></script>
-<script src="gallery.js?v=9"></script></body></html>
+<script src="gallery.js?v=10"></script></body></html>

@@ -186,21 +186,38 @@ html:has(#viewer.immersive[open]){overflow:hidden}
  background:#101113;color:#fffaf0;
 }
 #viewer.immersive::backdrop{background:transparent;backdrop-filter:none}
-#viewer.immersive img{position:absolute;inset:0;margin:auto;width:94vw;height:88dvh;object-fit:contain}
-#viewer.immersive .viewer-controls,#viewer.immersive .dismiss{
- position:absolute;z-index:2;color:#fffaf0;background:#161719cf;border:1px solid #ffffff30;
- box-shadow:none;transition:opacity .32s;
+#viewer.immersive img{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+#viewer.sketch-viewer .viewer-controls,#viewer.sketch-viewer .viewer-controls button,#viewer.sketch-viewer .dismiss{
+ background:none;box-shadow:none;backdrop-filter:none;border:0;color:inherit;
 }
-#viewer.immersive .viewer-controls{inset:auto 0 12px}
-#viewer.immersive .dismiss{top:14px;right:16px;border-radius:50%}
-#viewer.immersive .viewer-controls button{background:none;color:inherit;border:0;box-shadow:none}
-#viewer.immersive.quiet :is(.viewer-controls,.dismiss,#cursor){opacity:0}
-.art-hint{text-align:center;font-size:14px;opacity:.68}
+#viewer.sketch-viewer .viewer-controls{gap:16px;padding:2px 8px}
+#viewer.sketch-viewer output{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+#viewer.sketch-viewer output b,#viewer.sketch-viewer output small{font:25px/1 pen,cursive}
+#viewer.sketch-viewer output b{position:relative;margin-left:8px;rotate:-6deg}
+#viewer.sketch-viewer output b:after{content:"";position:absolute;inset:-2px -7px;border:2px solid var(--orange);border-radius:53% 44% 56% 47%;rotate:-6deg}
+#viewer.sketch-viewer output small{margin:0 0 0 3px;font-size:21px}
+#viewer.sketch-viewer svg,.art-hint svg{width:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#viewer.sketch-viewer .prev svg{rotate:180deg}
+#viewer.sketch-viewer button:hover{color:var(--orange);scale:1.1}
+#viewer.immersive .viewer-controls,#viewer.immersive .dismiss{
+ position:absolute;z-index:2;filter:drop-shadow(0 1px 3px #000);transition:opacity .32s;
+}
+#viewer.immersive .viewer-controls{inset:auto 0 14px}
+#viewer.immersive .dismiss{top:14px;right:16px}
+#viewer.immersive:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0005,transparent 12%,transparent 82%,#0009);transition:opacity .32s}
+#viewer.immersive.quiet:before,#viewer.immersive.quiet :is(.viewer-controls,.dismiss,#cursor){opacity:0}
+.art-toolbar{position:relative}
+.art-hint{position:absolute;right:1%;top:0;margin:0;display:flex;align-items:center;gap:6px;font-size:13px;rotate:-2deg}
+.art-hint svg{width:18px;color:var(--orange)}
+.art-hint kbd{font:20px/1 pen,cursive;padding:3px 7px;border:1.5px solid;border-radius:6px 4px 7px 3px;box-shadow:1px 2px}
+.art-hint span{border-bottom:2px solid var(--orange);border-radius:30%;padding:2px}
+.art-drag{text-align:center;font-size:13px;opacity:.62}
+@media(max-width:800px){.art-hint{position:static;justify-content:center;margin-top:14px}}
 .hanging.spread{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,3vw,48px) 2.5%;background:none;overflow:visible;padding:34px 0}
 .hanging.spread .photo{grid-column:span 2;margin:0;rotate:0deg;padding:6px 6px 0}
 .hanging.spread .photo:nth-child(5n+4),.hanging.spread .photo:nth-child(5n){grid-column:span 3}
 .hanging.spread .photo:last-child:nth-child(5n+1){grid-column:1/-1}
-.hanging.spread .photo:before,.spread+.art-hint span{display:none}
+.hanging.spread .photo:before,.spread+.art-drag{display:none}
 .hanging.spread span{padding:10px 5px;font-size:15px}
 @media(max-width:760px){
  .hanging.spread{grid-template-columns:1fr}
@@ -244,7 +261,7 @@ html:has(#viewer.immersive[open]){overflow:hidden}
 @media(hover:none){
  .hanging{scroll-snap-type:x mandatory}
  .hanging .photo{scroll-snap-align:center}
- .art-hint{display:none}
+ .art-hint,.art-drag{display:none}
 }
 .exhibit .chapter{font-family:"Microsoft YaHei",sans-serif;font-weight:800}
 body .note-find label,body .catalog-field{background:transparent;box-shadow:none;backdrop-filter:none;border:1.5px solid var(--black);border-radius:10px 15px 9px 12px}

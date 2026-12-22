@@ -78,6 +78,18 @@
   }
  },true)
  const viewer=document.querySelector('#viewer')
+ viewer.classList.add('sketch-viewer')
+ for(const button of viewer.querySelectorAll('.viewer-controls button')){
+  button.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 24"><path d="M4 12Q19 10 35 12M25 4Q29 9 36 12Q31 14 25 20"/></svg>'
+ }
+ let fullscreenOwned=false
+ const root=document.documentElement
+ document.addEventListener('fullscreenchange',()=>{
+  if(fullscreenOwned&&document.fullscreenElement!==root){
+   fullscreenOwned=false
+   if(viewer.open)viewer.close()
+  }
+ })
  let idle
  function wake(){
   if(!viewer.classList.contains('immersive'))return
@@ -89,6 +101,8 @@
  viewer.addEventListener('keydown',wake)
  viewer.addEventListener('close',()=>{
   clearTimeout(idle)
+  if(fullscreenOwned&&document.fullscreenElement===root)document.exitFullscreen().catch(()=>{})
+  fullscreenOwned=false
   viewer.classList.remove('immersive','quiet')
  })
  rack.addEventListener('click',e=>{
@@ -96,6 +110,15 @@
   if(!card||e.defaultPrevented)return
   if(e.button!==0||!(e.ctrlKey||e.metaKey))return
   settle()
+  if(document.fullscreenEnabled&&!document.fullscreenElement){
+   root.requestFullscreen({navigationUI:'hide'}).then(()=>{
+    if(!viewer.open||!viewer.classList.contains('immersive')){
+     if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{})
+     return
+    }
+    fullscreenOwned=true
+   }).catch(()=>{}) // Embedded browsers can restrict fullscreen. Keep the viewport viewer.
+  }
   viewer.classList.add('immersive')
   wake()
  },true)

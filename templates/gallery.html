@@ -1,12 +1,15 @@
 <main class="exhibit">
 <section>
 <h1 class="chapter">画廊 <em>Gallery</em></h1>
+<div class="art-toolbar">
 <div class="art-views" role="group" aria-label="展示方式">
 <button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8v8M22 8v8M5 5h14v14H5Z"/></svg>挂画墙</button>
 <button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h7v6H3ZM14 4h7v6h-7ZM3 14h7v6H3ZM14 14h7v6h-7Z"/></svg>铺开看</button>
 </div>
+<p class="art-hint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4l6-1m6 0 6 1v5M3 15v6l6-1m6 1 6-1v-5"/></svg><kbd>Ctrl</kbd> + 单击<span>全屏赏画</span></p>
+</div>
 <div class="hanging" role="region" aria-label="画作">
 {{cards}}
 </div>
-<p class="art-hint"><span>按住左键拖动 · </span>单击放大 · Ctrl + 单击专注欣赏</p>
+<p class="art-drag">← 按住左键拖动 · 单击放大 →</p>
 </section></main>
