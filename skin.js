@@ -242,16 +242,50 @@
   }
  }
 
- let switching=false
+ let switching=false,pending=null
+ function releaseSwitch(){
+  switching=false
+  const request=pending
+  pending=null
+  if(request)switchToMode(...request)
+ }
+ function afterWave(){
+  // The kit keeps its renderer busy beyond the DOM change.
+  const band=document.querySelector('body > [data-sweep-band]')
+  if(!band){releaseSwitch();return}
+  const observer=new MutationObserver(()=>{if(!band.isConnected)finish()})
+  const timeout=setTimeout(finish,6500)
+  function finish(){
+   clearTimeout(timeout)
+   observer.disconnect()
+   requestAnimationFrame(releaseSwitch)
+  }
+  observer.observe(document.body,{childList:true})
+ }
+ function ripple(button,mode){
+  const rect=button.getBoundingClientRect()
+  const x=rect.left+rect.width/2,y=rect.top+rect.height/2
+  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+  const color={ink:'#ff945b',liquid:'#b5cdff',gemini:'#74ccff'}[mode]
+  const wave=document.createElement('div')
+  wave.dataset.waveFallback=''
+  Object.assign(wave.style,{position:'fixed',pointerEvents:'none',zIndex:2147483000,
+   width:'200px',height:'200px',left:x-100+'px',top:y-100+'px',borderRadius:'50%',
+   background:'radial-gradient(circle closest-side,transparent 48%,'+color+'77 84%,#ffffffbd 93%,transparent 100%)'})
+  document.body.append(wave)
+  wave.animate([{transform:'scale(.1)'},{transform:'scale('+radius/78+')',opacity:0}],
+   {duration:750,easing:'cubic-bezier(.2,.6,.3,1)'}).finished.finally(()=>wave.remove())
+ }
  async function switchToMode(targetMode,triggerEl=geminiBtn){
-  if(switching||currentSkin()===targetMode)return
+  if(switching){pending=[targetMode,triggerEl];return}
+  if(currentSkin()===targetMode)return
   switching=true
   if(targetMode==='gemini'){
    geminiBtn.setAttribute('aria-busy','true')
    const ready=await loadGemini(false)
    geminiBtn.removeAttribute('aria-busy')
    if(!ready){
-    switching=false
+    releaseSwitch()
     geminiLoading=null
     geminiBtn.title='Gemini 未能加载，点击重试'
     return
@@ -261,27 +295,24 @@
   function change(){
    if(applied)return
    applied=true
-   switching=false
    remember(targetMode)
    renderMode(targetMode)
    window.scrollTo({top:0,behavior:'instant'})
+   afterWave()
   }
   if(!reduce.matches&&document.startViewTransition){
    const useGemini=currentSkin()==='gemini'||targetMode==='gemini'
    const api=await (useGemini?loadGemini(false):window.loadSketchWidgets())
    try{
     if(useGemini?api?.sweepToSkin?.(triggerEl,targetMode,Promise.resolve(),change):api?.sweepTheme?.(triggerEl,targetMode==='liquid',change)){
-     setTimeout(change,1800)
+     setTimeout(change,3600)
      return
     }
    }catch{}
   }
 
+  if(!reduce.matches)ripple(triggerEl,targetMode)
   change()
-  if(!reduce.matches){
-   const target=targetMode==='gemini'?geminiRoot:targetMode==='liquid'?room:document.querySelector('main:not(#light-room):not(#gemini-root)')
-   target?.animate?.([{opacity:.4,translate:'0 7px'},{opacity:1,translate:'0 0'}],{duration:370,easing:'cubic-bezier(.2,.75,.25,1)'})
-  }
  }
 
  for(const type of ['pointerenter','focus']){
