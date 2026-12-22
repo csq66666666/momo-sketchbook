@@ -6,6 +6,7 @@
  let spread=false,position=0
  views.forEach((button,i)=>button.onclick=()=>{
   if(spread===Boolean(i))return
+  settle()
   if(!spread)position=rack.scrollLeft/Math.max(1,limit())
   spread=Boolean(i)
   drag=null
@@ -34,11 +35,14 @@
   const axis=n=>Math.max(-1,Math.min(1,2*n-1))
   const x=axis((e.clientX-bounds.left+rack.scrollLeft-card.offsetLeft)/card.offsetWidth)
   const y=axis((e.clientY-bounds.top+rack.scrollTop-card.offsetTop)/card.offsetHeight)
-  const strength=Math.min(1,540/card.offsetWidth)
-  card.style.setProperty('--pitch',(-y*5*strength)+'deg')
-  card.style.setProperty('--yaw',(x*7*strength)+'deg')
-  card.style.setProperty('--shade-x',(-x*9)+'px')
-  card.style.setProperty('--shade-y',(12-y*6)+'px')
+  const strength=Math.min(1,510/card.offsetWidth)
+  const set=(name,value,unit='deg')=>card.style.setProperty('--'+name,value.toFixed(2)+unit)
+  set('pitch',(spread?-y*14:-5-y*6)*strength)
+  set('yaw',x*(spread?18:14)*strength)
+  set('swing',x*(spread?3:-5)*strength)
+  set('shade-x',-x*17,'px')
+  set('shade-y',20-y*9,'px')
+  set('depth',Math.min(1,card.offsetWidth/900)*1400+400,'px')
   card.classList.add('lifted')
  }
  cards.forEach(card=>{

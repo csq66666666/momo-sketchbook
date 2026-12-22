@@ -207,22 +207,34 @@ html:has(#viewer.immersive[open]){overflow:hidden}
  .hanging.spread .photo:nth-child(n){grid-column:1}
 }
 @media(prefers-reduced-motion:no-preference){
+ .hanging:not(.spread){padding-bottom:68px;margin-bottom:-36px}
  .hanging .photo{
   transform-style:preserve-3d;
-  transition:transform .42s cubic-bezier(.2,.9,.3,1.25),rotate .32s,box-shadow .32s;
+  transition:transform .72s cubic-bezier(.2,.9,.3,1.4),rotate .32s,box-shadow .36s;
+  transition-timing-function:linear(0,.45 9%,.93 19%,1.17 30%,1.1 39%,.96 54%,.98 64%,1.015 76%,1),ease,ease;
  }
- .hanging.spread .photo{transform-origin:center}
- .hanging .photo:is(.lifted){
-  z-index:1;rotate:0deg;
-  transform:perspective(1250px) translateY(-5px) rotateX(var(--pitch)) rotateY(var(--yaw));
-  box-shadow:0 2px #deceaf,0 3px #695640,var(--shade-x) var(--shade-y) 18px #30200e38;
-  transition-duration:.13s,.24s,.18s;
-  transition-timing-function:ease-out;
+ .hanging.spread .photo{transform-origin:center;--lift:-12px;--zoom:1.045}
+ .hanging .photo.lifted{
+  z-index:2;rotate:0deg;
+  transform:perspective(var(--depth)) translateY(var(--lift,0px)) rotateZ(var(--swing)) rotateX(var(--pitch)) rotateY(var(--yaw)) scale(var(--zoom,1));
+  box-shadow:0 2px #f4e5c9,0 4px #ad9675,0 5px #695640,var(--shade-x) var(--shade-y) 24px #30200e47;
+  transition:transform .16s ease-out,rotate .22s,box-shadow .18s;
  }
- .hanging .photo :is(img,span,small){transition:transform .28s ease-out}
- .hanging .photo.lifted img{transform:translateZ(5px)}
- .hanging .photo.lifted span{transform:translateZ(10px)}
- .hanging .photo.lifted small{transform:translate(2px,-2px) rotate(-7deg);color:var(--orange)}
+ .hanging .photo :is(img,span,small),.hanging .photo:before{transition:transform .32s cubic-bezier(.2,.9,.3,1.6)}
+ .hanging .photo.lifted:before{transform:translateZ(9px) rotate(-12deg)}
+ .hanging .photo.lifted img{transform:translateZ(8px)}
+ .hanging .photo.lifted span{transform:translateZ(16px)}
+ .hanging .photo.lifted small{transform:translate(-4px,-3px) rotate(-14deg) scale(1.24);color:var(--orange)}
+ .hanging .photo:after{
+  content:'✦';position:absolute;top:0;right:4%;pointer-events:none;color:#ff672e;
+  font:36px/1 Georgia,serif;text-shadow:1px 2px #fff4d9;opacity:0;
+ }
+ .hanging .photo.lifted:after{animation:print-star .62s ease-out}
+ @keyframes print-star{
+  0%{transform:translate3d(0,8px,24px) rotate(-45deg) scale(.2)}
+  35%{opacity:1;transform:translate3d(4px,-17px,24px) rotate(6deg) scale(1.1)}
+  100%{opacity:0;transform:translate3d(10px,-32px,24px) rotate(40deg) scale(.5)}
+ }
 }
 @media(max-width:760px),(hover:none){
  .hanging{--frame:86%}
