@@ -199,9 +199,9 @@ def render():
     gallery = media[:media.index('<main class="media">')].replace('<!doctype html>', '<!doctype html>\n'+MARK)
     gallery = gallery.replace('影像 · CSQ666', '画廊 · CSQ666').replace('CSQ666 的影像集，收录手绘短片、光影练习和日常插画。', 'CSQ666 的挂画墙，浏览光影习作和手绘插画。')
     gallery = gallery.replace('class="active" aria-current="page" href="media.html"', 'href="media.html"').replace('href="gallery.html"', 'class="active" aria-current="page" href="gallery.html"')
-    gallery = gallery.replace("glass.css?v=10", "glass.css?v=13")
+    gallery = gallery.replace("glass.css?v=10", "glass.css?v=14")
     gallery += read("templates/gallery.html").replace("{{cards}}", "\n".join(cards))
-    pages["gallery.html"] = gallery + media[media.index("<footer>"):].replace("</body>", '<script src="gallery.js?v=4"></script></body>')
+    pages["gallery.html"] = gallery + media[media.index("<footer>"):].replace("</body>", '<script src="gallery.js?v=5"></script></body>')
     results.append(result("影像", "gallery.html", "画廊", "一面挂满光影习作和插画的墙", "挂画墙 展览"))
     for name in ("works.html", "media.html", "about.html"):
         parser = Catalog(name, results)

@@ -15,6 +15,40 @@
   if(!spread)rack.scrollLeft=position*limit()
  })
  let drag=null, moved=false
+ const canTilt=matchMedia('(any-hover:hover) and (prefers-reduced-motion:no-preference)')
+ let lifted=null
+ function settle(){
+  if(!lifted)return
+  lifted.classList.remove('lifted')
+  lifted=null
+ }
+ function tilt(e){
+  if(!canTilt.matches||drag||e.buttons||e.pointerType!=='mouse')return
+  const card=e.currentTarget
+  if(lifted!==card){
+   settle()
+   lifted=card
+  }
+  // Measure against the untransformed layout to keep the tilt stable.
+  const bounds=rack.getBoundingClientRect()
+  const axis=n=>Math.max(-1,Math.min(1,2*n-1))
+  const x=axis((e.clientX-bounds.left+rack.scrollLeft-card.offsetLeft)/card.offsetWidth)
+  const y=axis((e.clientY-bounds.top+rack.scrollTop-card.offsetTop)/card.offsetHeight)
+  const strength=Math.min(1,540/card.offsetWidth)
+  card.style.setProperty('--pitch',(-y*5*strength)+'deg')
+  card.style.setProperty('--yaw',(x*7*strength)+'deg')
+  card.style.setProperty('--shade-x',(-x*9)+'px')
+  card.style.setProperty('--shade-y',(12-y*6)+'px')
+  card.classList.add('lifted')
+ }
+ cards.forEach(card=>{
+  card.addEventListener('pointermove',tilt)
+  card.addEventListener('pointerleave',settle)
+ })
+ canTilt.addEventListener('change',settle)
+ window.addEventListener('blur',settle)
+ rack.addEventListener('scroll',settle)
+ rack.addEventListener('pointerdown',settle)
  rack.addEventListener('dragstart',e=>e.preventDefault())
  rack.addEventListener('pointerdown',e=>{
   moved=false

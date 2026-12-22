@@ -191,8 +191,22 @@ dialog:has(#quick)::backdrop{background:#211d174a}
  .hanging.spread .photo:nth-child(n){grid-column:1}
 }
 @media(prefers-reduced-motion:no-preference){
- .hanging .photo{transition:rotate .35s,translate .35s}
- .hanging .photo:hover{translate:0 -4px;rotate:0deg}
+ .hanging .photo{
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.9,.3,1.25),rotate .32s,box-shadow .32s;
+ }
+ .hanging.spread .photo{transform-origin:center}
+ .hanging .photo:is(.lifted){
+  z-index:1;rotate:0deg;
+  transform:perspective(1250px) translateY(-5px) rotateX(var(--pitch)) rotateY(var(--yaw));
+  box-shadow:0 2px #deceaf,0 3px #695640,var(--shade-x) var(--shade-y) 18px #30200e38;
+  transition-duration:.13s,.24s,.18s;
+  transition-timing-function:ease-out;
+ }
+ .hanging .photo :is(img,span,small){transition:transform .28s ease-out}
+ .hanging .photo.lifted img{transform:translateZ(5px)}
+ .hanging .photo.lifted span{transform:translateZ(10px)}
+ .hanging .photo.lifted small{transform:translate(2px,-2px) rotate(-7deg);color:var(--orange)}
 }
 @media(max-width:760px),(hover:none){
  .hanging{--frame:86%}
