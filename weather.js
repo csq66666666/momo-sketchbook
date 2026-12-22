@@ -11,6 +11,24 @@
   rain:'M6 16C0 16 0 9 6 9C7 1 19 1 20 9C28 7 29 16 22 16ZM9 20l-2 4m8-4-2 6m8-6-2 4',
   storm:'M8 16C0 16 0 9 6 9C7 1 19 1 20 9C28 7 29 16 20 16M15 12l-5 8h6l-4 6'
  }
+ function vignette(weather,night){
+  const cloudy=weather!=='clear',storm=weather==='storm'
+  const rain=storm||weather==='rain'
+  const sun=night?'<path fill="#ffe299" d="M43 13a16 16 0 1 0 16 20Q37 37 43 13Z"/>':
+   '<circle cx="42" cy="30" r="14" fill="#ffc062"/><path class="rays" d="M42 5v6m0 38v6M17 30h6m38 0h6M24 12l5 5m26 26 5 5M24 48l5-5m26-26 5-5"/>'
+  const cloud='<path d="M35 44Q20 42 24 32Q26 25 36 26C39 6 66 5 72 24Q91 20 91 34Q92 43 81 44Z"/>'
+  return `<svg aria-hidden="true" class="weather-sketch" viewBox="0 0 120 80">
+   ${rain?'':sun}
+   ${cloudy?`<g class="sky-bank"><g transform="translate(43 -4) scale(.76)">${cloud}</g>${cloud}</g>`:''}
+   ${weather==='cloud'?'<path class="breeze" d="M16 53h47q12 0 9-5M36 60h48q9 0 7 5t-7 1"/>':''}
+   ${rain?`<g class="streaks">${Array.from({length:storm?10:5},(_,i)=>{
+    const x=31+i*(storm?7:13)
+    return '<path style="animation-delay:-'+(i%4)*.13+'s" d="M'+x+' '+(49+i%3*4)+'l'+(storm?'-8 15':'-3 7')+'"/>'
+   }).join('')}</g>`:''}
+   ${storm?'<path class="fork" fill="#ffd065" d="M56 35l-12 22 11-2-6 19 23-28-12 2 7-13Z"/>':''}
+   ${cloudy?'':'<path class="glints" d="M87 12q0 12 10 13-9 1-10 13-1-12-10-13 10-1 10-13ZM68 47v10m-5-5h10"/>'}
+  </svg>`
+ }
  function read(){
   try{
    const t=localStorage.momoTheme,w=localStorage.sketchWeather
@@ -41,10 +59,11 @@
   if(menu)menu.innerHTML='光影与天气 <span>'+time+' ↗</span>'
   const settings=document.querySelector('#sky-settings')
   if(settings){
-   settings.querySelector('output').innerHTML=summary
+   settings.querySelector('output').innerHTML=summary+vignette(weather,night)
    for(const b of settings.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.value===(b.dataset.setting==='light'?light:sky)))
   }
   if(previous!==period+weather){
+   if(scene)scene.querySelector('.sky-detail').innerHTML=vignette(weather,night)
    previous=period+weather
    redraw?.()
   }
@@ -69,7 +88,7 @@
   if(panel)panel.hidden=true
   document.querySelector('#desk-toggle')?.setAttribute('aria-expanded','false')
   show('光影与天气','', '<div id="sky-settings"><output></output>'+choices('书桌灯光','light',phases)+choices('窗外天气','sky',skies)+
-   '<small>拉灯会固定白昼或深夜。选「跟随时间」恢复自动光影。<br>天气每三小时模拟变化。雨声可在音符菜单单独开启。</small></div>')
+   '<small>拉灯会固定白昼或深夜。选「跟随时间」恢复自动光影。<br>自动天气每三小时模拟变化。雨声可在音符菜单单独开启。</small></div>')
   const settings=document.querySelector('#sky-settings')
   settings.onclick=e=>{
    const b=e.target.closest('button')
@@ -101,7 +120,7 @@
    </g>
    <g class="fog"><path d="M548 51q1-12 19-11 5-26 31-9 17-6 20 9 21-2 24 10Z M568 58h32m6 0h10"/>
    <path d="M842 26q3-10 16-8 15-20 29 1 12 0 14 8l-59-1Z"/></g>
-   </svg><canvas></canvas>`
+   </svg><div class="sky-detail"></div><canvas></canvas>`
    clock.closest('.hero').append(scene)
    animateSky(scene.querySelector('canvas'))
   }
@@ -110,25 +129,27 @@
  function animateSky(canvas){
   const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
   const drops=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()])
-  let frame=0,visible=true,w=0,h=0,bolt=0,next=0
+  let frame=0,visible=true,w=0,h=0,bolt=0,next=0,lastSky
   function draw(now){
    frame=0
    ctx.clearRect(0,0,w,h)
    const storm=body.dataset.sky==='storm',wet=storm||body.dataset.sky==='rain',night=body.dataset.period==='night'
-   if(!visible||document.hidden||!w||(!wet&&!night))return
+   if(lastSky!==body.dataset.sky){lastSky=body.dataset.sky;next=0}
+   if(!visible||document.hidden||!w||!h)return
    const t=reduce.matches?0:now/1000
    ctx.lineCap='round'
    if(wet){
     ctx.strokeStyle=night?'#bee0ff':'#577c98'
-    for(const [u,v,z] of drops.slice(0,storm?190:100)){
+    for(let i=0;i<(storm?190:75);i++){
+     const [u,v,z]=drops[i]
      const a=(v+t*(.25+z*.5)*(storm?1.45:1))%1
-     const x=u*(w+85)-a*85,y=a*h
+     const drift=storm?210:38,x=u*(w+drift)-a*drift,y=a*h
      ctx.globalAlpha=(.16+.4*z)*Math.min(1,a*8,(1-a)*9)
      ctx.lineWidth=.8+z
-     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-2-z*2,y+6+z*13);ctx.stroke()
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-(storm?8+z*7:1.5),y+(storm?18+z*17:5+z*6));ctx.stroke()
     }
     if(storm&&!reduce.matches){
-     if(now>next){bolt=now;next=now+7500+Math.random()*6000}
+     if(now>next){bolt=now;next=now+4200+Math.random()*3400}
      if(now-bolt<900){
       ctx.save();ctx.translate(w*.91,h*.04);ctx.scale(h/600,h/600)
       ctx.strokeStyle=night?'#ffe5ac':'#e79837';ctx.shadowColor='#ffbe57';ctx.shadowBlur=14
@@ -138,10 +159,12 @@
      }
     }
    }else{
-    ctx.fillStyle='#ffdc87'
-    for(const [u,v,z] of drops.slice(0,26)){
-     ctx.globalAlpha=.45+.38*Math.sin(6*v+t*(.7+z))
-     ctx.beginPath();ctx.arc(u*w+9*Math.sin(t+u*40),h*(.76+.19*v)+6*Math.cos(z*40+t),1+1.4*z,0,Math.PI*2);ctx.fill()
+    if(body.dataset.sky==='cloud')return
+    ctx.fillStyle=night?'#ffdc87':'#ec9a37'
+    for(let i=0;i<26;i++){
+     const [u,v,z]=drops[i]
+     ctx.globalAlpha=(night ? .54 : .36)+.32*Math.sin(6*v+t*(.7+z))
+     ctx.beginPath();ctx.arc(u*w+9*Math.sin(t+u*40),h*(.12+.8*v)+6*Math.cos(z*40+t),1+1.4*z,0,Math.PI*2);ctx.fill()
     }
    }
    if(!reduce.matches)frame=requestAnimationFrame(draw)

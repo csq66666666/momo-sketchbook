@@ -23,7 +23,7 @@ body[data-sky=storm]{--shade:#6885b544}
 .night .sun,body:not(.night) .crescent{display:none}
 .fog{fill:var(--paper);color:var(--black);opacity:.55}
 [data-sky=clear] .fog{opacity:0}
-:is([data-sky=rain],[data-sky=storm]) .orb{opacity:.24}
+:is([data-sky=rain],[data-sky=storm]) .orb{opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .fog{animation:cloud-walk 17s ease-in-out infinite alternate;transition:opacity .7s}
  @keyframes cloud-walk{from{translate:-12px 0}to{translate:36px 3px}}
@@ -54,3 +54,37 @@ dialog:has(#sky-settings) article p{display:none}
  #sky-clock svg{width:18px}
  .skyscape .skyline{width:122%;left:-11%;bottom:10px;max-width:none}
 }
+
+/* Shared paper sky for the landscape and weather picker. */
+.sky-detail{position:absolute;right:5%;top:3%;width:clamp(90px,14%,166px)}
+.sky-detail .weather-sketch,#sky-settings output .weather-sketch{
+ width:100%;display:block;overflow:visible;color:#dc762e;stroke-width:2.3
+}
+#sky-settings output .weather-sketch{position:absolute;right:3%;top:3%;width:min(26%,108px);z-index:1}
+.night :is(.sky-detail,#sky-settings output) .weather-sketch{color:#ffdb86}
+.sky-bank{fill:#f5f7fa;stroke:#728ba1}
+.night .sky-bank{fill:#404b63;stroke:#aec0d5}
+[data-sky=rain] .sky-bank{fill:#a1b7c9;stroke:#526d89}
+[data-sky=storm] .sky-bank{fill:#52617d;stroke:#313c53}
+.night:is([data-sky=rain],[data-sky=storm]) .sky-bank{stroke:#afc5df;fill:#36435b}
+.breeze,.streaks{stroke:#6597bf}
+.night :is(.breeze,.streaks){stroke:#badfff}
+.fork{stroke:#bf721e}
+[data-sky=storm] .fog{fill:#71859d}
+[data-sky=cloud] .orb{opacity:.52}
+[data-sky=clear] .sky-detail{display:none}
+[data-sky=clear] .hero:before{--shade:#ffcc6330}
+.night[data-sky=clear] .hero:before{--shade:#617cbe30}
+@media(prefers-reduced-motion:no-preference){
+ .sky-bank,.breeze{animation:sky-drift 5s ease-in-out infinite alternate}
+ .breeze{animation-duration:2.6s;animation-direction:alternate-reverse}
+ .streaks path{animation:sky-drip .92s linear infinite}
+ [data-sky=storm] .streaks path{animation-duration:.46s}
+ .weather-sketch .rays,[data-sky=clear] .skyscape .sun path:last-child{transform-box:fill-box;transform-origin:center;animation:sky-spin 32s linear infinite}
+ .glints,.fork{animation:sky-glint 2.4s ease-in-out infinite alternate}
+ @keyframes sky-spin{to{transform:rotate(360deg)}}
+ @keyframes sky-drift{from{transform:translateX(-6px)}to{transform:translateX(7px)}}
+ @keyframes sky-drip{from{transform:translate(2px,-4px);opacity:.9}to{transform:translate(-3px,8px);opacity:.12}}
+ @keyframes sky-glint{to{opacity:.55}}
+}
+@media(max-width:600px){.sky-detail{top:0;right:0;width:72px}}
