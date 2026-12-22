@@ -13,21 +13,14 @@ body[data-sky=storm]{--shade:#6885b544}
 }
 .skyscape,.skyscape canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skyscape{z-index:0}
-.skyscape canvas{mask-image:radial-gradient(ellipse 38% 37% at 67% 44%,transparent 36%,#000 100%),linear-gradient(90deg,transparent,#000 7% 94%,transparent);mask-composite:intersect}
-.skyscape .skyline{position:absolute;left:0;bottom:0;width:100%;height:auto;overflow:visible;stroke-width:2;color:#e88632}
-.orb{filter:drop-shadow(0 0 13px #ffb44ab0)}
-[data-period=dawn] .orb{translate:-28px -7px}
-[data-period=sunset] .orb{translate:22px 7px}
-[data-period=sunset] .sun path:first-child{fill:#ff8242}
-.night .orb{color:#ffe0a1}
-.night .sun,body:not(.night) .crescent{display:none}
-.fog{fill:var(--paper);color:var(--black);opacity:.55}
-[data-sky=clear] .fog{opacity:0}
-:is([data-sky=rain],[data-sky=storm]) .orb{opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .fog{animation:cloud-walk 17s ease-in-out infinite alternate;transition:opacity .7s}
- @keyframes cloud-walk{from{translate:-12px 0}to{translate:36px 3px}}
-}
+.skyscape canvas{mask-image:radial-gradient(ellipse 38% 37% at 67% 44%,transparent 36%,#000 100%),linear-gradient(90deg,transparent,#000 7% 94%,transparent),linear-gradient(transparent,#000 6% 93%,transparent);mask-composite:intersect}
+[data-period=dawn] .skyscape{--sky-top:#ffbaa44d;--horizon:#ffcd8059}
+[data-period=day] .skyscape{--sky-top:#86d4ff45;--horizon:#ffe08830}
+[data-period=sunset] .skyscape{--sky-top:#a975bc40;--horizon:#ff814a73}
+[data-period=night] .skyscape{--sky-top:#3757ac55;--horizon:#9371ba2e}
+.skyscape:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(transparent,var(--sky-top) 16%,transparent 55%,var(--horizon) 84%,transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
 #sky-clock,#sky-settings output{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
 #sky-clock{margin-top:21px;min-height:32px;position:relative;z-index:1}
 #sky-clock:focus-visible{outline:2px dashed var(--orange);outline-offset:4px;border-radius:7px}
@@ -52,7 +45,6 @@ dialog:has(#sky-settings) article p{display:none}
  #sky-clock{margin-top:10px;gap:5px;font-size:12px}
  #sky-clock time{font-size:16px}
  #sky-clock svg{width:18px}
- .skyscape .skyline{width:122%;left:-11%;bottom:10px;max-width:none}
 }
 
 /* Weather picker preview. */
@@ -69,8 +61,6 @@ dialog:has(#sky-settings) article p{display:none}
 .breeze,.streaks{stroke:#6597bf}
 .night :is(.breeze,.streaks){stroke:#badfff}
 .fork{stroke:#bf721e}
-[data-sky=storm] .fog{fill:#71859d}
-[data-sky=cloud] .orb{opacity:.52}
 [data-sky=clear] .hero:before{--shade:#ffcc6330}
 .night[data-sky=clear] .hero:before{--shade:#617cbe30}
 @media(prefers-reduced-motion:no-preference){
@@ -78,7 +68,7 @@ dialog:has(#sky-settings) article p{display:none}
  .breeze{animation-duration:2.6s;animation-direction:alternate-reverse}
  .streaks path{animation:sky-drip .92s linear infinite}
  [data-sky=storm] .streaks path{animation-duration:.46s}
- .weather-sketch .rays,[data-sky=clear] .skyscape .sun path:last-child{transform-box:fill-box;transform-origin:center;animation:sky-spin 32s linear infinite}
+ .weather-sketch .rays{transform-box:fill-box;transform-origin:center;animation:sky-spin 32s linear infinite}
  .glints,.fork{animation:sky-glint 2.4s ease-in-out infinite alternate}
  @keyframes sky-spin{to{transform:rotate(360deg)}}
  @keyframes sky-drift{from{transform:translateX(-6px)}to{transform:translateX(7px)}}

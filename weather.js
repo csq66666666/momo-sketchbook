@@ -110,16 +110,7 @@
    clock.onclick=open
    scene=document.createElement('div')
    scene.className='skyscape';scene.setAttribute('aria-hidden','true')
-   scene.innerHTML=`<svg viewBox="0 0 1200 145" class="skyline">
-   <g class="orb" transform="translate(310 20)">
-    <g class="sun"><path fill="#ffad53" d="M-20 2C-24-24 20-28 21-1C24 24-18 28-20 2Z"/>
-    <path d="M0-28V-34M21-19l5-5M28 0h8M21 20l5 6M1 28v6M-20 20l-5 6M-28 1h-7M-20-20l-5-6"/></g>
-    <g class="crescent"><path fill="#ffdc91" d="M7-22C-29-19-26 25 4 22Q19 21 24 8Q-6 13 7-22Z"/>
-    <path d="M28-18q0 8 7 9-7 1-7 9-1-8-7-9 7-1 7-9ZM-40 3v9m-4-4h8"/></g>
-   </g>
-   <g class="fog"><path d="M548 51q1-12 19-11 5-26 31-9 17-6 20 9 21-2 24 10Z M568 58h32m6 0h10"/>
-   <path d="M842 26q3-10 16-8 15-20 29 1 12 0 14 8l-59-1Z"/></g>
-   </svg><canvas></canvas>`
+   scene.innerHTML='<canvas></canvas>'
    clock.closest('.hero').append(scene)
    animateSky(scene.querySelector('canvas'))
   }
@@ -129,13 +120,12 @@
   const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
   const drops=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()])
   let frame=0,visible=true,w=0,h=0,bolt=0,next=0,lastSky
-  const puff=new Path2D('M3 33C-4 21 6 14 19 16C25-5 55-4 61 13Q78 7 84 22Q105 21 105 34Q56 37 3 33ZM21 42h42m7 0h10')
   let strike,side=1
   // Subdivide each channel once per strike so the branches stay still as the light fades.
   function makeStrike(){
    const paths=[new Path2D(),new Path2D(),new Path2D()]
-   const length=h*(.56+Math.random()*.26)
-   const start=w*(side ? .87+Math.random()*.055 : .37+Math.random()*.13)
+   const length=h*(.87+Math.random()*.09)
+   const start=w*(side ? .85+Math.random()*.04 : .39+Math.random()*.06)
    function channel(x,y,len,angle,level){
     const path=paths[level]
     const end=Math.max(.055*w,Math.min(.945*w,x+len*Math.sin(angle)))
@@ -144,7 +134,7 @@
      if(!n){points.push([bx,by]);return}
      const dx=bx-ax,dy=by-ay
      const rough=(Math.random()-.5)*.53
-     const mx=(ax+bx)/2+dy*rough,my=(ay+by)/2-dx*rough
+     const mx=Math.max(w*.07,Math.min(w*.93,(ax+bx)/2+dy*rough)),my=(ay+by)/2-dx*rough
      split(ax,ay,mx,my,n-1)
      split(mx,my,bx,by,n-1)
     }
@@ -157,10 +147,10 @@
      const fraction=.08+.8*(i+Math.random())/count
      const [px,py]=points[Math.floor(fraction*(points.length-1))]
      const turn=(i%2?1:-1)*(.4+Math.random()*.82)
-     channel(px,py,len*(.12+.32*Math.random())*(1-.52*fraction),angle*.5+turn,level+1)
+     channel(px,py,len*(.22+.29*Math.random())*(1-.52*fraction),angle*.5+turn,level+1)
     }
    }
-   channel(start,-3,length,(side?1:-1)*(.04+Math.random()*.15),0)
+   channel(start,-3,length,(side?1:-1)*(.06+Math.random()*.08),0)
    return paths
   }
   function lightning(now,night){
@@ -176,7 +166,7 @@
    ctx.lineJoin='round'
    const energy=Math.min(1,phase*22)*(1-phase)**1.65
    for(let level=2;level>=0;level--){
-    const width=[2.1,1.15,.65][level]
+    const width=[3.1,1.65,.85][level]
     const power=energy*[1,.83,.55][level]
     for(const [size,alpha,color] of [
      [10,.08,night?'#799dff':'#4758a2'],[4,.2,night?'#a6caff':'#526bac'],
@@ -190,24 +180,136 @@
    }
    ctx.restore()
   }
-  function clouds(t,night){
-   ctx.strokeStyle=night?'#bcd6ed':'#678699'
-   ctx.fillStyle=night?'#647798':'#c1d9eb'
-   for(let i=0;i<7;i++){
-    const [u,v,z]=drops[i]
-    const x=((i*.38+t*(.012+.009*z))%1)*(w+220)-160
-    const y=h*(.03+(i%4)*.19+.04*Math.sin(t*.4+v*6))
-    ctx.save()
-    ctx.translate(x,y)
-    const scale=(.65+u)*Math.min(1.2,w/750)
-    ctx.scale(scale,scale)
-    ctx.globalAlpha=.2
-    ctx.fill(puff)
-    ctx.globalAlpha=.48
-    ctx.lineWidth=1.6
-    ctx.stroke(puff)
-    ctx.restore()
+  const palettes={
+   dawn:['#ffaf73','#ffdfc9','#baa9bc'],
+   day:['#ffb122','#fffefa','#8caac4'],
+   sunset:['#ff6c35','#ffd09a','#ae7790'],
+   night:['#ffeaba','#abbedd','#455881']
+  }
+  // Paint soft, uneven banks once, then move the cached layers at different speeds.
+  let banks=[],bankPeriod=''
+  function cloudBank(light,shadow){
+   const sheet=document.createElement('canvas')
+   const width=sheet.width=360,height=sheet.height=144
+   const g=sheet.getContext('2d')
+   const pixels=g.createImageData(width,height)
+   const rgb=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16))
+   const lit=rgb(light),dark=rgb(shadow)
+   const density=new Float32Array(width*height)
+   const clamp=x=>Math.min(1,Math.max(0,x))
+   const smooth=x=>x*x*(3-2*x)
+   // Vary the cloud edge at several scales and shade the denser folds from above.
+   for(let size=64;size>=2;size/=2){
+    const cols=Math.ceil(width/size)+1
+    const grid=Float32Array.from({length:cols*(Math.ceil(height/size)+1)},()=>Math.random()-.5)
+    const weight=(size/64)**.72
+    for(let y=0;y<height;y++){
+     const v=smooth(y%size/size)
+     for(let x=0;x<width;x++){
+      const u=smooth(x%size/size),k=Math.floor(y/size)*cols+Math.floor(x/size)
+      density[y*width+x]+=weight*((1-v)*((1-u)*grid[k]+u*grid[k+1])+v*((1-u)*grid[k+cols]+u*grid[k+cols+1]))
+     }
+    }
    }
+   for(let y=0;y<height;y++){
+    for(let x=0;x<width;x++){
+     const i=y*width+x
+     const dx=(x-180)/174,dy=(y-86)/(y<86?77:43)
+     const edge=clamp(1-dx*dx-dy*dy)
+     const d=density[i]
+     const brightness=clamp(1.54-y/93+(d-(density[i-7*width]||0))*.9)
+     for(let c=0;c<3;c++)pixels.data[i*4+c]=dark[c]+brightness*(lit[c]-dark[c])
+     pixels.data[i*4+3]=255*smooth(clamp((edge+d*.74-.26)*2.1))*clamp(edge*4)
+    }
+   }
+   g.putImageData(pixels,0,0)
+   return sheet
+  }
+  function clouds(t,period){
+   if(bankPeriod!==period){
+    bankPeriod=period
+    const [,light,shadow]=palettes[period]
+    banks=Array.from({length:4},()=>cloudBank(light,shadow))
+   }
+   ctx.save()
+   for(let i=0;i<7;i++){
+    const width=Math.min(540,w*(.26+.09*(i%3)))
+    const x=((i*.382+t*(.009+.004*(i%3)))%1)*(w+width)-width
+    const y=h*(.015+(i%4)*.16+.024*Math.sin(t*.3+i))
+    ctx.globalAlpha=i%2 ? .48 : .78
+    ctx.drawImage(banks[i%4],x,y,width,width*.34)
+   }
+   ctx.restore()
+  }
+  function daylight(t,period,sky){
+   const night=period==='night',clear=sky==='clear'
+   const [tone]=palettes[period]
+   const x=w*({dawn:.28,day:.42,sunset:.87,night:.36}[period])
+   const y=h*({dawn:.14,day:.105,sunset:.14,night:.125}[period])
+   const r=Math.min(34,w*.039,h*.046)*(period==='sunset'?1.24:1)
+   ctx.save()
+   ctx.translate(x,y)
+   const halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*7)
+   halo.addColorStop(0,tone+'ce');halo.addColorStop(.36,tone+'54');halo.addColorStop(1,tone+'00')
+   ctx.globalAlpha=clear ? .85 : sky==='cloud' ? .55 : .22
+   ctx.fillStyle=halo;ctx.fillRect(-7*r,-7*r,14*r,14*r)
+   if(clear||sky==='cloud'){
+    ctx.globalAlpha=clear?1:.6
+    ctx.beginPath()
+    if(night){
+     ctx.arc(0,0,r,.4,4.9)
+     ctx.quadraticCurveTo(-r*.46,r*.51,r*.92,r*.39)
+    }else{
+     ctx.save()
+     ctx.rotate(t*.17)
+     ctx.strokeStyle=tone;ctx.lineWidth=2.5
+     for(let i=0;i<14;i++){
+      ctx.rotate(Math.PI/7);ctx.beginPath();ctx.moveTo(0,1.25*r)
+      ctx.lineTo(0,r*((i%2?1.6:2)+.12*Math.sin(t*2+i)))
+      ctx.stroke()
+     }
+     ctx.restore()
+     ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI)
+    }
+    const disk=ctx.createLinearGradient(0,-r,0,r)
+    disk.addColorStop(0,night?'#fffbea':'#fff6ac');disk.addColorStop(1,tone)
+    ctx.fillStyle=disk;ctx.fill();ctx.strokeStyle=tone;ctx.lineWidth=2;ctx.stroke()
+   }
+   ctx.restore()
+   ctx.save()
+   if(period==='dawn'){
+    for(let i=0;i<4;i++){
+     const cx=w*(.2+i*.23+.09*Math.sin(t*.24+i))
+     ctx.save();ctx.translate(cx,h*(.68+.055*i));ctx.scale(1,.15)
+     const mist=ctx.createRadialGradient(0,0,0,0,0,w*.36)
+     mist.addColorStop(0,'#ffe2cf99');mist.addColorStop(1,'#fff2de00')
+     ctx.fillStyle=mist;ctx.fillRect(-w*.36,-w*.36,w*.72,w*.72);ctx.restore()
+    }
+   }else if(period==='sunset'){
+    ctx.strokeStyle='#8f4b38';ctx.globalAlpha=.62;ctx.lineWidth=1.7
+    for(let i=0;i<5;i++){
+     const bx=w*((t*.027+.14+i*.039)%1),by=h*(.12+Math.abs(i-2)*.035)+4*Math.sin(t+i)
+     const wing=4+3*Math.sin(t*4+i)
+     ctx.beginPath();ctx.moveTo(bx-9,by-wing);ctx.quadraticCurveTo(bx-4,by-wing,bx,by)
+     ctx.quadraticCurveTo(bx+4,by-wing,bx+9,by-wing);ctx.stroke()
+    }
+   }else if(night){
+    ctx.fillStyle='#fff4ce'
+    for(let i=0;i<65;i++){
+     const [u,v,z]=drops[i]
+     ctx.globalAlpha=(.55+.4*Math.sin(t*1.8+z*35))*(clear?1:.56)
+     ctx.beginPath();ctx.arc(u*w,v*h*.64,.7+z*1.2,0,Math.PI*2);ctx.fill()
+    }
+    const f=(t%9)/1.4
+    if(f<1&&clear&&!reduce.matches){
+     const mx=w*(.62-f*.37),my=h*(.03+f*.32)
+     const trail=ctx.createLinearGradient(mx,my,mx+94,my-48)
+     trail.addColorStop(0,'#fff9da');trail.addColorStop(1,'#fff9da00')
+     ctx.globalAlpha=Math.sin(f*Math.PI);ctx.strokeStyle=trail;ctx.lineWidth=2
+     ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(mx+94,my-48);ctx.stroke()
+    }
+   }
+   ctx.restore()
   }
   function draw(now){
    frame=0
@@ -217,6 +319,7 @@
    if(!visible||document.hidden||!w||!h)return
    const t=reduce.matches?0:now/1000
    ctx.lineCap='round'
+   daylight(t,body.dataset.period,body.dataset.sky)
    if(wet){
     ctx.strokeStyle=night?'#bee0ff':'#577c98'
     for(let i=0;i<(storm?190:75);i++){
@@ -229,11 +332,11 @@
     }
     if(storm&&!reduce.matches)lightning(now,night)
    }else if(body.dataset.sky==='cloud'){
-    clouds(t,night)
+    clouds(t,body.dataset.period)
    }else{
     if(!night){
      ctx.save()
-     ctx.globalAlpha=.17+.04*Math.sin(t*.7)
+     ctx.globalAlpha=.32+.06*Math.sin(t*.7)
      const glow=body.dataset.period==='sunset'?'#ff9d48':'#ffda70'
      ctx.transform(1,0,-.31*w/h,1,0,0)
      for(let i=0;i<4;i++){
