@@ -37,7 +37,7 @@ def inline(line):
                 layout = ""
                 if "|" in label:
                     label, _, kind = label.rpartition("|")
-                    if kind in ("wide", "right", "left", "small"):
+                    if kind in ("wide", "right", "left", "small", "hero"):
                         layout = f' class="fig-{kind}"'
                     else:
                         label = label + "|" + kind
@@ -80,6 +80,31 @@ def markdown(body):
             if not blocks or not blocks[-1].endswith("</ul>"):
                 blocks.append("<ul></ul>")
             blocks[-1] = blocks[-1][:-5] + f"<li>{inline(line[2:])}</li></ul>"
+        elif line.startswith("::: "):
+            flush()
+            kind = line[4:].strip()
+            if kind not in ("duo", "duo-rev", "timeline", "cards"):
+                raise ValueError(f"Unknown layout block: {kind}")
+            inner = []
+            for row in lines:
+                if row.strip() == ":::":
+                    break
+                inner.append(row)
+            else:
+                raise ValueError("Unclosed layout block")
+            blocks.append(f'<section class="layout-{kind}">' + markdown("\n".join(inner)) + "</section>")
+        elif line.startswith(">! "):
+            flush()
+            quote = [inline(line[3:])]
+            for row in lines:
+                if row.startswith(">! "):
+                    quote.append(inline(row[3:]))
+                elif row.strip():
+                    paragraph.append(inline(row))
+                    break
+                else:
+                    break
+            blocks.append('<blockquote class="bigquote">' + "<br>".join(quote) + "</blockquote>")
         elif line.startswith("> "):
             flush()
             quote = [inline(line[2:])]
