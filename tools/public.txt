@@ -119,3 +119,4 @@ assets/gallery/270-small.webp
 assets/gallery/270.webp
 assets/gallery/285-small.webp
 assets/gallery/285.webp
+assets/ai-december-2026.webp
