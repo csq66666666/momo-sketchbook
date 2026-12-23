@@ -83,7 +83,7 @@ def markdown(body):
         elif line.startswith("::: "):
             flush()
             kind = line[4:].strip()
-            if kind not in ("duo", "duo-rev", "timeline", "cards"):
+            if kind not in ("duo", "duo-rev", "timeline", "cards", "masthead", "lede", "caption", "sidebar", "twocol"):
                 raise ValueError(f"Unknown layout block: {kind}")
             inner = []
             for row in lines:
