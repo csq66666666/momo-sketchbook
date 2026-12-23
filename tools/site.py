@@ -34,7 +34,14 @@ def inline(line):
             if image:
                 if not re.fullmatch(r'[\w/-]+\.(?:png|jpe?g|webp|gif|svg)', url):
                     raise ValueError(f"Use a local image: {url}")
-                parts.append(f'<img loading="lazy" src="{escape(url)}" alt="{escape(label)}">')
+                layout = ""
+                if "|" in label:
+                    label, _, kind = label.rpartition("|")
+                    if kind in ("wide", "right", "left", "small"):
+                        layout = f' class="fig-{kind}"'
+                    else:
+                        label = label + "|" + kind
+                parts.append(f'<img{layout} loading="lazy" src="{escape(url)}" alt="{escape(label)}">')
             else:
                 if not (url.startswith(("https://", "http://", "mailto:"))
                         or re.fullmatch(r'[\w/-]+\.html(?:#[\w-]+)?', url)):
@@ -73,6 +80,18 @@ def markdown(body):
             if not blocks or not blocks[-1].endswith("</ul>"):
                 blocks.append("<ul></ul>")
             blocks[-1] = blocks[-1][:-5] + f"<li>{inline(line[2:])}</li></ul>"
+        elif line.startswith("> "):
+            flush()
+            quote = [inline(line[2:])]
+            for row in lines:
+                if row.startswith("> "):
+                    quote.append(inline(row[2:]))
+                elif row.strip():
+                    paragraph.append(inline(row))
+                    break
+                else:
+                    break
+            blocks.append("<blockquote>" + "<br>".join(quote) + "</blockquote>")
         elif line.startswith("!["):
             flush()
             blocks.append(inline(line))
