@@ -120,3 +120,6 @@ assets/gallery/270.webp
 assets/gallery/285-small.webp
 assets/gallery/285.webp
 assets/ai-december-2026.webp
+assets/ai-models-duel-2026.webp
+assets/chip-gate-2026.webp
+assets/starship-catch-2026.webp
