@@ -26,7 +26,7 @@ main:not(.index) h2:not(.prose h2){font-size:clamp(42px,5vw,65px);margin-bottom:
 .list a{padding:32px 0;font-weight:bold;font-size:clamp(19px,2vw,26px)}
 .list small{font-size:16px;line-height:1.75}
 .list span{margin-left:20px}
-.detail h1{font:bold clamp(28px,4vw,50px)/1.45 "Microsoft YaHei",sans-serif;white-space:normal;margin:34px 0 15px}
+.detail h1{font:bold clamp(40px,6.5vw,76px)/1.18 "Microsoft YaHei",sans-serif;white-space:normal;margin:26px 0 18px;letter-spacing:.01em}
 .detail img{border-radius:15px;width:100%;margin:32px auto}
 .detail p{white-space:pre-line;margin:32px 0 50px;line-height:2.2}
 @media(max-width:950px){header{gap:14px}}
@@ -222,4 +222,25 @@ body>footer{padding-right:52px}
  body>footer{flex-wrap:wrap;gap:5px 10px}
  #desk-tools{right:9px;bottom:calc(12px + env(safe-area-inset-bottom))}
  #desk-toggle{width:44px;height:44px}
+}
+
+/* Magazine issue style */
+.prose .layout-masthead{margin:0 -76px 8px;padding:12px 4px;border-top:6px solid currentColor;border-bottom:2px solid currentColor;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:700 14px/1.6 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.prose .layout-masthead p{margin:0}
+.prose .layout-lede{font-size:clamp(1.25em,2.6vw,1.6em);line-height:1.75;font-weight:600;margin:1.2em -30px 1.6em;padding-left:22px;border-left:8px solid var(--orange)}
+.prose .layout-lede p{margin:0}
+.prose .layout-caption{width:min(1180px,calc(100vw - 36px));margin:-1.2em 0 2.2em 50%;transform:translateX(-50%);font-size:13px;line-height:1.7;opacity:.78;border-bottom:1px solid #0003;padding-bottom:10px}
+.prose .layout-caption p{margin:0}
+.prose .layout-twocol{columns:2;column-gap:44px;column-rule:1px solid #0002;margin:1.6em -52px;text-align:justify}
+.prose .layout-twocol p{margin:0 0 1.1em;break-inside:avoid}
+.prose .layout-sidebar{float:right;width:250px;margin:.4em -120px 1.4em 30px;padding:20px;background:#111;color:#fff8ec;border-radius:4px;font-size:14px;line-height:1.8;box-shadow:5px 5px 0 var(--orange)}
+.prose .layout-sidebar p,.prose .layout-sidebar li{margin:.5em 0}
+.prose .layout-sidebar ul{padding-left:1.2em;margin:0}
+.prose h2{font-size:clamp(1.7em,4vw,2.4em);line-height:1.3;margin-top:2.4em}
+@media(max-width:900px){.prose .layout-sidebar{float:none;width:auto;margin:1.6em 0}}
+@media(max-width:760px){
+ .prose .layout-masthead{margin:0 0 8px;letter-spacing:.08em}
+ .prose .layout-lede{margin:1em 0}
+ .prose .layout-caption{width:calc(100vw - 24px)}
+ .prose .layout-twocol{columns:1;margin:1.2em 0;text-align:left}
 }
