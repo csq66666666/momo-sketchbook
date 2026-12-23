@@ -71,11 +71,19 @@ dialog:has(#sky-settings,#guide,.mail-actions,.seals){
  background:transparent;border:1px solid var(--rim);border-radius:26px;isolation:isolate;
  box-shadow:var(--depth),0 20px 60px #23140430
 }
+body dialog[open]:has(#sky-settings){
+ background:var(--paper);animation:none;
+}
+body dialog:has(#sky-settings)::backdrop{backdrop-filter:none;background:#211b1645}
+@media(prefers-reduced-motion:no-preference){
+ body dialog[open]:has(#sky-settings) article{animation:sky-in .16s ease-out}
+ @keyframes sky-in{from{opacity:.5;translate:0 5px}}
+}
 /* Filters on the dialog itself would change the fixed cursor's origin. */
 dialog:has(#sky-settings,#guide,.mail-actions,.seals)::before{
  content:"";position:absolute;inset:0;z-index:-1;background:var(--wash-glass),var(--frost);pointer-events:none
 }
-dialog:has(#sky-settings,#guide,.mail-actions,.seals)::backdrop{background:#211b1640;backdrop-filter:blur(9px) saturate(125%)}
+dialog:has(#guide,.mail-actions,.seals)::backdrop{background:#211b1640;backdrop-filter:blur(9px) saturate(125%)}
 .guide-paper,.cat-says strong{background-color:var(--paper)}
 .seal-toast:not([hidden]){border-radius:32px;padding:11px 20px}
 @media(prefers-reduced-motion:no-preference){
@@ -85,7 +93,7 @@ dialog:has(#sky-settings,#guide,.mail-actions,.seals)::backdrop{background:#211b
  .btn:active,.viewer-controls button:active,.open-index:active,#desk-toggle:active{scale:.94}
  #desk-panel:not([hidden]){animation:glass-unfold .38s var(--elastic)}
  .seal-toast:not([hidden]){animation:glass-rise .44s var(--elastic)}
- dialog[open]:has(#sky-settings,#guide,.mail-actions,.seals){animation:glass-rise .35s var(--elastic)}
+ dialog[open]:has(#guide,.mail-actions,.seals){animation:glass-rise .35s var(--elastic)}
  @keyframes glass-unfold{from{opacity:0;scale:.67 .48;border-radius:56px;translate:0 24px}}
  @keyframes glass-rise{from{opacity:0;scale:.94;transform:translateY(18px)}}
 }

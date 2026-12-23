@@ -249,9 +249,10 @@
    const r=Math.min(34,w*.039,h*.046)*(period==='sunset'?1.24:1)
    ctx.save()
    ctx.translate(x,y)
-   const halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*7)
+   const halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*(night?7:2.8))
    halo.addColorStop(0,tone+'ce');halo.addColorStop(.36,tone+'54');halo.addColorStop(1,tone+'00')
    ctx.globalAlpha=clear ? .85 : sky==='cloud' ? .55 : .22
+   if(!night)ctx.globalAlpha*=.32
    ctx.fillStyle=halo;ctx.fillRect(-7*r,-7*r,14*r,14*r)
    if(clear||sky==='cloud'){
     ctx.globalAlpha=clear?1:.6
@@ -261,23 +262,28 @@
      ctx.quadraticCurveTo(-r*.46,r*.51,r*.92,r*.39)
     }else{
      ctx.save()
-     ctx.rotate(t*.17)
-     ctx.strokeStyle=tone;ctx.lineWidth=2.5
-     for(let i=0;i<14;i++){
-      ctx.rotate(Math.PI/7);ctx.beginPath();ctx.moveTo(0,1.25*r)
-      ctx.lineTo(0,r*((i%2?1.6:2)+.12*Math.sin(t*2+i)))
+     ctx.rotate(t*.08)
+     ctx.strokeStyle='#ef8130';ctx.lineWidth=2.7
+     for(let i=0;i<12;i++){
+      ctx.rotate(Math.PI/6);ctx.beginPath();ctx.moveTo(0,1.25*r)
+      ctx.lineTo(0,r*((i%2?1.52:1.8)+.08*Math.sin(t*2+i)))
       ctx.stroke()
      }
      ctx.restore()
-     ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI)
+     ctx.beginPath()
+     ctx.moveTo(-r,0)
+     ctx.bezierCurveTo(-r,-1.28*r,.92*r,-1.39*r,r,0)
+     ctx.bezierCurveTo(r,1.31*r,-1.04*r,1.36*r,-r,0)
     }
     const disk=ctx.createLinearGradient(0,-r,0,r)
     disk.addColorStop(0,night?'#fffbea':'#fff6ac');disk.addColorStop(1,tone)
-    ctx.fillStyle=disk;ctx.fill();ctx.strokeStyle=tone;ctx.lineWidth=2;ctx.stroke()
+    ctx.fillStyle=night?disk:period==='sunset'?'#ff925b':'#ffcc65'
+    ctx.fill();ctx.strokeStyle=night?tone:'#e67a30';ctx.lineWidth=2;ctx.stroke()
    }
    ctx.restore()
    ctx.save()
    if(period==='dawn'){
+    if(clear)ctx.globalAlpha=.25
     for(let i=0;i<4;i++){
      const cx=w*(.2+i*.23+.09*Math.sin(t*.24+i))
      ctx.save();ctx.translate(cx,h*(.68+.055*i));ctx.scale(1,.15)
@@ -334,27 +340,10 @@
    }else if(body.dataset.sky==='cloud'){
     clouds(t,body.dataset.period)
    }else{
-    if(!night){
-     ctx.save()
-     ctx.globalAlpha=.32+.06*Math.sin(t*.7)
-     const glow=body.dataset.period==='sunset'?'#ff9d48':'#ffda70'
-     ctx.transform(1,0,-.31*w/h,1,0,0)
-     for(let i=0;i<4;i++){
-      const x=w*(.33+i*.26+.035*Math.sin(t*.28+i))
-      const radius=w*(.04+.035*(i%2))
-      const beam=ctx.createLinearGradient(x-radius,0,x+radius,0)
-      beam.addColorStop(0,glow+'00')
-      beam.addColorStop(.5,glow)
-      beam.addColorStop(1,glow+'00')
-      ctx.fillStyle=beam
-      ctx.fillRect(x-radius,0,2*radius,h)
-     }
-     ctx.restore()
-    }
-    ctx.fillStyle=night?'#ffdc87':'#ec9a37'
-    for(let i=0;i<26;i++){
+    ctx.fillStyle=night?'#ffdc87':'#e69038'
+    for(let i=0;i<(night?26:10);i++){
      const [u,v,z]=drops[i]
-     ctx.globalAlpha=(night ? .54 : .36)+.32*Math.sin(6*v+t*(.7+z))
+     ctx.globalAlpha=(night ? .54 : .21)+(night ? .32 : .19)*Math.sin(6*v+t*(.7+z))
      const x=u*w+14*Math.sin(t*.65+u*40),y=h*(.09+.83*v)+10*Math.cos(z*40+t*.7)
      ctx.beginPath()
      if(i%4===0){

@@ -61,7 +61,9 @@ dialog:has(#sky-settings) article p{display:none}
 .breeze,.streaks{stroke:#6597bf}
 .night :is(.breeze,.streaks){stroke:#badfff}
 .fork{stroke:#bf721e}
-[data-sky=clear] .hero:before{--shade:#ffcc6330}
+body[data-sky=clear]:not(.night) .hero:before{--shade:transparent;--wash:transparent}
+body[data-sky=clear]:not(.night) .skyscape:before{opacity:.22}
+body[data-sky=clear][data-period=sunset] .skyscape:before{opacity:.54}
 .night[data-sky=clear] .hero:before{--shade:#617cbe30}
 @media(prefers-reduced-motion:no-preference){
  .sky-bank,.breeze{animation:sky-drift 5s ease-in-out infinite alternate}

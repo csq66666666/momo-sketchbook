@@ -93,6 +93,8 @@
   })
   place()
   function mode(){
+   // The native track already handles dragging, selection and keyboard input.
+   if(host.closest('#sky-settings'))return
    if(reduced.matches){
     original?.dispose();original=null;place()
    }else widgets().then(api=>{
