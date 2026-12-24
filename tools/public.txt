@@ -127,3 +127,6 @@ assets/alc01-vial-2026.webp
 assets/alc01-cells-2026.webp
 assets/intel-d270-2026.webp
 assets/open-weights-cat-2026.webp
+assets/altman-openai-2026.webp
+assets/chatgpt-sound-2026.webp
+assets/declaude-cat-2026.webp
