@@ -244,3 +244,31 @@ body>footer{padding-right:52px}
  .prose .layout-caption{width:calc(100vw - 24px)}
  .prose .layout-twocol{columns:1;margin:1.2em 0;text-align:left}
 }
+
+/* Free-canvas magazine: text and pictures pinned anywhere, no stacked rectangles */
+.prose .layout-canvas{max-width:none;position:relative;width:min(1240px,calc(100vw - 28px));height:var(--canvas-h);margin:1em 0 1em 50%;transform:translateX(-50%)}
+.prose .layout-canvas::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#eca84138 1.6px,transparent 1.7px);background-size:34px 34px;opacity:.55;pointer-events:none}
+.prose .pin{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);transform:rotate(var(--r))}
+.prose .pin p{margin:.55em 0;line-height:1.95}
+.prose .pin-lede p,.prose .pin-quote p,.prose .pin-number p,.prose .pin-scribble p,.prose .pin-tape p{font-size:inherit;line-height:inherit;margin:0}
+.prose .pin h2{margin:0;font-size:clamp(2em,4.6vw,3.7em);line-height:1.12;letter-spacing:-.01em}
+.prose .pin h2::after{display:none}
+.prose .pin img{margin:0;width:100%;border-radius:2px;box-shadow:10px 14px 0 #eca84140;clip-path:polygon(1% 0,100% 2%,99% 100%,0 97%)}
+.prose .pin-lede{font-size:clamp(1.3em,2.7vw,2em);font-weight:700;line-height:1.55}
+.prose .pin-quote{font-size:clamp(1.7em,3.8vw,3.1em);font-weight:900;line-height:1.28;color:var(--orange)}
+.prose .pin-number{font:900 clamp(4em,11vw,9.5em)/0.95 system-ui,sans-serif;color:transparent;-webkit-text-stroke:3px var(--orange);opacity:.75;white-space:nowrap}
+.prose .pin-note{font-size:.92em;line-height:1.8}
+.prose .pin-note strong{color:var(--orange)}
+.prose .pin-caption{font-size:12.5px;line-height:1.65;opacity:.75}
+.prose .pin-tape{font:700 13px/1.6 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.prose .pin-tape p{display:inline;color:var(--orange);border-bottom:4px solid var(--orange);padding-bottom:.2em}
+.prose .pin-vertical{writing-mode:vertical-rl;font-weight:900;letter-spacing:.35em;font-size:1.15em;color:var(--orange)}
+.prose .pin-scribble{font-size:clamp(2.2em,6vw,5em);font-weight:900;line-height:1.05}
+@media(max-width:760px){
+ .prose .layout-canvas{width:calc(100vw - 20px);height:auto;margin-top:.6em;margin-bottom:.6em}
+ .prose .pin{position:relative;left:auto;top:auto;width:94%;margin:0 0 1.6em}
+ .prose .pin:nth-child(even){width:84%;margin-left:13%}
+ .prose .pin-number{font-size:4.6em;margin-bottom:.1em}
+ .prose .pin-vertical{writing-mode:horizontal-tb}
+ .prose .pin img{box-shadow:6px 8px 0 #eca84140}
+}
