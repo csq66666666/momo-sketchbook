@@ -136,4 +136,3 @@ assets/pollard-un-2026.webp
 assets/cybercab-order-2026.webp
 assets/grok-looped-x-2026.webp
 assets/claude-code-projects-2026.webp
-polish.js
