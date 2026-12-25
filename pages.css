@@ -272,3 +272,37 @@ body>footer{padding-right:52px}
  .prose .pin-vertical{writing-mode:horizontal-tb}
  .prose .pin img{box-shadow:6px 8px 0 #eca84140}
 }
+
+/* Interactive canvas pictures: hover tilt, drag to re-pin, tap to enlarge */
+.prose .pin-image{cursor:grab;perspective:900px;touch-action:pan-y}
+.prose .pin-image img{transition:transform .35s ease,box-shadow .35s ease;will-change:transform;-webkit-user-drag:none;user-select:none}
+.prose .pin-image::after{content:"拖一拖 · 点开放大";position:absolute;left:10px;bottom:10px;z-index:3;padding:.28em .7em;background:#ffc57dd9;color:#5b3410;font:700 12px/1.5 system-ui,sans-serif;letter-spacing:.14em;transform:rotate(-3deg);opacity:.92;pointer-events:none;transition:opacity .25s}
+.prose .pin-image:is(:hover,:focus-within){z-index:20}
+.prose .pin-image:is(:hover,:focus-within)::after{opacity:1}
+.prose .pin-image.is-dragging{cursor:grabbing;z-index:40!important}
+.prose .pin-image.is-dragging img{box-shadow:18px 24px 34px #3b220e45}
+.prose .pin-image img:focus-visible,.prose>img:focus-visible,.prose p>img:focus-visible{outline:3px dashed var(--orange);outline-offset:5px}
+.prose img[data-zoomable]{cursor:zoom-in}
+.img-lightbox{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:4dvh 4vw;background:#18110ae0;backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.img-lightbox[hidden]{display:none}
+.img-lightbox.open{opacity:1}
+.img-lightbox figure{margin:0;max-width:94vw;text-align:center;transform:rotate(-.6deg)}
+.img-lightbox figure img{max-width:94vw;max-height:80dvh;width:auto;height:auto;object-fit:contain;border:10px solid #fffdf4;border-bottom-width:34px;box-shadow:0 24px 60px #0009;cursor:zoom-in;transition:transform .35s ease;background:#fffdf4}
+.img-lightbox figure img.zoomed{transform:scale(1.9);cursor:zoom-out}
+.img-lightbox figcaption{margin:-26px auto 0;max-width:min(760px,90vw);color:#4a3826;font:600 13.5px/1.6 system-ui,sans-serif;position:relative;z-index:2;padding:2px 12px 8px;background:#fffdf4}
+.img-lightbox .lb-count{position:absolute;top:18px;left:22px;color:#ffd9a8;font:700 14px system-ui,sans-serif;letter-spacing:.2em}
+.img-lightbox button{position:absolute;z-index:3;width:52px;height:52px;border-radius:50%;border:2px solid #ffd9a8;background:#ff6128;color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:3px 4px 0 #0006;transition:transform .2s}
+.img-lightbox button:hover{transform:scale(1.1) rotate(-4deg)}
+.img-lightbox .lb-close{top:16px;right:18px}
+.img-lightbox .lb-prev{left:16px;top:50%;margin-top:-26px}
+.img-lightbox .lb-next{right:16px;top:50%;margin-top:-26px}
+@media(max-width:760px){
+ .prose .pin-image{cursor:pointer}
+ .prose .pin-image::after{content:"点开放大"}
+ .img-lightbox button{width:44px;height:44px;font-size:22px}
+ .img-lightbox .lb-prev{left:8px}.img-lightbox .lb-next{right:8px}
+ .img-lightbox figure img{border-width:6px;border-bottom-width:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .prose .pin-image img,.img-lightbox,.img-lightbox figure img,.img-lightbox button{transition:none}
+}
