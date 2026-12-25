@@ -83,7 +83,8 @@ def markdown(body):
         elif line.startswith("::: "):
             flush()
             kind = line[4:].strip()
-            if kind not in ("duo", "duo-rev", "timeline", "cards", "masthead", "lede", "caption", "sidebar", "twocol"):
+            canvas = re.fullmatch(r"canvas(?:\s+(\d{3,4}))?", kind)
+            if not canvas and kind not in ("duo", "duo-rev", "timeline", "cards", "masthead", "lede", "caption", "sidebar", "twocol"):
                 raise ValueError(f"Unknown layout block: {kind}")
             inner = []
             for row in lines:
@@ -92,7 +93,33 @@ def markdown(body):
                 inner.append(row)
             else:
                 raise ValueError("Unclosed layout block")
-            blocks.append(f'<section class="layout-{kind}">' + markdown("\n".join(inner)) + "</section>")
+            if canvas:
+                # Free-canvas collage: @pin x=<left%> y=<top%> w=<width%> r=<deg> z=<layer> kind=<style>
+                pins, attrs, buf = [], None, []
+                def add_pin():
+                    if attrs is not None:
+                        style = (f"--x:{attrs['x']}%;--y:{attrs['y']}%;--w:{attrs['w']}%;"
+                                 f"--r:{attrs.get('r', '0')}deg;--z:{attrs.get('z', '1')}")
+                        pins.append(f'<div class="pin pin-{attrs.get("kind", "text")}" style="{style}">'
+                                    + markdown("\n".join(buf)) + "</div>")
+                for row in inner:
+                    if row.startswith("@pin "):
+                        add_pin()
+                        attrs = dict(re.findall(r"(\w+)=([-\w]+)", row[5:]))
+                        if not {"x", "y", "w"} <= attrs.keys():
+                            raise ValueError(f"Pin needs x, y, w: {row}")
+                        buf = []
+                    elif attrs is None:
+                        if row.strip():
+                            raise ValueError("Canvas content must start with @pin")
+                    else:
+                        buf.append(row)
+                add_pin()
+                height = canvas[1] or "900"
+                blocks.append(f'<section class="layout-canvas" style="--canvas-h:{height}px">'
+                              + "\n".join(pins) + "</section>")
+            else:
+                blocks.append(f'<section class="layout-{kind}">' + markdown("\n".join(inner)) + "</section>")
         elif line.startswith(">! "):
             flush()
             quote = [inline(line[3:])]
