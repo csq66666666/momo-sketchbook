@@ -13,10 +13,10 @@ stage = "萌芽"
 昨天这三件，表面上一个讲关税、一个讲炮火、一个讲人事，骨子里都是同一件事：先把局面稳住，难题留到以后。中美把休战再续半年，俄乌把枪口先放下 48 小时，联合国在选不出新秘书长时，先请一位看守人坐镇两个月。
 :::
 
-![习近平与特朗普在迈阿密会晤期间握手|hero](assets/trade-truce-2026.webp)
+![集装箱港口航拍，货轮停靠在堆满集装箱的码头边|hero](assets/trade-port-2026.webp)
 
 ::: caption
-▲ 中美元首迈阿密会晤。图片来源：[南华早报报道配图](https://cdn.i-scmp.com/sites/default/files/d8/images/canvas/2026/12/16/8cf7c589-2c91-44b6-b398-e06198b552c1_86c9b450.jpg)，原图 4096×2731。
+▲ 集装箱港口航拍。图片来源：[Tom's Hardware 报道配图](https://technewstube.com/toms-hardware/1764108/320-camera-lens-buyers-hit-2000-delivery-fee-tariffs-fight/)，原图 1920×1080。
 :::
 
 ::: timeline
