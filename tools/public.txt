@@ -130,6 +130,6 @@ assets/open-weights-cat-2026.webp
 assets/altman-openai-2026.webp
 assets/chatgpt-sound-2026.webp
 assets/declaude-cat-2026.webp
-assets/trade-truce-2026.webp
+assets/trade-port-2026.webp
 assets/ceasefire-kyiv-2026.webp
 assets/pollard-un-2026.webp
