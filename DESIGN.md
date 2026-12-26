@@ -45,7 +45,3 @@
 首页「开源项目」旁的 #desk-arm 由 arm.js 绘制，采用三维坐标正交投影和两段连杆逆运动学。这是可交互的装饰模型，项目截图仍在作品页。移动鼠标可转动底座，点击、触摸或按回车切换举起和放下。离开视口或动作结束后停止逐帧绘制。减少动态效果模式下直接切换姿态。
 
 app.js 中的四角定位效果参考提供的 React Bits TargetCursor 源码。为卡片添加 cursor-target 类和 data-cursor-label 属性即可启用。封面和仓库链接共用整个项目卡片的定位框。保留原有圆环、圆点和卡片透视，触屏不显示定位角标。
-
-## 猫咪光标
-
-`cat-cursor.js` / `cat-cursor.css` 是受 [brocketdesign/cat-cursor](https://github.com/brocketdesign/cat-cursor) 启发的网页版适配（原项目是 Mac/Windows 桌面应用，不能直接嵌入网页；这里的猫和动画为本站原创绘制）。桌面细指针下小橘猫追着鼠标跑，停在指针旁坐下，闲置会睡着，点击会扑一下并喵一声；Ctrl+Alt+Shift+C 开关（记在本机）。触屏和减少动态效果时不显示，不遮挡点击点，原有圆环光标和定位角标保留。
