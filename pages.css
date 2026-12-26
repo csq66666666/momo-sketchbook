@@ -22,11 +22,14 @@ main:not(.index) h2:not(.prose h2){font-size:clamp(42px,5vw,65px);margin-bottom:
 .portfolio h3{font-size:clamp(22px,2.5vw,36px);margin:8px 0}
 .portfolio p{margin:15px 0}
 .portfolio a:hover strong,.detail>a:first-child:hover{color:var(--orange)}
-.notes section,.detail{max-width:830px;margin:auto}
+.notes section{max-width:830px;margin:auto}
+.notes section.detail{max-width:min(1240px,96vw);margin:auto}
+.detail>.prose{max-width:830px;margin-inline:auto}
+.detail .contents{max-width:640px}
 .list a{padding:32px 0;font-weight:bold;font-size:clamp(19px,2vw,26px)}
 .list small{font-size:16px;line-height:1.75}
 .list span{margin-left:20px}
-.detail h1{font:bold clamp(40px,6.5vw,76px)/1.18 "Microsoft YaHei",sans-serif;white-space:normal;margin:26px 0 18px;letter-spacing:.01em}
+.detail h1{font:bold clamp(36px,6vw,88px)/1.14 "Microsoft YaHei",sans-serif;white-space:normal;text-wrap:balance;margin:26px 0 18px;letter-spacing:.01em}
 .detail img{border-radius:15px;width:100%;margin:32px auto}
 .detail p{white-space:pre-line;margin:32px 0 50px;line-height:2.2}
 @media(max-width:950px){header{gap:14px}}
