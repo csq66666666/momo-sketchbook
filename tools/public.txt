@@ -139,3 +139,6 @@ assets/claude-code-projects-2026.webp
 assets/finland-hornet-2026.webp
 assets/kinshasa-flood-2026.webp
 assets/chip-wafer-2026.webp
+assets/grok-gb300-x-2026.webp
+assets/ling-servers-2026.webp
+assets/kimi-flash-bench-2026.webp
