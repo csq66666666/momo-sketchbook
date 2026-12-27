@@ -142,3 +142,6 @@ assets/chip-wafer-2026.webp
 assets/grok-gb300-x-2026.webp
 assets/ling-servers-2026.webp
 assets/kimi-flash-bench-2026.webp
+assets/kyiv-dnipro-2026.webp
+assets/congo-ebola-2026.webp
+assets/lake-chad-2026.webp
