@@ -145,3 +145,6 @@ assets/kimi-flash-bench-2026.webp
 assets/kyiv-dnipro-2026.webp
 assets/congo-ebola-2026.webp
 assets/lake-chad-2026.webp
+assets/grok-48-aa-chart-2026.webp
+assets/antigravity-deploy-x-2026.webp
+assets/antigravity-docs-2026.webp
