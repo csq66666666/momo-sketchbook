@@ -151,3 +151,6 @@ assets/antigravity-docs-2026.webp
 assets/hbm4e-sk-hynix-2026.webp
 assets/byd-gods-eye-c-2026.webp
 assets/huang-no-priors-2026.webp
+assets/bsd-proof-diagram-2026.webp
+assets/gemini-datacenter-2026.webp
+assets/us-capitol-chip-law-2026.webp
