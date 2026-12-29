@@ -154,3 +154,7 @@ assets/huang-no-priors-2026.webp
 assets/bsd-proof-diagram-2026.webp
 assets/gemini-datacenter-2026.webp
 assets/us-capitol-chip-law-2026.webp
+assets/great-hall-ai-law-2026.webp
+assets/moore-threads-s6000-announcement-2026.webp
+assets/dm1-flash-dexmal-2026.webp
+assets/dm1-flash-drawer-2026.webp
