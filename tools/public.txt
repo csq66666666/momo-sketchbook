@@ -158,3 +158,6 @@ assets/great-hall-ai-law-2026.webp
 assets/moore-threads-s6000-announcement-2026.webp
 assets/dm1-flash-dexmal-2026.webp
 assets/dm1-flash-drawer-2026.webp
+assets/anthropic-office-2026.webp
+assets/kimi-logo-2026.webp
+assets/magi2-card-2026.webp
