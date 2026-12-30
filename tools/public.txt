@@ -161,3 +161,6 @@ assets/dm1-flash-drawer-2026.webp
 assets/anthropic-office-2026.webp
 assets/kimi-logo-2026.webp
 assets/magi2-card-2026.webp
+assets/moore-threads-c256-2026.webp
+assets/google-campus-2026.webp
+assets/legged-robots-tokyo-2026.webp
