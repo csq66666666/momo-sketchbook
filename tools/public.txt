@@ -164,3 +164,6 @@ assets/magi2-card-2026.webp
 assets/moore-threads-c256-2026.webp
 assets/google-campus-2026.webp
 assets/legged-robots-tokyo-2026.webp
+assets/xiaomi-robotics-2-2026.webp
+assets/qwen-image-35-dogs-2026.webp
+assets/minicpm-o-55-techday-2026.webp
