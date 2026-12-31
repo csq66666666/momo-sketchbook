@@ -170,3 +170,5 @@ assets/minicpm-o-55-techday-2026.webp
 assets/qwen-audio-4-chart-2026.webp
 assets/oracle-hq-2026.webp
 assets/xing41-flash-card-2026.webp
+assets/spacex-hq-2026.webp
+assets/llada3-architecture-2026.webp
