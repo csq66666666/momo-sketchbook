@@ -167,3 +167,6 @@ assets/legged-robots-tokyo-2026.webp
 assets/xiaomi-robotics-2-2026.webp
 assets/qwen-image-35-dogs-2026.webp
 assets/minicpm-o-55-techday-2026.webp
+assets/qwen-audio-4-chart-2026.webp
+assets/oracle-hq-2026.webp
+assets/xing41-flash-card-2026.webp
