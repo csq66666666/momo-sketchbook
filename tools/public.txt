@@ -172,3 +172,6 @@ assets/oracle-hq-2026.webp
 assets/xing41-flash-card-2026.webp
 assets/spacex-hq-2026.webp
 assets/llada3-architecture-2026.webp
+assets/river-1-architecture-2026.svg
+assets/tencent-seafront-2026.webp
+assets/manifold-ai-2026.webp
