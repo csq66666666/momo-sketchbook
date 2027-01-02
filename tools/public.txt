@@ -176,3 +176,5 @@ assets/river-1-architecture-2026.svg
 assets/tencent-seafront-2026.webp
 assets/manifold-ai-2026.webp
 assets/ny-state-capitol-2027.webp
+assets/optimus-gen3-sofa-2027.webp
+assets/neuralink-noland-2027.webp
